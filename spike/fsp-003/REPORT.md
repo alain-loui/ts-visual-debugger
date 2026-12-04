@@ -41,7 +41,7 @@ The matrix executed CJS and ESM fixtures, worker/spawn/fork/cluster probes, seco
 | `v24.13.1` | **PASS for tested CLI scope** | `registerHooksAvailable=true`, CJS/ESM exit 0, application output identical |
 | `v22.21.1` | **PASS for tested CLI scope** | `registerHooksAvailable=true`, CJS/ESM exit 0, application output identical |
 
-These results do not claim ordinary js-debug preservation in a hooked session because the js-debug suite did not reach a breakpoint.
+The CLI matrix does not claim js-debug preservation on Node 24/22. A corrected js-debug baseline-versus-hooked CJS retry passed on Node 26.13.1.
 
 ## 4. Acceptance criteria
 
@@ -73,8 +73,7 @@ These results do not claim ordinary js-debug preservation in a hooked session be
 - The retry passed baseline and hooked CJS js-debug verification on Node `v26.13.1`.
 - Worker/fork/cluster isolation is not a defensible universal process boundary: inherited preloads execute unless the target claim rejects them.
 - A secondary ESM preload initially exposed a Windows URL invocation bug in the harness; the corrected relative-entry chain passed.
-- No debugger control evidence was added by FSP-003 for step-in/step-over/pause/continue/termination under a hooked session.
-- Source-map observations cover line-shift behavior, not VS Code breakpoint verification.
+- Hooked debugger control evidence is limited to Node 26.13.1 CJS; Node 24/22 debugger lanes remain untested.
 
 ## 7. Untested scenarios
 

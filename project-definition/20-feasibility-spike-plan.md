@@ -94,6 +94,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The exact expected event sequence and source IDs match fixture expectations; uninstrumented application outputs and intended side effects match baseline; unsupported syntax is skipped with a coverage notice.
 
+**Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-004 assessment is recorded in `spike/fsp-004/READINESS.md`. It defines the first four-event capture lane, fixture matrix, identity and correlation gates, boundedness constraints, failure behavior and test order. Execution requires separate explicit authorization.
+
 ### FSP-005 — Source-map composition and source navigation
 
 **Question:** Can transformed runtime locations map back to the original `.ts` source accurately?
