@@ -1,0 +1,1114 @@
+{
+  "runTimestamp": "2026-12-04T20:22:25.869Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "vscode": [
+      "1.149.0",
+      "fd90a6deb021003d28f232fd2199a70348aa3d28",
+      "x64"
+    ],
+    "typescript": "Version 5.9.3"
+  },
+  "versions": [
+    {
+      "line": "26",
+      "executable": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe",
+      "version": "v26.13.1",
+      "available": true
+    },
+    {
+      "line": "24",
+      "executable": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v24.13.1\\node.exe",
+      "version": "v24.13.1",
+      "available": true
+    },
+    {
+      "line": "22",
+      "executable": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v22.21.1\\node.exe",
+      "version": "v22.21.1",
+      "available": true
+    }
+  ],
+  "perVersion": {
+    "22": {
+      "baselineCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "baselineEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "probeModes": {
+        "worker": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"worker\",\"workerThread\":true,\"nodeVersion\":\"v22.21.1\",\"preloadVisible\":true}",
+          "stderr": ""
+        },
+        "spawn": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"spawn\",\"code\":0,\"child\":{\"nodeVersion\":\"v22.21.1\",\"preloadVisible\":false,\"execArgv\":[\"-e\",\"process.stdout.write(JSON.stringify({ nodeVersion: process.version, preloadVisible: Boolean(globalThis.__FSP003_HOOKS__), execArgv: process.execArgv }))\"]}}",
+          "stderr": ""
+        },
+        "fork": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"fork\",\"message\":{\"nodeVersion\":\"v22.21.1\",\"preloadVisible\":true,\"claimedPid\":\"49988\",\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        },
+        "cluster": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"cluster\",\"message\":{\"nodeVersion\":\"v22.21.1\",\"preloadVisible\":true,\"isWorker\":false,\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        }
+      },
+      "failureScenarios": {
+        "missingCjsPreload": {
+          "status": 1,
+          "signal": null,
+          "error": null,
+          "stdout": "",
+          "stderr": "node:internal/modules/cjs/loader:1386\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-003\\preload\\missing.cjs'\r\nRequire stack:\r\n- internal/preload\r\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)\r\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\r\n    at Function._load (node:internal/modules/cjs/loader:1192:37)\r\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\r\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\r\n    at node:internal/modules/cjs/loader:1989:12\r\n    at loadPreloadModules (node:internal/process/pre_execution:755:5)\r\n    at setupUserModules (node:internal/process/pre_execution:230:5) {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: [ 'internal/preload' ]\r\n}\r\n\r\nNode.js v22.21.1\r\n"
+        },
+        "registerFail": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "throwTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "invalidTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "conflictAbort": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainEsm": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftUnmapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftRemapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "deregisterCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"transformedList\":[]}",
+          "stderr": ""
+        }
+      },
+      "cjsReport": {
+        "format": "commonjs",
+        "nodeVersion": "v22.21.1",
+        "base": "main.js",
+        "values": [
+          "cjs-0:4",
+          "cjs-1:6"
+        ],
+        "dep": "cjs-dep:cjs",
+        "exc": "cjs-excluded-ok",
+        "transformedList": [
+          "fixtures/cjs-app/compiled/helper.js",
+          "fixtures/cjs-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "require",
+          "preloadOrderIndex": 1,
+          "pid": 47772,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v22.21.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 6,
+            "loadCalls": 6,
+            "inspected": 6,
+            "transformed": 2,
+            "excluded": 4,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0352,
+            "totalResolveMs": 3.5458,
+            "totalLoadMs": 6.0877,
+            "totalTransformMs": 0.3284,
+            "uptimeSincePreloadMs": 1429.4799
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/cjs-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "commonjs",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/node_modules/fsp003-dep-cjs/index.js",
+              "category": "node_modules",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-require"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 5271552,
+            "heapUsed": 706352
+          }
+        },
+        "done": true
+      },
+      "esmReport": {
+        "format": "esm",
+        "nodeVersion": "v22.21.1",
+        "base": "main.js",
+        "values": [
+          "esm-0:4",
+          "esm-1:6"
+        ],
+        "dep": "esm-dep:esm",
+        "exc": "esm-excluded-ok",
+        "transformedList": [
+          "fixtures/esm-app/compiled/helper.js",
+          "fixtures/esm-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "import",
+          "preloadOrderIndex": 1,
+          "pid": 52012,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v22.21.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 7,
+            "loadCalls": 7,
+            "inspected": 7,
+            "transformed": 2,
+            "excluded": 5,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0554,
+            "totalResolveMs": 6.9565,
+            "totalLoadMs": 4.6479,
+            "totalTransformMs": 0.3484,
+            "uptimeSincePreloadMs": 1430.3115
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/esm-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:url",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/node_modules/fsp003-dep-esm/index.js",
+              "category": "node_modules",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-import"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 6017024,
+            "heapUsed": 322096
+          }
+        },
+        "done": true
+      }
+    },
+    "24": {
+      "baselineCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "baselineEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "probeModes": {
+        "worker": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"worker\",\"workerThread\":true,\"nodeVersion\":\"v24.13.1\",\"preloadVisible\":true}",
+          "stderr": ""
+        },
+        "spawn": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"spawn\",\"code\":0,\"child\":{\"nodeVersion\":\"v24.13.1\",\"preloadVisible\":false,\"execArgv\":[\"-e\",\"process.stdout.write(JSON.stringify({ nodeVersion: process.version, preloadVisible: Boolean(globalThis.__FSP003_HOOKS__), execArgv: process.execArgv }))\"]}}",
+          "stderr": ""
+        },
+        "fork": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"fork\",\"message\":{\"nodeVersion\":\"v24.13.1\",\"preloadVisible\":true,\"claimedPid\":\"34460\",\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        },
+        "cluster": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"cluster\",\"message\":{\"nodeVersion\":\"v24.13.1\",\"preloadVisible\":true,\"isWorker\":false,\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        }
+      },
+      "failureScenarios": {
+        "missingCjsPreload": {
+          "status": 1,
+          "signal": null,
+          "error": null,
+          "stdout": "",
+          "stderr": "node:internal/modules/cjs/loader:1451\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-003\\preload\\missing.cjs'\r\nRequire stack:\r\n- internal/preload\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1448:15)\r\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)\r\n    at Module._load (node:internal/modules/cjs/loader:1234:25)\r\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\r\n    at Module.require (node:internal/modules/cjs/loader:1548:12)\r\n    at node:internal/modules/cjs/loader:2097:12\r\n    at loadPreloadModules (node:internal/process/pre_execution:698:5)\r\n    at initializeModuleLoaders (node:internal/process/pre_execution:238:5) {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: [ 'internal/preload' ]\r\n}\r\n\r\nNode.js v24.13.1\r\n"
+        },
+        "registerFail": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "throwTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "invalidTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "conflictAbort": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainEsm": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftUnmapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftRemapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "deregisterCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"transformedList\":[]}",
+          "stderr": ""
+        }
+      },
+      "cjsReport": {
+        "format": "commonjs",
+        "nodeVersion": "v24.13.1",
+        "base": "main.js",
+        "values": [
+          "cjs-0:4",
+          "cjs-1:6"
+        ],
+        "dep": "cjs-dep:cjs",
+        "exc": "cjs-excluded-ok",
+        "transformedList": [
+          "fixtures/cjs-app/compiled/helper.js",
+          "fixtures/cjs-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "require",
+          "preloadOrderIndex": 1,
+          "pid": 42744,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v24.13.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 6,
+            "loadCalls": 6,
+            "inspected": 6,
+            "transformed": 2,
+            "excluded": 4,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0199,
+            "totalResolveMs": 1.7345,
+            "totalLoadMs": 1.7377,
+            "totalTransformMs": 0.173,
+            "uptimeSincePreloadMs": 1414.068
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/cjs-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "commonjs",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/node_modules/fsp003-dep-cjs/index.js",
+              "category": "node_modules",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-require"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 1216512,
+            "heapUsed": 698600
+          }
+        },
+        "done": true
+      },
+      "esmReport": {
+        "format": "esm",
+        "nodeVersion": "v24.13.1",
+        "base": "main.js",
+        "values": [
+          "esm-0:4",
+          "esm-1:6"
+        ],
+        "dep": "esm-dep:esm",
+        "exc": "esm-excluded-ok",
+        "transformedList": [
+          "fixtures/esm-app/compiled/helper.js",
+          "fixtures/esm-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "import",
+          "preloadOrderIndex": 1,
+          "pid": 29624,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v24.13.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 7,
+            "loadCalls": 7,
+            "inspected": 7,
+            "transformed": 2,
+            "excluded": 5,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0224,
+            "totalResolveMs": 3.8085,
+            "totalLoadMs": 2.5039,
+            "totalTransformMs": 0.2999,
+            "uptimeSincePreloadMs": 1419.1644
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/esm-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:url",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/node_modules/fsp003-dep-esm/index.js",
+              "category": "node_modules",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-import"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 2772992,
+            "heapUsed": 377160
+          }
+        },
+        "done": true
+      }
+    },
+    "26": {
+      "baselineCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedCjs": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+        "stderr": ""
+      },
+      "baselineEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "hookedEsm": {
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+        "stderr": ""
+      },
+      "probeModes": {
+        "worker": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"worker\",\"workerThread\":true,\"nodeVersion\":\"v26.13.1\",\"preloadVisible\":true}",
+          "stderr": ""
+        },
+        "spawn": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"spawn\",\"code\":0,\"child\":{\"nodeVersion\":\"v26.13.1\",\"preloadVisible\":false,\"execArgv\":[\"-e\",\"process.stdout.write(JSON.stringify({ nodeVersion: process.version, preloadVisible: Boolean(globalThis.__FSP003_HOOKS__), execArgv: process.execArgv }))\"]}}",
+          "stderr": ""
+        },
+        "fork": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"fork\",\"message\":{\"nodeVersion\":\"v26.13.1\",\"preloadVisible\":true,\"claimedPid\":\"1148\",\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        },
+        "cluster": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"kind\":\"cluster\",\"message\":{\"nodeVersion\":\"v26.13.1\",\"preloadVisible\":true,\"isWorker\":false,\"execArgv\":[\"--require\",\"C:\\\\Users\\\\alain\\\\OneDrive\\\\Documents\\\\dev\\\\DevPost\\\\ts-visual-debugger\\\\spike\\\\fsp-003\\\\preload\\\\preload-cjs.cjs\"]}}",
+          "stderr": ""
+        }
+      },
+      "failureScenarios": {
+        "missingCjsPreload": {
+          "status": 1,
+          "signal": null,
+          "error": null,
+          "stdout": "",
+          "stderr": "node:internal/modules/cjs/loader:1607\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-003\\preload\\missing.cjs'\r\nRequire stack:\r\n- internal/preload\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\r\n    at node:internal/modules/cjs/loader:2269:12\r\n    at loadPreloadModules (node:internal/process/pre_execution:823:5)\r\n    at initializeModuleLoaders (node:internal/process/pre_execution:318:5) {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: [ 'internal/preload' ]\r\n}\r\n\r\nNode.js v26.13.1\r\n"
+        },
+        "registerFail": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "throwTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "invalidTransform": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "conflictAbort": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "chainEsm": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_ESM_STDOUT:esm-0:4,esm-1:6;esm-dep:esm;esm-excluded-ok\nFSP003_ESM_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftUnmapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "lineShiftRemapped": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "FSP003_CJS_STDOUT:cjs-0:4,cjs-1:6;cjs-dep:cjs;cjs-excluded-ok\nFSP003_CJS_STDOUT:done\n",
+          "stderr": ""
+        },
+        "deregisterCjs": {
+          "status": 0,
+          "signal": null,
+          "error": null,
+          "stdout": "{\"transformedList\":[]}",
+          "stderr": ""
+        }
+      },
+      "cjsReport": {
+        "format": "commonjs",
+        "nodeVersion": "v26.13.1",
+        "base": "main.js",
+        "values": [
+          "cjs-0:4",
+          "cjs-1:6"
+        ],
+        "dep": "cjs-dep:cjs",
+        "exc": "cjs-excluded-ok",
+        "transformedList": [
+          "fixtures/cjs-app/compiled/helper.js",
+          "fixtures/cjs-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "require",
+          "preloadOrderIndex": 1,
+          "pid": 52116,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v26.13.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 6,
+            "loadCalls": 6,
+            "inspected": 6,
+            "transformed": 2,
+            "excluded": 4,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0303,
+            "totalResolveMs": 33.3494,
+            "totalLoadMs": 2.756,
+            "totalTransformMs": 0.3244,
+            "uptimeSincePreloadMs": 1479.9285
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/cjs-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "commonjs",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/cjs-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "commonjs",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/cjs-app/node_modules/fsp003-dep-cjs/index.js",
+              "category": "node_modules",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-require"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 1507328,
+            "heapUsed": 227200
+          }
+        },
+        "done": true
+      },
+      "esmReport": {
+        "format": "esm",
+        "nodeVersion": "v26.13.1",
+        "base": "main.js",
+        "values": [
+          "esm-0:4",
+          "esm-1:6"
+        ],
+        "dep": "esm-dep:esm",
+        "exc": "esm-excluded-ok",
+        "transformedList": [
+          "fixtures/esm-app/compiled/helper.js",
+          "fixtures/esm-app/compiled/main.js"
+        ],
+        "secondaryLog": [],
+        "hookReport": {
+          "preloadKind": "import",
+          "preloadOrderIndex": 1,
+          "pid": 37340,
+          "ppid": 49860,
+          "isMainThread": true,
+          "threadId": 0,
+          "nodeVersion": "v26.13.1",
+          "registerHooksAvailable": true,
+          "claim": {
+            "isTarget": true,
+            "reason": "claimed-atomic-token"
+          },
+          "registered": true,
+          "registrationError": null,
+          "enabled": true,
+          "deregistered": false,
+          "transformMode": "preserve-lines",
+          "failMode": "none",
+          "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+          "excludedSubstrings": [
+            "generated-excluded"
+          ],
+          "counts": {
+            "resolveCalls": 7,
+            "loadCalls": 7,
+            "inspected": 7,
+            "transformed": 2,
+            "excluded": 5,
+            "errors": 0
+          },
+          "timing": {
+            "registerMs": 0.0259,
+            "totalResolveMs": 3.2334,
+            "totalLoadMs": 2.6557,
+            "totalTransformMs": 0.2242,
+            "uptimeSincePreloadMs": 1415.809
+          },
+          "modules": [
+            {
+              "relPath": "fixtures/esm-app/compiled/main.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "node:fs",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:path",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "node:url",
+              "category": "node-builtin",
+              "format": "builtin",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/node_modules/fsp003-dep-esm/index.js",
+              "category": "node_modules",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/helper.js",
+              "category": "workspace-app",
+              "format": "module",
+              "decision": "transformed",
+              "mapReason": "line-preserving-append",
+              "transformed": true
+            },
+            {
+              "relPath": "fixtures/esm-app/compiled/generated-excluded/ignored.js",
+              "category": "excluded-directory",
+              "format": "module",
+              "decision": "excluded",
+              "transformed": false
+            }
+          ],
+          "errors": [],
+          "orderTrace": [
+            "fsp003-import"
+          ],
+          "memoryDeltaBytes": {
+            "rss": 2084864,
+            "heapUsed": 428224
+          }
+        },
+        "done": true
+      }
+    }
+  },
+  "commands": [
+    "npm install",
+    "npm run build",
+    "node --require preload/preload-cjs.cjs fixtures/cjs-app/compiled/main.js",
+    "node --import preload/preload-esm.mjs fixtures/esm-app/compiled/main.js"
+  ]
+}

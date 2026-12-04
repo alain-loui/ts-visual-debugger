@@ -1,0 +1,7 @@
+{
+  "name": "fsp003-esm-fixture",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "compiled/main.js"
+}

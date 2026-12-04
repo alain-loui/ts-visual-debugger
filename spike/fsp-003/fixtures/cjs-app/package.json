@@ -1,0 +1,7 @@
+{
+  "name": "fsp003-cjs-fixture",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "main": "compiled/main.js"
+}

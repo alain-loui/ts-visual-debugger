@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FSP-003 CJS Baseline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/compiled/main.js",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "FSP003_APP_OUT": "${workspaceFolder}/fsp003-cjs-debug-result.json"
+      },
+      "outFiles": ["${workspaceFolder}/compiled/*.js"],
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}

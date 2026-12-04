@@ -1,0 +1,109 @@
+{
+  "format": "commonjs",
+  "nodeVersion": "v24.13.1",
+  "base": "main.js",
+  "values": [
+    "cjs-0:4",
+    "cjs-1:6"
+  ],
+  "dep": "cjs-dep:cjs",
+  "exc": "cjs-excluded-ok",
+  "transformedList": [
+    "fixtures/cjs-app/compiled/helper.js",
+    "fixtures/cjs-app/compiled/main.js"
+  ],
+  "secondaryLog": [],
+  "hookReport": {
+    "preloadKind": "require",
+    "preloadOrderIndex": 1,
+    "pid": 42744,
+    "ppid": 49860,
+    "isMainThread": true,
+    "threadId": 0,
+    "nodeVersion": "v24.13.1",
+    "registerHooksAvailable": true,
+    "claim": {
+      "isTarget": true,
+      "reason": "claimed-atomic-token"
+    },
+    "registered": true,
+    "registrationError": null,
+    "enabled": true,
+    "deregistered": false,
+    "transformMode": "preserve-lines",
+    "failMode": "none",
+    "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+    "excludedSubstrings": [
+      "generated-excluded"
+    ],
+    "counts": {
+      "resolveCalls": 6,
+      "loadCalls": 6,
+      "inspected": 6,
+      "transformed": 2,
+      "excluded": 4,
+      "errors": 0
+    },
+    "timing": {
+      "registerMs": 0.0199,
+      "totalResolveMs": 1.7345,
+      "totalLoadMs": 1.7377,
+      "totalTransformMs": 0.173,
+      "uptimeSincePreloadMs": 1414.068
+    },
+    "modules": [
+      {
+        "relPath": "fixtures/cjs-app/compiled/main.js",
+        "category": "workspace-app",
+        "format": "commonjs",
+        "decision": "transformed",
+        "mapReason": "line-preserving-append",
+        "transformed": true
+      },
+      {
+        "relPath": "node:fs",
+        "category": "node-builtin",
+        "format": "builtin",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "node:path",
+        "category": "node-builtin",
+        "format": "builtin",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "fixtures/cjs-app/compiled/helper.js",
+        "category": "workspace-app",
+        "format": "commonjs",
+        "decision": "transformed",
+        "mapReason": "line-preserving-append",
+        "transformed": true
+      },
+      {
+        "relPath": "fixtures/cjs-app/compiled/generated-excluded/ignored.js",
+        "category": "excluded-directory",
+        "format": "commonjs",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "fixtures/cjs-app/node_modules/fsp003-dep-cjs/index.js",
+        "category": "node_modules",
+        "decision": "excluded",
+        "transformed": false
+      }
+    ],
+    "errors": [],
+    "orderTrace": [
+      "fsp003-require"
+    ],
+    "memoryDeltaBytes": {
+      "rss": 1216512,
+      "heapUsed": 698600
+    }
+  },
+  "done": true
+}

@@ -1,0 +1,62 @@
+{
+  "format": "commonjs",
+  "nodeVersion": "v22.21.1",
+  "base": "main.js",
+  "values": [
+    "cjs-0:4",
+    "cjs-1:6"
+  ],
+  "dep": "cjs-dep:cjs",
+  "exc": "cjs-excluded-ok",
+  "transformedList": [],
+  "secondaryLog": [],
+  "hookReport": {
+    "preloadKind": "require",
+    "preloadOrderIndex": 1,
+    "pid": 47924,
+    "ppid": 49860,
+    "isMainThread": true,
+    "threadId": 0,
+    "nodeVersion": "v22.21.1",
+    "registerHooksAvailable": true,
+    "claim": {
+      "isTarget": false,
+      "reason": "claim-file-held(claimedBy=51208,currentPid=47924)"
+    },
+    "registered": false,
+    "registrationError": null,
+    "enabled": true,
+    "deregistered": false,
+    "transformMode": "preserve-lines",
+    "failMode": "throw-transform",
+    "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+    "excludedSubstrings": [
+      "generated-excluded"
+    ],
+    "counts": {
+      "resolveCalls": 0,
+      "loadCalls": 0,
+      "inspected": 0,
+      "transformed": 0,
+      "excluded": 0,
+      "errors": 0
+    },
+    "timing": {
+      "registerMs": 0,
+      "totalResolveMs": 0,
+      "totalLoadMs": 0,
+      "totalTransformMs": 0,
+      "uptimeSincePreloadMs": 1423.2318
+    },
+    "modules": [],
+    "errors": [],
+    "orderTrace": [
+      "fsp003-require"
+    ],
+    "memoryDeltaBytes": {
+      "rss": 5169152,
+      "heapUsed": 578280
+    }
+  },
+  "done": true
+}

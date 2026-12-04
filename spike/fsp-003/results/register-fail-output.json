@@ -1,0 +1,64 @@
+{
+  "format": "commonjs",
+  "nodeVersion": "v22.21.1",
+  "base": "main.js",
+  "values": [
+    "cjs-0:4",
+    "cjs-1:6"
+  ],
+  "dep": "cjs-dep:cjs",
+  "exc": "cjs-excluded-ok",
+  "transformedList": [],
+  "secondaryLog": [],
+  "hookReport": {
+    "preloadKind": "require",
+    "preloadOrderIndex": 1,
+    "pid": 51208,
+    "ppid": 49860,
+    "isMainThread": true,
+    "threadId": 0,
+    "nodeVersion": "v22.21.1",
+    "registerHooksAvailable": true,
+    "claim": {
+      "isTarget": true,
+      "reason": "claimed-atomic-token"
+    },
+    "registered": false,
+    "registrationError": "simulated hook registration failure",
+    "enabled": true,
+    "deregistered": false,
+    "transformMode": "preserve-lines",
+    "failMode": "register-fail",
+    "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+    "excludedSubstrings": [
+      "generated-excluded"
+    ],
+    "counts": {
+      "resolveCalls": 0,
+      "loadCalls": 0,
+      "inspected": 0,
+      "transformed": 0,
+      "excluded": 0,
+      "errors": 0
+    },
+    "timing": {
+      "registerMs": 0,
+      "totalResolveMs": 0,
+      "totalLoadMs": 0,
+      "totalTransformMs": 0,
+      "uptimeSincePreloadMs": 1413.9436
+    },
+    "modules": [],
+    "errors": [
+      "simulated hook registration failure"
+    ],
+    "orderTrace": [
+      "fsp003-require"
+    ],
+    "memoryDeltaBytes": {
+      "rss": 4857856,
+      "heapUsed": 581616
+    }
+  },
+  "done": true
+}

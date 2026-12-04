@@ -1,0 +1,17 @@
+{
+  "name": "fsp-003-node-module-hooks-spike",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Disposable feasibility harness for FSP-003 (Node module-hook compatibility)",
+  "scripts": {
+    "build": "tsc -p fixtures/cjs-app/tsconfig.json && tsc -p fixtures/esm-app/tsconfig.json",
+    "test": "node run-test.mjs",
+    "test:debugger": "node run-debugger.mjs",
+    "test:all": "npm run build && npm test && npm run test:debugger"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vscode/test-electron": "^2.4.1",
+    "typescript": "^5.9.3"
+  }
+}

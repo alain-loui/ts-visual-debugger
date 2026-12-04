@@ -221,16 +221,28 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Validation required:** none for the spike; production spec must define the snapshot family before implementation.
 - **Affected:** `19` §2/§3, `18` §7.2, FR-003, ADR-009.
 
-## ADR-025 — Architecture baseline ratified; FSP-001 passed; FSP-002 authorized
+## ADR-025 — Architecture baseline ratified; FSP-001/FSP-002 completed; FSP-003 authorized
 
 - **Status:** Accepted
-- **Date:** 2026-12-04 (updated 2026-12-04 for FSP-002 authorization)
-- **Context:** ADR-018 through ADR-024 completed the runtime-model correction pass and the final contract-consistency pass. The product owner reviewed the decision summaries, the correction reports and the cross-document consistency audit, authorized FSP-001, and subsequently reviewed and accepted the completed FSP-001 evidence (`spike/fsp-001-dap-observer` @ `7090467`).
+- **Date:** 2026-12-04 (updated 2026-12-04 for FSP-003 authorization)
+- **Context:** ADR-018 through ADR-024 completed the runtime-model correction pass and the final contract-consistency pass. The product owner reviewed the decision summaries, the correction reports and the cross-document consistency audit, authorized and accepted FSP-001 (`7090467`) and FSP-002 (`c3331d4` / `ca12e31` within tested scope), and authorized FSP-003.
 - **Decision:** ADR-018 through ADR-024 remain ratified as design decisions with status `Accepted (design; implementation validation pending)` (with ADR-024 implementation deferred). Documents 05, 14, 17, 18, 19 and 20 constitute the approved architectural baseline.
-  - **FSP-001 (DAP Observer and Debugger Preservation):** Completed and assessed as **PASS** (`spike/fsp-001-dap-observer` @ `7090467`).
-  - **FSP-002 (Non-persistent Launch Bootstrap Injection):** Explicitly authorized for execution on `2026-12-04` (scope: Non-persistent Launch Bootstrap Injection only).
-  - **FSP-003 onward:** Not authorized; require separate explicit authorization after FSP-002 review.
+  - **FSP-001 (DAP Observer and Debugger Preservation):** **PASS** (`spike/fsp-001-dap-observer` @ `7090467`, Node `v26.13.1` historical baseline).
+  - **FSP-002 (Non-persistent Launch Bootstrap Injection):** **PASS within tested scope; process isolation PARTIALLY PASS** (`spike/fsp-002-launch-bootstrap` @ `c3331d4` / close-out `ca12e31`, Node `v26.13.1` historical baseline).
+  - **FSP-003 (Node Module-Hook Compatibility):** Explicitly authorized for execution on `2026-12-04` with authorized compatibility matrix: **Node.js 26** (required primary target), **Node.js 24** (required primary target), and **Node.js 22** (experimental compatibility target).
+  - **FSP-004 onward:** Not authorized; require separate explicit authorization after FSP-003 review.
 - **Alternatives considered:** ratifying with implementation validation (rejected: no evidence exists yet); deferring all experimentation (rejected: the architecture explicitly gates on spike evidence); authorizing multiple FSPs simultaneously (rejected: sequential gated validation).
 - **Consequences:** Settled design questions may not be reopened without new contradictory evidence. Ratification confers no experimental validation and no production-implementation authorization; the distinction between design acceptance, experimental validation and production readiness is binding.
-- **Validation evidence:** FSP-001 **PASS** (`spike/fsp-001/REPORT.md`, `spike/fsp-001/results/comparison.json` @ `7090467`). FSP-002 **PASS within tested scope (process isolation PARTIALLY PASS)** (`spike/fsp-002/REPORT.md`, evidence baseline `spike/fsp-002/results/comparison.json` @ `c3331d4` on `spike/fsp-002-launch-bootstrap`; tested on Windows `win32 10.0.26100 x64`, Node `v26.13.1`, VS Code `1.149.0`, direct Node `launch`, `console: "internalConsole"`, `spawnSync()` isolation only; `spawn`/`fork`/`cluster`/`worker_threads` and Node `22`/`24` untested). FSP-003 onward remain unauthorized pending product-owner review.
+- **Validation evidence:** FSP-001 **PASS** (`spike/fsp-001/REPORT.md` @ `7090467`). FSP-002 **PASS within tested scope (process isolation PARTIALLY PASS)** (`spike/fsp-002/REPORT.md` @ `c3331d4` / `ca12e31`). FSP-003 outcomes will be recorded per tested Node.js major version against `20-feasibility-spike-plan.md` pass criteria.
 - **Affected:** all project-definition documents, `.kiro/specs/001-runtime-observation-feasibility/`.
+
+## ADR-025 — FSP-003 execution record
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-04
+- **Context:** FSP-003 was authorized as a disposable module-hook feasibility experiment on Windows for Node 26, 24, and 22.
+- **Decision:** Record FSP-003 as **PARTIAL PASS**. Preserve `module.registerHooks()` as a constrained implementation candidate; do not promote it to a production commitment or mark ordinary js-debug preservation complete.
+- **Evidence:** `spike/fsp-003/REPORT.md` and `spike/fsp-003/results/comparison.json`. Tested Node patch versions: `v26.13.1`, `v24.13.1`, and `v22.21.1`; VS Code `1.149.0`; TypeScript `5.9.3`; Windows `win32 10.0.26100 x64`.
+- **Confirmed:** synchronous hook availability, CJS/ESM CLI preservation, eligibility exclusions, secondary-loader chaining, conflict fail-open behavior, deregistration, missing-preload failure, and remap modes.
+- **Partial:** `worker_threads`, `fork`, and `cluster` inherited preload propagation is documented rather than isolated; the hooked js-debug baseline-versus-hooked suite failed to reach its intended breakpoint and is unresolved.
+- **Consequences:** FSP-004 remains unauthorized until owner review of this partial result.

@@ -1,0 +1,11 @@
+{
+  "name": "fsp003-module-hooks",
+  "publisher": "ts-flow-debugger",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.149.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": ["onDebug"]
+}

@@ -1,0 +1,117 @@
+{
+  "format": "esm",
+  "nodeVersion": "v22.21.1",
+  "base": "main.js",
+  "values": [
+    "esm-0:4",
+    "esm-1:6"
+  ],
+  "dep": "esm-dep:esm",
+  "exc": "esm-excluded-ok",
+  "transformedList": [
+    "fixtures/esm-app/compiled/helper.js",
+    "fixtures/esm-app/compiled/main.js"
+  ],
+  "secondaryLog": [],
+  "hookReport": {
+    "preloadKind": "import",
+    "preloadOrderIndex": 1,
+    "pid": 52012,
+    "ppid": 49860,
+    "isMainThread": true,
+    "threadId": 0,
+    "nodeVersion": "v22.21.1",
+    "registerHooksAvailable": true,
+    "claim": {
+      "isTarget": true,
+      "reason": "claimed-atomic-token"
+    },
+    "registered": true,
+    "registrationError": null,
+    "enabled": true,
+    "deregistered": false,
+    "transformMode": "preserve-lines",
+    "failMode": "none",
+    "workspaceRoot": "c:\\users\\alain\\onedrive\\documents\\dev\\devpost\\ts-visual-debugger\\spike\\fsp-003",
+    "excludedSubstrings": [
+      "generated-excluded"
+    ],
+    "counts": {
+      "resolveCalls": 7,
+      "loadCalls": 7,
+      "inspected": 7,
+      "transformed": 2,
+      "excluded": 5,
+      "errors": 0
+    },
+    "timing": {
+      "registerMs": 0.0554,
+      "totalResolveMs": 6.9565,
+      "totalLoadMs": 4.6479,
+      "totalTransformMs": 0.3484,
+      "uptimeSincePreloadMs": 1430.3115
+    },
+    "modules": [
+      {
+        "relPath": "fixtures/esm-app/compiled/main.js",
+        "category": "workspace-app",
+        "format": "module",
+        "decision": "transformed",
+        "mapReason": "line-preserving-append",
+        "transformed": true
+      },
+      {
+        "relPath": "node:fs",
+        "category": "node-builtin",
+        "format": "builtin",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "node:path",
+        "category": "node-builtin",
+        "format": "builtin",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "node:url",
+        "category": "node-builtin",
+        "format": "builtin",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "fixtures/esm-app/node_modules/fsp003-dep-esm/index.js",
+        "category": "node_modules",
+        "format": "module",
+        "decision": "excluded",
+        "transformed": false
+      },
+      {
+        "relPath": "fixtures/esm-app/compiled/helper.js",
+        "category": "workspace-app",
+        "format": "module",
+        "decision": "transformed",
+        "mapReason": "line-preserving-append",
+        "transformed": true
+      },
+      {
+        "relPath": "fixtures/esm-app/compiled/generated-excluded/ignored.js",
+        "category": "excluded-directory",
+        "format": "module",
+        "decision": "excluded",
+        "transformed": false
+      }
+    ],
+    "errors": [],
+    "orderTrace": [
+      "fsp003-import"
+    ],
+    "memoryDeltaBytes": {
+      "rss": 6017024,
+      "heapUsed": 322096
+    }
+  },
+  "done": true
+}
