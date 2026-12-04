@@ -1,0 +1,90 @@
+{
+  "mode": "on",
+  "failures": [],
+  "steps": {
+    "extensionActive": true,
+    "breakpointSourceLine": 26,
+    "breakpointRegistered": true,
+    "sessionStarted": {
+      "parent": {
+        "id": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "type": "pwa-node",
+        "name": "fsp001-fixture"
+      },
+      "target": {
+        "id": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+        "type": "pwa-node",
+        "name": "main.js [22532] « fsp001-fixture",
+        "parentId": "9d4af769-dda1-44f9-8076-a685b2c36c5c"
+      }
+    },
+    "breakpointHit": {
+      "topFrameName": "pausePoint",
+      "line": 26,
+      "expectedLine": 26,
+      "sourceName": "fixture/main.ts",
+      "mappedToOriginalTs": true
+    },
+    "stackTrace": {
+      "totalFrames": 11,
+      "frameNames": [
+        "pausePoint",
+        "work",
+        "main",
+        "<anonymous>"
+      ]
+    },
+    "scopeNames": [
+      "Local: pausePoint",
+      "Closure",
+      "Global"
+    ],
+    "variableNames": [
+      "i",
+      "this",
+      "add",
+      "fs",
+      "marker",
+      "OUT",
+      "pausePoint",
+      "sideEffect",
+      "sleep",
+      "work"
+    ],
+    "variablesObserved": true,
+    "stepOver": {
+      "fromLine": 26,
+      "toLine": 27,
+      "topFrame": "pausePoint"
+    },
+    "stepIn": {
+      "topFrame": "marker",
+      "line": 14,
+      "depth": 12
+    },
+    "secondBreakpointStop": {
+      "topFrame": "pausePoint",
+      "line": 26
+    },
+    "pauseWhileRunning": {
+      "confirmedRunningBeforePause": true,
+      "topFrame": "process.processTimers",
+      "line": 604
+    },
+    "sessionTerminated": true
+  },
+  "notes": [
+    "configured type='node'; runtime session type='pwa-node' (parent/child=true)"
+  ],
+  "markerFile": "markers-on.txt",
+  "markerCount": 5,
+  "markers": "start:3\nside-effect:5\npause 0\npause 1\ndone\n",
+  "expectedMarkers": [
+    "start:3",
+    "side-effect:5",
+    "pause 0",
+    "pause 1",
+    "done"
+  ],
+  "markersComplete": true
+}
