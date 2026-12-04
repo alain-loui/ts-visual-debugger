@@ -58,7 +58,7 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The target process loads the bootstrap; normal debugger behavior remains intact; no project configuration file is written or modified; failures are surfaced without silently falling back to false trace claims.
 
-**Status (2026-12-04):** **PASS** (tested on Windows `win32 10.0.26100 x64`, Node `v26.13.1`, VS Code `1.149.0`, `console: "internalConsole"`). Evidence recorded in `spike/fsp-002/REPORT.md` and `spike/fsp-002/results/comparison.json` on branch `spike/fsp-002-launch-bootstrap`; requires pre-launch bootstrap existence guard to fail open before `--require` injection. FSP-003 remains unauthorized pending review.
+**Status (2026-12-04):** **PASS (within tested scope; process isolation PARTIALLY PASS)** — tested on Windows `win32 10.0.26100 x64`, Node `v26.13.1`, VS Code `1.149.0`, direct Node `launch`, `console: "internalConsole"`. Evidence recorded in `spike/fsp-002/REPORT.md` and `spike/fsp-002/results/comparison.json` (evidence baseline commit `c3331d4` on `spike/fsp-002-launch-bootstrap`); requires pre-launch bootstrap existence guard to fail open before `--require` injection. Process isolation was verified only for `child_process.spawnSync()` and an external sibling `spawnSync()` Node process (`child_process.spawn()`, `child_process.fork()`, `cluster`, and `worker_threads` remain untested, and `fork`/`cluster`/`worker_threads` inherit `process.execArgv` by default). FSP-003 remains unauthorized pending review.
 
 ### FSP-003 — Node module-hook compatibility
 
