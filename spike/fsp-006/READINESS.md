@@ -193,6 +193,43 @@ The result for unsupported context must be explicit:
 
 Unknown is not evidence of a relationship and must not create a graph edge.
 
+Correlation gaps should be diagnosed in four explicit ways:
+
+1. `parentInvocation: unknown` — propagation or call evidence did not establish a parent;
+2. `asyncContext: unknown` — no supported context was observed;
+3. `promiseId: unknown` — no instrumented site established a live promise identity;
+4. synthetic coverage/diagnostic records — SDK or harness behavior could not capture the intended observation.
+
+A transport sequence hole is a trace-gap, not an async-correlation gap. It must not be used to infer an async parent or Promise relationship.
+
+## 13.1 Relationship classification
+
+| Relationship | Observed evidence | Inferred evidence | Cannot be established |
+|---|---|---|---|
+| Caller invocation | Instrumented call expression plus caller/callee entries | None in FSP-006 | Dynamic calls, uninstrumented callee, missing call-site data |
+| Promise continuation | Observed live promise plus observed continuation in a known context | No causal inference is permitted | Custom thenable or context-loss continuation |
+| Async parent | Successful direct propagation through `AsyncLocalStorage` or direct call instrumentation | Explicit, tested correlation rule only if approved later | Timer/callback context loss or timestamps alone |
+| Promise phase | Observation at creation/continuation/fulfillment/rejection site | A later-observed live Promise may receive `creation-unobserved` | Universal Promise lifecycle without an instrumented site |
+| Cross-worker/process relation | Independent process/thread identities only | None | Causality across process/thread boundaries |
+| Exception propagation | Direct throw/catch/await/callback pairing | None in the first lane | Only timing or matching message/location |
+
+`inferred` relationships must remain visually and semantically distinct in the graph contract. FSP-006 does not permit inferred async edges to be upgraded to observed.
+
+## 13.2 Recommended implementation boundary
+
+The implementation boundary for FSP-006 should be:
+
+- use `AsyncLocalStorage` for supported async propagation;
+- add `AsyncResource` only for an identified callback or integration case that cannot preserve context otherwise;
+- mint `promiseId` in a dedicated WeakMap namespace;
+- preserve process and thread scope in every context record;
+- emit unknown context/correlation rather than a guessed parent;
+- never derive causality from sequence adjacency or timestamps;
+- emit synthetic coverage records for missing or unsupported observations;
+- keep worker and child-process correlation outside the initial implementation lane.
+
+This boundary preserves the runtime model and keeps unsupported async behavior visible instead of silently approximate.
+
 ## 14. Deterministic replay
 
 FSP-006 must verify replay invariants:
@@ -274,3 +311,28 @@ Repeat only the supported main-thread lane on Node `26.13.1`, then Node `24.13.1
 ## 19. Stop point
 
 FSP-006 remains unexecuted. The next required action is explicit owner review and authorization to execute FSP-006.
+
+## 20. Completion checklist
+
+Prompt 06 is complete only when the readiness package covers every required area:
+
+- [x] Promises and async/await;
+- [x] timers;
+- [x] EventEmitter and callbacks;
+- [x] microtasks and task queues;
+- [x] nested and concurrent asynchronous calls;
+- [x] error propagation;
+- [x] cancellation;
+- [x] worker boundaries;
+- [x] temporal ordering versus causal evidence;
+- [x] process/thread and invocation identity distinctions;
+- [x] Promise identity versus async-context identity;
+- [x] observed, inferred and unavailable/unknown relationship outcomes;
+- [x] missing-context diagnosis and trace-gap distinction;
+- [x] deterministic replay requirements;
+- [x] fixture matrix;
+- [x] acceptance criteria;
+- [x] risks;
+- [x] implementation boundary;
+- [x] recommended test order;
+- [x] no production implementation or FSP-006 execution.
