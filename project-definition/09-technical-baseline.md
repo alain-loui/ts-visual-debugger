@@ -4,86 +4,88 @@
 
 Use a **modular TypeScript extension** with explicit boundaries between VS Code integration, debugger integration, source analysis, runtime observation, event processing, graph modeling, trace storage and the webview client.
 
-Do not introduce microservices at the outset. The product is an editor extension with local runtime integration; a modular monolith/extension architecture is the simpler starting point. Separate worker processes or workers may be introduced if performance, isolation or runtime constraints justify them.
+Do not introduce microservices at the outset. The product is an editor extension with local runtime integration; a modular extension architecture is the simpler starting point. Separate workers or processes may be introduced if performance, isolation or runtime constraints justify them.
+
+The detailed proposed architecture is in `18-system-architecture.md`; current platform evidence is in `17-technical-feasibility-assessment.md`.
 
 ## 2. Proposed technology baseline
 
-| Area | Preferred baseline | Status |
+| Concern | Preferred technology/direction | Status |
 |---|---|---|
-| Main implementation language | TypeScript | Selected direction |
-| Extension platform | VS Code Extension API | Selected direction |
-| Extension runtime | Node.js extension host | Selected direction for desktop extension |
-| Debug integration | VS Code Debug API and DAP observations; existing JS/Node debugger | Provisional; validate API access and compatibility |
-| Existing debugger reference | Microsoft `vscode-js-debug` | Preferred integration target; do not fork by default |
-| Static source analysis | TypeScript Compiler API | Preferred baseline |
-| Runtime observation | Instrumentation plus debugger/runtime protocol evidence | Feasibility decision required |
-| Initial runtime | Node.js TypeScript applications | Initial scope baseline |
-| Visualization shell | VS Code Webview | Preferred baseline |
-| Webview framework | React + TypeScript | Preferred, subject to bundle/performance review |
-| Graph rendering | SVG for semantic/interactive elements; Canvas or hybrid rendering if scale requires it | Open implementation choice |
-| Graph layout | Evaluate ELK.js or equivalent during visualization spike | Not selected |
-| Animation | Controlled request/frame scheduling or a suitable animation library | Open implementation choice; evidence-driven |
-| Testing | Unit, integration, VS Code extension tests, runtime fixtures, property-based tests | Required strategy; tools to select during setup |
-| Build/package | TypeScript build/bundling and VSIX packaging | Tooling to confirm during setup |
-| Repository | Git + public GitHub repository | Required for intended distribution/hackathon alignment |
+| Extension language | TypeScript | Baseline |
+| Runtime | Node.js | Baseline |
+| Extension integration | VS Code Extension API | Baseline |
+| Debugger | Existing VS Code JavaScript/Node debugger (`js-debug`) | Baseline direction |
+| Debug observation | VS Code `DebugAdapterTracker` and `DebugSession` APIs | Baseline direction |
+| Protocol | Debug Adapter Protocol (DAP) | Baseline |
+| Static source model | Compiler-neutral adapter over TypeScript program/AST/semantic APIs | Baseline direction; concrete API open |
+| Runtime instrumentation | Session-scoped Node preload and module transformation | Candidate; validate loader support |
+| Runtime event transport | Session-scoped local IPC | Baseline direction |
+| Async context | Node `AsyncLocalStorage`; `AsyncResource` for specific callback integrations | Preferred candidate |
+| UI | VS Code Webview with React + TypeScript | Preferred |
+| Graph rendering | SVG/Canvas hybrid candidate | Benchmark before final selection |
+| Graph layout | Evaluate directed/hierarchical layout engines | Open |
+| Testing | Unit, integration, VS Code extension, fixture, property and performance tests | Baseline direction |
+| Packaging | VS Code VSIX / Marketplace tooling | Baseline |
 
-## 3. Debugging integration strategy
+## 3. TypeScript compiler-version constraint
 
-The preferred starting direction is to **complement the existing VS Code JavaScript/Node.js debugger**, not immediately replace it with a custom debugger adapter.
+TypeScript 7.0 is a native Go-based compiler release and does not ship a programmatic API. The TypeScript 7.1 Beta announcement describes a new API with separate sync, async, filesystem and AST entry points. The current stable TypeScript 6 API is available through `@typescript/typescript6` for tools that require programmatic access during the transition.
 
-The extension should use supported VS Code debugging APIs and DAP-level information for session lifecycle and available debug state. It must not assume DAP exposes every assignment or data transfer. A separate runtime observation mechanism may be required for deeper data-flow capture.
+The product must place compiler-specific operations behind `CompilerAdapter`. Do not bind the graph or event domain to a concrete compiler API. Evaluate the TypeScript 6 compatibility API and TypeScript 7.1 Beta separately. A beta API must not become a production dependency until its stability and required feature coverage are reviewed.
 
-A custom DAP adapter or fork of `js-debug` is not approved at this stage. It may be considered only if feasibility evidence shows that required capabilities cannot be delivered safely through a companion architecture and an architecture decision records the trade-offs.
+Runtime instrumentation is a separate subsystem; the static-analysis API is not automatically the runtime source-transform engine.
 
-## 4. Runtime instrumentation options to investigate
+## 4. Node.js module-hook constraint
 
-The feasibility phase must compare options such as:
+Node's `module.registerHooks()` supports synchronous in-thread module customization and load hooks that can transform loaded source. Current Node documentation labels this API Release Candidate. It is the leading instrumentation candidate, not an accepted stable dependency. The minimum Node version, loader ordering, CommonJS/ESM behavior and interaction with `js-debug` must be proven in the feasibility spike.
 
-- TypeScript compiler transforms or a controlled build-time transform.
-- Runtime loader/preload instrumentation for supported Node.js module systems.
-- Debugger/Inspector protocol observations and the extent of safe coexistence with the active debugger.
-- Source-map generation and mapping accuracy for transformed code.
-- Selective instrumentation versus broad instrumentation.
+The first implementation must not add a second Inspector session by default. DAP observation plus a separate instrumented event channel is the proposed approach.
 
-No single technique is approved until tests show that it can coexist with supported debugger configurations, preserve source navigation, avoid modifying user files unexpectedly, and provide acceptable overhead.
+## 5. Initial compatibility lane
 
-## 5. Conceptual module layout
+The first trace-enabled support target is local VS Code Desktop and a directly launched local Node.js process. Start with compiled JavaScript with source maps to TypeScript. Test CommonJS and ESM separately. Attach sessions, npm/pnpm/yarn launchers, custom loader chains, workers and child processes are not assumed supported until separately validated.
 
-The eventual source tree is expected to separate:
+## 6. Proposed source layout
 
-- `extension/` — activation, commands, views and configuration.
-- `debug/` — session tracking and DAP/debugger integration.
-- `analysis/` — TypeScript project loading, AST/symbol analysis and source identities.
-- `instrumentation/` — transformation/runtime setup and source-map support.
-- `collector/` — runtime event ingestion and transport.
-- `events/` — event schemas, validation, ordering and normalization.
-- `correlation/` — mapping runtime evidence to static entities.
+After the architecture is approved, implementation modules are expected to align with the following responsibilities:
+
+- `extension/` — activation, commands, views and session integration.
+- `debug/` — DAP observation and launch configuration handling.
+- `analysis/` — compiler adapters and workspace/source model.
+- `instrumentation/` — runtime bootstrap, transformation adapters and trace SDK.
+- `transport/` — local IPC and protocol validation.
+- `events/` — event schemas, ordering and normalization.
+- `correlation/` — mapping runtime evidence to static entities and invocations.
 - `graph/` — domain graph, projections and history reconstruction.
 - `storage/` — bounded session trace storage and snapshots.
 - `webview/` — React UI, graph rendering and user interaction.
 - `shared/` — versioned contracts shared across extension host and webview.
 - `test/` — unit, integration, fixture, property and performance tests.
 
-This is a conceptual structure only. The final package boundaries should be established after the technical design and build-system spike.
+This is a conceptual layout. Final package boundaries follow the feasibility spike and approved design.
 
-## 6. Core architectural contracts
+## 7. Core architectural contracts
 
 - Runtime collectors emit versioned events; they do not directly manipulate the UI.
 - Static analysis emits a source model; it does not claim runtime execution.
+- DAP observation captures debugger state, not universal data-flow telemetry.
 - Correlation preserves evidence provenance and confidence.
 - The graph engine is a UI-independent domain component.
 - The webview consumes validated presentation models, not raw arbitrary runtime objects.
 - Trace history is bounded and session-scoped by default.
 - Debug session lifecycle and trace lifecycle are separate but correlated.
+- Compiler and instrumentation APIs are isolated behind adapters.
 
-## 7. Key technical references
+## 8. Key technical references
 
 - [VS Code Extension API](https://code.visualstudio.com/api)
 - [VS Code Debugging API](https://code.visualstudio.com/api/extension-guides/debugger-extension)
 - [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)
 - [Microsoft JavaScript Debugger (`vscode-js-debug`)](https://github.com/microsoft/vscode-js-debug)
-- [TypeScript Compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API)
+- [TypeScript 7.0 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+- [TypeScript 7.1 Beta announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/)
+- [Node.js module customization hooks](https://nodejs.org/api/module.html)
 - [Node.js Inspector API](https://nodejs.org/api/inspector.html)
+- [Node.js async context tracking](https://nodejs.org/api/async_context.html)
 - [VS Code Webview API](https://code.visualstudio.com/api/extension-guides/webview)
-
-These references are starting points for validation, not proof that every desired integration is supported.

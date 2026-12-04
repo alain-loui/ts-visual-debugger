@@ -1,0 +1,203 @@
+# 20 — Technical Feasibility Spike Plan
+
+- **Status:** Approved next engineering activity; no product implementation is authorized by this plan alone.
+- **Primary outcome:** Evidence that the chosen debugger-companion and instrumentation approach can coexist with ordinary Node.js debugging and preserve original TypeScript source navigation.
+
+## 1. Spike objective
+
+Build a small, disposable technical test harness—not the production extension—to answer the highest-risk questions with repeatable experiments. Every experiment must preserve logs, fixture source, observed output, measurements, limitations and a decision recommendation.
+
+## 2. Fixture project
+
+Create a deliberately small Node.js TypeScript fixture with:
+
+- a `main.ts` entry point;
+- two imported modules;
+- nested and recursive function calls;
+- primitive parameters and return values;
+- local variable initialization and reassignment;
+- a shared object with a property mutation;
+- an async function using `await` and a timer/promise;
+- an exception path;
+- one CommonJS build and one ESM build; and
+- compiled JavaScript with source maps back to TypeScript.
+
+The fixture must include an uninstrumented baseline and deterministic test inputs/outputs.
+
+## 3. Experiments
+
+### FSP-001 — DAP observer and debugger preservation
+
+**Question:** Can the extension observe the target `js-debug` session and relevant DAP state while leaving normal debugging usable?
+
+**Experiment:**
+
+1. Create a minimal VS Code extension harness.
+2. Register a tracker factory for the actual debug type used by the installed JavaScript debugger.
+3. Log only allowlisted DAP message categories and metadata; do not log arbitrary values.
+4. Start the fixture through the normal debugger.
+5. Verify breakpoint, pause, continue, step-over, step-into, stack and variable inspection.
+6. Record lifecycle and protocol events seen by the tracker.
+
+**Pass criteria:** The tracker identifies the session and observes relevant DAP traffic; ordinary debugging controls behave the same as without the extension; the tracker does not mutate messages or destabilize the adapter.
+
+### FSP-002 — Non-persistent launch bootstrap injection
+
+**Question:** Can the extension start a supported flow-traced debug session while keeping the user's original launch configuration unchanged?
+
+**Experiment:**
+
+1. Read a supported Node `launch` configuration.
+2. Clone it in memory.
+3. Add a bootstrap argument to the Node runtime arguments without overwriting debugger-owned `NODE_OPTIONS`.
+4. Start the cloned configuration through VS Code's debugging API.
+5. Compare the original `.vscode/launch.json` bytes before and after.
+6. Verify debugger attach, breakpoints and termination.
+
+**Initial restriction:** Direct Node runtime launch only. npm/pnpm/yarn and attach scenarios are separate experiments.
+
+**Pass criteria:** The target process loads the bootstrap; normal debugger behavior remains intact; no project configuration file is written or modified; failures are surfaced without silently falling back to false trace claims.
+
+### FSP-003 — Node module-hook compatibility
+
+**Question:** Can a session-scoped Node bootstrap use the synchronous module load hook to transform selected application modules without breaking the loader chain?
+
+**Experiment:**
+
+1. Use the Node version matrix selected for the spike.
+2. Register a synchronous `module.registerHooks()` load hook from a preload module.
+3. Call the next loader first and transform only eligible workspace application modules.
+4. Test CommonJS and ESM independently.
+5. Exclude `node_modules`, built-ins and configured generated directories.
+6. Test that another loader can be chained or that the conflict is detected safely.
+7. Verify hook deregistration/disable and target process shutdown behavior.
+
+**Pass criteria:** The fixture runs with the same output and expected side effects; the bootstrap does not block ordinary debug startup; only eligible modules are transformed; conflicts fail safely. The API's Release Candidate status must be recorded as a product dependency risk.
+
+### FSP-004 — Minimal runtime instrumentation
+
+**Question:** Can we instrument supported code and produce correct function and data-transfer events?
+
+**Experiment:**
+
+1. Compare a JavaScript AST transformation path with a TypeScript compiler transformation path.
+2. Start with function entry/exit and argument/return capture only.
+3. Add variable initialization/update and object mutation in separate test passes.
+4. Ensure generated code preserves return values, thrown errors, `this`, recursion and supported async behavior.
+5. Keep transformed code in memory; do not write into the source project.
+6. Use a schema-versioned runtime SDK and local event channel.
+
+**Pass criteria:** The exact expected event sequence and source IDs match fixture expectations; uninstrumented application outputs and intended side effects match baseline; unsupported syntax is skipped with a coverage notice.
+
+### FSP-005 — Source-map composition and source navigation
+
+**Question:** Can transformed runtime locations map back to the original `.ts` source accurately?
+
+**Experiment:**
+
+1. Compile fixture TypeScript with external source maps.
+2. Transform the generated JavaScript and generate a new source map.
+3. Compose maps to the original TypeScript.
+4. Trigger events and breakpoints on transformed functions.
+5. Verify file, line and column at each event.
+6. Test nested/combined maps and map-missing behavior.
+
+**Pass criteria:** All supported fixture event locations resolve to the expected TypeScript location within a documented tolerance; invalid maps produce an explicit unknown/generated location rather than a guessed location.
+
+### FSP-006 — Async context and invocation correlation
+
+**Question:** Which promise/callback flows preserve causality using `AsyncLocalStorage`?
+
+**Experiment:**
+
+1. Trace nested synchronous calls.
+2. Trace `async`/`await` and promise chains.
+3. Trace timers and standard Node callbacks.
+4. Test a custom thenable and callback API that may lose context.
+5. Add `AsyncResource` only for an identified integration case.
+
+**Pass criteria:** The harness correctly correlates the documented supported cases and reports unknown/incomplete context for unsupported cases. It must never attach a child invocation to a parent without evidence.
+
+### FSP-007 — Event transport, safety and backpressure
+
+**Question:** Can high-frequency events be delivered locally without creating an unsafe or unbounded channel?
+
+**Experiment:**
+
+1. Create a session-scoped IPC endpoint (named pipe or Unix-domain socket).
+2. Authenticate the runtime SDK using a one-time session token.
+3. Validate all incoming payloads against a versioned schema.
+4. Enforce message, event, queue and value-snapshot limits.
+5. Disconnect the collector while the app is running.
+6. Attempt malformed, oversized and unauthenticated messages.
+
+**Pass criteria:** No unauthenticated message is accepted; queues remain bounded; the target application continues if visualization transport fails; a visible trace gap is recorded; cleanup removes endpoints and temporary resources.
+
+### FSP-008 — TypeScript compiler adapter comparison
+
+**Question:** Which compiler API should power the source model across the TypeScript 6/7 transition?
+
+**Experiment:**
+
+1. Implement the minimum source-model extraction behind a compiler-neutral interface.
+2. Test TypeScript 6 API via `@typescript/typescript6`.
+3. Test TypeScript 7.1 Beta's new API for parsing, program construction, semantic queries and incremental update.
+4. Test resource disposal and memory behavior.
+5. Test the fixture's syntax and representative project references.
+6. Record any missing transformation/emission features separately; static analysis does not require that the same API perform runtime transformation.
+
+**Pass criteria:** A compiler adapter can build the required file/function/symbol model and update it incrementally for the selected compatibility lane. Beta API usage must remain isolated until stable.
+
+### FSP-009 — Graph renderer and UI throughput
+
+**Question:** Which rendering model supports the initial graph sizes and animated events without blocking the UI?
+
+**Experiment:**
+
+1. Generate deterministic graph fixtures at multiple node/edge/event scales.
+2. Compare SVG, Canvas and hybrid Canvas + DOM/SVG overlay.
+3. Test zoom, pan, search, selection, filtering, animation pause and reduced motion.
+4. Measure frame responsiveness, memory and update latency.
+5. Evaluate a worker for layout computation if the main thread becomes saturated.
+
+**Pass criteria:** The UI remains responsive at a declared benchmark envelope; graph rendering is evidence-aware; users can reduce motion and inspect edges/values without depending on color alone.
+
+### FSP-010 — Instrumentation overhead and behavior preservation
+
+**Question:** What cost does each capture level add, and does it change application behavior?
+
+**Experiment:**
+
+1. Run the uninstrumented fixture repeatedly.
+2. Run function-level capture repeatedly.
+3. Run variable/data-flow capture repeatedly.
+4. Run deep/selected capture repeatedly.
+5. Compare execution time, memory, event count and output/side-effect assertions.
+6. Include event-burst and dropped-transport scenarios.
+
+**Pass criteria:** Measurements are repeatable and reported; no release threshold is invented before data; behavioral differences are investigated and documented; instrumentation levels have clearly stated costs.
+
+## 4. Required spike outputs
+
+Each FSP must produce:
+
+- experiment source code and fixture inputs;
+- reproducible run instructions;
+- observed logs and expected-vs-actual comparison;
+- pass/fail/partial result;
+- platform and version matrix;
+- limitations and follow-up work;
+- measured overhead where applicable; and
+- recommendation for the relevant architecture decision record.
+
+## 5. Architecture exit criteria
+
+The architecture may be marked ready for first implementation feature specs when FSP-001 through FSP-006 pass for the chosen narrow compatibility lane, FSP-007 passes its security and boundedness checks, and FSP-008/009/010 have sufficient evidence to select stable implementation baselines and performance budgets.
+
+A failed approach is a valid spike result. It should lead to a different documented design, not pressure to claim success.
+
+## 6. Kiro workflow
+
+This work is represented as a **Design-First Kiro spec** because the immediate goal is to validate a proposed technical architecture under strict runtime compatibility and performance constraints. The spec's `design.md` records the hypotheses and experiments; `requirements.md` defines spike acceptance criteria; `tasks.md` makes the experiments executable and trackable.
+
+Kiro guidance: https://kiro.dev/docs/specs/best-practices/

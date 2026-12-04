@@ -1,8 +1,8 @@
 # Project Definition and Requirements
 
-This directory is the project's authoritative product-definition baseline. It answers **what problem we are solving, for whom, why the product exists, what it must do, what quality attributes it must satisfy, and which decisions remain open**.
+This directory is the authoritative product-definition and system-engineering baseline. It records the problem, users, product intent, capabilities, system requirements, constraints, technical feasibility evidence, proposed architecture, runtime event contracts, experiments, risks and decisions.
 
-It is deliberately separate from `.kiro/`. Kiro steering is concise agent context; Kiro specs are feature-level engineering workflows. Neither should become a competing source of truth for the product's overall purpose and constraints.
+It is deliberately separate from `.kiro/`. Project-definition documents describe the product and the system. Kiro steering supplies persistent agent context, while Kiro specs organize bounded research or implementation work.
 
 ## Document index
 
@@ -24,13 +24,26 @@ It is deliberately separate from `.kiro/`. Kiro steering is concise agent contex
 | `13-glossary.md` | Shared terminology |
 | `14-decision-log.md` | Decisions, provisional choices and decision process |
 | `15-kiroween-submission-alignment.md` | Mapping to the supplied Kiroween 2026 submission requirements |
+| `16-reference-register.md` | Official technical references used by the feasibility assessment |
+| `17-technical-feasibility-assessment.md` | Evidence-based feasibility findings, limitations and unresolved risks |
+| `18-system-architecture.md` | Proposed system architecture, component boundaries, flows and failure behavior |
+| `19-runtime-event-and-correlation-model.md` | Runtime event contract, identity, ordering, evidence and correlation semantics |
+| `20-feasibility-spike-plan.md` | Reproducible technical experiments and architecture exit criteria |
 
-## Reading order
+## Recommended reading order
 
-Start with 00–04 to understand the product. Then review 05–09 for capability, requirements, quality and technical boundaries. Finally review 10–15 for uncertainty, risk, verification, terminology, decisions and hackathon alignment.
+1. **Product foundation:** 00–05.
+2. **System requirements:** 06–08 and 12–13.
+3. **Technical baseline and feasibility:** 09–10 and 17.
+4. **Proposed architecture and event semantics:** 18–19.
+5. **Validation plan and governance:** 20, then 11, 14–16.
 
-## Requirements status
+## Requirements and architecture status
 
-Requirements in this starter pack are **system-level baseline requirements**. They are not yet decomposed into implementation-ready feature specs. Each requirement has an identifier so future feature specs, tests and release evidence can trace back to it.
+The product-level requirements are a system-level baseline. They are not all decomposed into implementation-ready feature specs.
 
-A requirement may be refined when technical discovery exposes a constraint. Such refinement must preserve the user need, record the reason, and update linked documents. Unverified implementation assumptions must not be presented as product capabilities.
+The architecture in documents 17–20 is a proposed, evidence-informed design. Public API capabilities have been distinguished from runtime instrumentation hypotheses. In particular, debugger protocol observation is not treated as a continuous variable-assignment stream, and the proposed Node module-hook path remains a candidate until the feasibility experiments pass.
+
+The first Kiro spec, `.kiro/specs/001-runtime-observation-feasibility/`, is a **Design-First technical feasibility spec**. It validates the riskiest architectural assumptions. It is not a production feature spec and does not authorize implementation of the whole product.
+
+A requirement or architecture decision may be refined when experiments expose a constraint. Preserve traceability, record the evidence and rationale, and update linked documents. Do not present unverified implementation assumptions as supported product capabilities.

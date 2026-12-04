@@ -5,30 +5,34 @@ inclusion: always
 
 ## Current baseline
 
-- Primary language: TypeScript.
-- Platform: Visual Studio Code extension API.
-- Initial target runtime: Node.js TypeScript applications.
-- Static source analysis: TypeScript Compiler API is the preferred baseline.
-- Debug integration: complement the existing VS Code JavaScript/Node.js debugger first; DAP and VS Code debug APIs are the initial integration surfaces to investigate.
-- Custom interface: VS Code Webview is preferred; React + TypeScript is the current UI framework preference.
-- Visualization: evaluate SVG and Canvas/hybrid rendering using measured graph scale and interaction requirements.
+- Primary implementation language: TypeScript.
+- Platform: Visual Studio Code Desktop extension API.
+- Initial runtime target: local Node.js applications written in TypeScript.
+- Debugger direction: complement the existing VS Code JavaScript debugger; do not replace it initially.
+- Debug observation: use VS Code debug-session APIs and the read-access `DebugAdapterTracker` for DAP state; do not assume DAP exposes every assignment or transfer.
+- Runtime data flow: use a separate, opt-in, session-scoped instrumentation channel; no second Inspector session by default.
+- Static analysis: use a compiler-neutral `CompilerAdapter`; evaluate TypeScript 6 API compatibility and TypeScript 7.1 API separately.
+- Custom interface: VS Code Webview with React + TypeScript is preferred.
+- Visualization: evaluate SVG, Canvas and hybrid rendering using measured graph scale and interaction requirements.
 - Architecture: modular TypeScript extension; no microservices unless evidence justifies separate processes/services.
 
 ## Provisional items
 
-Runtime instrumentation method, Inspector coexistence, source-map strategy, exact graph layout engine, animation library, test runner, build system, supported version matrix and trace storage strategy are not frozen. Validate them with technical spikes and record decisions.
+The runtime bootstrap mechanism, use of Node `module.registerHooks()`, transformer/parser stack, source-map composition, minimum Node version, TypeScript compiler adapter, exact graph renderer/layout engine, trace persistence and supported launch matrix are not frozen. Node synchronous module hooks are currently documented as Release Candidate. TypeScript 7.1's new API was announced in beta; isolate it behind an adapter until stable and validated.
 
 ## Critical technical constraints
 
 - Standard debugger controls must remain usable.
-- DAP data alone must not be assumed to reveal every assignment or data transfer.
+- DAP data must not be assumed to reveal every assignment or data transfer.
+- Do not attach a second Inspector session by default.
 - Runtime instrumentation must be session-scoped, reversible, measurable and safe.
-- Do not silently rewrite user source files.
+- Do not silently rewrite user source files or overwrite debugger-managed `NODE_OPTIONS`.
 - Source maps must map transformed execution back to original TypeScript wherever supported.
 - All event/value queues and trace retention must be bounded.
-- Static, observed and inferred evidence must remain distinct.
+- Static, observed, inferred and unavailable evidence must remain distinct.
 - Source and runtime values remain local by default; no remote transmission by default.
+- Runtime events sent to the webview must be schema-validated and sanitized.
 
 ## References
 
-Consult `project-definition/09-technical-baseline.md` and `10-assumptions-constraints-and-open-questions.md` before choosing implementation details.
+Consult `project-definition/17-technical-feasibility-assessment.md`, `18-system-architecture.md` and `20-feasibility-spike-plan.md` before implementation decisions.

@@ -1,40 +1,57 @@
 # TypeScript Flow Debugger
 
-> **Project definition starter pack — documentation baseline, not an implementation release.**
+> **Project foundation and architecture baseline. Product implementation has not started.**
 
-TypeScript Flow Debugger is the working name for a Visual Studio Code extension that helps developers understand live program execution through a dynamic, interactive, animated visualization of their TypeScript codebase. It aims to show observed function execution, data transfers, value transformations, object relationships, execution paths, and connections between files and modules while a debug session is running.
+TypeScript Flow Debugger is a Visual Studio Code extension that aims to make execution and data movement understandable across a TypeScript codebase through a dynamic, interactive visualization. The product will combine a static structural view, runtime observations, a time-aware execution graph and an animated interface that distinguishes observed facts from static or inferred relationships.
 
-The intended product is a serious, maintainable developer tool. The project is not being constrained to a hackathon deadline or a throwaway prototype. Delivery will proceed through verified engineering stages, with the first supported runtime target being Node.js TypeScript applications unless feasibility work establishes a different sequence.
+The product is being engineered as a complete developer tool, not as a deadline-limited demonstration.
 
-## Where authoritative project information lives
+## Authoritative project information
 
-- [`project-definition/`](project-definition/README.md) contains the human-readable product definition, system-level requirements, constraints, risks, assumptions, and decision records.
-- [`.kiro/steering/`](.kiro/steering/product.md) contains concise persistent instructions for Kiro. These files guide Kiro but do not replace the authoritative project definition.
-- [`.kiro/specs/`](.kiro/specs/README.md) is reserved for feature-level Kiro specifications. Feature specs will be created when the related requirements and technical approach are ready for Kiro's requirements → design → tasks workflow.
-- [`.kiro/hooks/`](.kiro/hooks/README.md) is reserved for real, validated Kiro hook configurations. Hooks will be added after project scripts, safe triggers, and expected actions have been established.
+- [`project-definition/`](project-definition/README.md) — product definition, system requirements, technical feasibility, architecture, event contracts, risks and decisions.
+- [`.kiro/steering/`](.kiro/steering/product.md) — persistent Kiro project context and engineering constraints.
+- [`.kiro/specs/`](.kiro/specs/README.md) — feature and feasibility specs using Kiro's requirements/design/tasks workflow.
+- [`.kiro/hooks/`](.kiro/hooks/README.md) — reserved for executable hooks after project scripts and safe triggers exist.
 
-## Current project status
+## Current stage
 
-**Stage:** Product definition and requirements baseline.
+**Stage:** Feasibility design prepared; prototype experiments are the next work.
 
-**No implementation has been started by this starter pack.** The architecture is a proposed baseline with explicitly open feasibility questions. In particular, capturing detailed variable updates and data-flow events while preserving compatibility with the existing VS Code JavaScript debugger requires technical spikes before implementation decisions are frozen.
+The product-definition baseline, preliminary technical feasibility assessment, proposed system architecture, runtime event model and executable spike plan are in place. The architecture keeps the existing VS Code JavaScript debugger as execution controller, observes debugger state through DAP/session APIs, and proposes a separate session-scoped runtime instrumentation channel for detailed data-flow events. DAP alone is not assumed to provide every assignment or transfer.
 
-## How to begin
+The first Kiro spec is [`001-runtime-observation-feasibility`](.kiro/specs/001-runtime-observation-feasibility/README.md). It is a Design-First feasibility spike. The experiments have not yet been executed, and no production extension code has been started.
 
-1. Read [`project-definition/00-project-charter.md`](project-definition/00-project-charter.md).
-2. Read the problem, vision, scope, functional and non-functional requirements.
-3. Review [`project-definition/10-assumptions-constraints-and-open-questions.md`](project-definition/10-assumptions-constraints-and-open-questions.md) and [`project-definition/14-decision-log.md`](project-definition/14-decision-log.md).
-4. Open the project root in Kiro.
-5. Review the `.kiro/steering/` files and adjust them only through documented decisions.
-6. Conduct feasibility spikes before generating feature specs or implementing runtime instrumentation.
+## Read in this order
 
-## Important status language
+1. [`project-definition/00-project-charter.md`](project-definition/00-project-charter.md)
+2. [`project-definition/06-functional-requirements.md`](project-definition/06-functional-requirements.md)
+3. [`project-definition/07-non-functional-requirements.md`](project-definition/07-non-functional-requirements.md)
+4. [`project-definition/17-technical-feasibility-assessment.md`](project-definition/17-technical-feasibility-assessment.md)
+5. [`project-definition/18-system-architecture.md`](project-definition/18-system-architecture.md)
+6. [`project-definition/19-runtime-event-and-correlation-model.md`](project-definition/19-runtime-event-and-correlation-model.md)
+7. [`project-definition/20-feasibility-spike-plan.md`](project-definition/20-feasibility-spike-plan.md)
+8. [`.kiro/specs/001-runtime-observation-feasibility/`](.kiro/specs/001-runtime-observation-feasibility/README.md)
 
-- **Baseline:** accepted as the current project direction, but can be changed through a recorded decision.
-- **Provisional:** the preferred starting approach, pending feasibility evidence.
-- **Open:** not yet decided; do not silently assume an answer.
-- **Future capability:** part of the intended product direction, but not necessarily part of the first supported release.
+## Architecture status language
+
+- **Accepted:** Product or architectural direction agreed for the current baseline.
+- **Proposed:** Preferred design that still requires feasibility evidence.
+- **Open:** Not decided; do not silently assume an answer.
+- **Supported:** Verified in an explicit compatibility test matrix.
+
+## Important constraints
+
+- Accuracy before visual spectacle.
+- Standard debugging must remain usable.
+- DAP is not a continuous variable trace source.
+- Static, observed, inferred and unavailable relationships remain distinct.
+- Do not create a second Inspector session by default.
+- Do not modify user source files to enable tracing.
+- Source and runtime values remain local by default.
+- Runtime events, values, queues and graph history are bounded.
+- The compiler API and runtime instrumenter remain behind replaceable adapters.
+- No feature is complete until its acceptance criteria and tests pass.
 
 ## Hackathon context
 
-The attached Kiroween 2026 information is summarized in [`project-definition/15-kiroween-submission-alignment.md`](project-definition/15-kiroween-submission-alignment.md). Hackathon participation requirements are treated separately from product requirements. The product will continue to be engineered regardless of the event deadline; this does not imply that a late submission would remain eligible.
+Kiroween requirements are documented separately in [`project-definition/15-kiroween-submission-alignment.md`](project-definition/15-kiroween-submission-alignment.md). Competition eligibility and deadlines do not control product architecture or engineering quality.

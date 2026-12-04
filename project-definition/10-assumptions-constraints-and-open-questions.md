@@ -83,3 +83,46 @@ Choose a category only after a working product and judging narrative are clear. 
 6. **Webview spike:** render a small graph, receive versioned messages and validate selection/source-navigation flow.
 
 Each spike must produce code or a reproducible experiment, findings, limitations and a decision record. Do not convert assumptions into implementation facts without evidence.
+
+## 5. Findings from the 2026-12-04 feasibility review
+
+The following points refine the assumptions above:
+
+- VS Code's `DebugAdapterTracker` observes DAP messages; it is not a continuous variable-assignment event stream.
+- DAP variable/scopes inspection is tied to a suspended state, and references must not be treated as durable runtime identities.
+- The first proposed trace path is a session-scoped Node bootstrap and module instrumentation channel; `module.registerHooks()` is a Release Candidate API and must be tested before it is accepted.
+- A second same-thread Node Inspector session is not the default strategy because Node documents a breakpoint caveat.
+- TypeScript 7.0 does not expose a programmatic API; TypeScript 7.1 Beta introduces a new API. A compiler-adapter boundary is required.
+- Node `AsyncLocalStorage` can propagate async context but does not guarantee all custom callback/thenable paths retain it.
+
+## 6. Refined open questions
+
+### OQ-13 — Can the Node preload coexist with js-debug startup?
+
+Verify bootstrap ordering, `runtimeArgs` injection, `js-debug` bootloader behavior and breakpoint preservation. Do not overwrite debugger-owned `NODE_OPTIONS`.
+
+### OQ-14 — Does `module.registerHooks()` safely compose with other loaders?
+
+Test the release-candidate hook with CommonJS, ESM, user loaders and the js-debug launch path. Establish the minimum Node support policy only after evidence.
+
+### OQ-15 — Which AST transformation stack preserves JavaScript semantics and source maps?
+
+Compare JavaScript AST transformation and TypeScript compiler transformation for the supported syntax matrix. Include async functions, generators, recursion, `this`, exceptions and object mutation.
+
+### OQ-16 — Which TypeScript compiler API is the supported adapter target?
+
+Compare TypeScript 6 API compatibility with the TypeScript 7.1 Beta API. Keep beta APIs isolated until stable and verify whether the new API covers all required analysis operations.
+
+### OQ-17 — Can local IPC meet security and overhead requirements?
+
+Compare named pipes and Unix-domain sockets, authenticate each session, test malformed/oversized events, and benchmark queue/backpressure behavior.
+
+### OQ-18 — What is the first exact trace coverage matrix?
+
+Define syntax-level support for function entry/exit, parameter binding, return, local writes, object mutation, branch and async events. Distinguish supported, partial and unavailable cases.
+
+### OQ-19 — What initial Node/module support matrix is viable?
+
+Select tested versions and separate CommonJS, ESM, compiler output, native TypeScript and custom-loader configurations. The initial support lane is direct Node launch of compiled JS with TS source maps.
+
+The experiment sequence and pass criteria are in `20-feasibility-spike-plan.md`.

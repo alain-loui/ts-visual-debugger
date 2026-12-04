@@ -64,3 +64,75 @@ This log records the current baseline and prevents provisional design choices fr
 ## Decision process for future entries
 
 Each new decision should state: ID, title, status, date, context, decision, alternatives considered, consequences, validation evidence and affected requirements/documents. Use `Proposed`, `Accepted`, `Superseded` or `Rejected` consistently.
+
+## ADR-009 — DAP is the debugger observation channel, not the full trace source
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Context:** VS Code exposes a read-access `DebugAdapterTracker`; DAP variable inspection occurs through a stopped-session request flow.
+- **Decision:** Use DAP/debug-session APIs for lifecycle, control-state observation and paused-state inspection. Obtain continuous detailed data-flow events from a separate runtime instrumentation channel.
+- **Reason:** DAP does not expose every assignment or data transfer as a continuous stream.
+- **Consequences:** Instrumentation is a distinct subsystem with its own event schema, transport, failure handling and privacy controls.
+
+## ADR-010 — Do not attach a second Inspector session by default
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Context:** The existing JavaScript debugger already controls the target runtime. Node documentation warns that breakpoints with a same-thread Inspector session are not recommended.
+- **Decision:** The initial trace architecture will not create a second `inspector.Session` or Inspector WebSocket client.
+- **Reason:** Avoid competing runtime/debug-protocol control and potential breakpoint interference.
+- **Revisit condition:** A focused experiment proves coexistence and demonstrates capabilities that cannot be delivered through code instrumentation.
+
+## ADR-011 — Runtime instrumentation uses a separate target-process channel
+
+- **Status:** Proposed; feasibility validation required
+- **Date:** 2026-12-04
+- **Decision:** Evaluate a session-scoped Node preload plus module instrumentation and authenticated local IPC. `module.registerHooks()` is the leading load-hook candidate, not yet a production commitment.
+- **Reason:** It can potentially transform eligible modules in memory while preserving source files and keeping DAP separate.
+- **Validation:** CommonJS/ESM behavior, loader ordering, js-debug coexistence, source-map composition, application semantics, failure handling and performance.
+
+## ADR-012 — Compiler APIs are hidden behind an adapter
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Decision:** Static analysis will depend on a compiler-neutral `CompilerAdapter`. Evaluate the TypeScript 6 compatibility API and TypeScript 7.1 Beta API separately.
+- **Reason:** TypeScript 7.0 has no programmatic API, while TypeScript 7.1 introduces a redesigned API that is in beta according to the latest official announcement reviewed.
+- **Consequences:** Compiler-specific nodes/types must not leak into the graph/event domain. Runtime source transformation is evaluated independently.
+
+## ADR-013 — First trace-enabled launch lane is narrow
+
+- **Status:** Accepted as sequencing decision
+- **Date:** 2026-12-04
+- **Decision:** First target local VS Code Desktop, direct Node `launch`, compiled JavaScript with source maps to TypeScript, one process/main thread, and separately validated CommonJS/ESM.
+- **Reason:** Avoid claiming compatibility with npm launchers, attach sessions, custom loaders, workers and bundlers before tests exist.
+- **Consequences:** Broader environments remain planned compatibility expansions, not permanent product exclusions.
+
+## ADR-014 — Runtime telemetry uses local authenticated IPC
+
+- **Status:** Proposed; feasibility validation required
+- **Date:** 2026-12-04
+- **Decision:** Evaluate session-scoped named pipes/Unix-domain sockets with one-time authentication, schema validation, bounded messages and backpressure.
+- **Reason:** Keep source/runtime values local and separate trace telemetry from stdout/stderr and DAP.
+- **Validation:** Cross-platform behavior, endpoint permissions, spoofing resistance, queue bounds, reconnect/cleanup and overhead.
+
+## ADR-015 — Compiler source model, runtime evidence and graph are independent layers
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Decision:** Keep static source entities, runtime events, correlation and graph projections as separate versioned models.
+- **Reason:** Preserve the distinction between possible code relationships and relationships actually observed during a session.
+
+## ADR-016 — Graph renderer remains a benchmark decision
+
+- **Status:** Proposed
+- **Date:** 2026-12-04
+- **Decision:** Use React for the UI shell and evaluate SVG, Canvas and hybrid rendering for the graph surface.
+- **Reason:** Dynamic animated graphs can be event- and edge-heavy; the correct renderer depends on measured graph scale and interaction latency.
+
+## ADR-017 — First Kiro spec uses Design-First for feasibility
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Decision:** Create `.kiro/specs/001-runtime-observation-feasibility/` as a Design-First spec with design, requirements and tasks artifacts.
+- **Reason:** The immediate work is to test a proposed architecture and strict runtime constraints before committing the first production feature scope.
+- **Reference:** https://kiro.dev/docs/specs/best-practices/
