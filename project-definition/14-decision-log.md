@@ -244,5 +244,5 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Decision:** Record FSP-003 as **PARTIAL PASS**. Preserve `module.registerHooks()` as a constrained implementation candidate; do not promote it to a production commitment or mark ordinary js-debug preservation complete.
 - **Evidence:** `spike/fsp-003/REPORT.md` and `spike/fsp-003/results/comparison.json`. Tested Node patch versions: `v26.13.1`, `v24.13.1`, and `v22.21.1`; VS Code `1.149.0`; TypeScript `5.9.3`; Windows `win32 10.0.26100 x64`.
 - **Confirmed:** synchronous hook availability, CJS/ESM CLI preservation, eligibility exclusions, secondary-loader chaining, conflict fail-open behavior, deregistration, missing-preload failure, and remap modes.
-- **Partial:** `worker_threads`, `fork`, and `cluster` inherited preload propagation is documented rather than isolated; the hooked js-debug baseline-versus-hooked suite failed to reach its intended breakpoint and is unresolved.
+- **Partial:** `worker_threads`, `fork`, and `cluster` inherited preload propagation is documented rather than isolated. Hooked js-debug baseline-versus-hooked CJS verification passed on Node `v26.13.1` after a breakpoint-suite retry; Node `24`/`22` debugger lanes remain untested.
 - **Consequences:** FSP-004 remains unauthorized until owner review of this partial result.

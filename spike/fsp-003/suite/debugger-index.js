@@ -44,7 +44,8 @@ async function getStoppedSession(hooked) {
   fs.rmSync(path.join(fixtureRoot, 'fsp003-cjs-debug-result.json'), { force: true });
 
   const lines = fs.readFileSync(source, 'utf8').split(/\r?\n/);
-  const lineIndex = lines.findIndex((line) => line.includes('function pausePoint'));
+  const lineIndex = lines.findIndex((line) => line.includes('const label = `cjs-'));
+  if (lineIndex < 0) throw new Error('CJS pausePoint executable line not found');
   const breakpoint = new vscode.SourceBreakpoint(
     new vscode.Location(vscode.Uri.file(source), new vscode.Position(lineIndex, 0)),
     true,
@@ -59,44 +60,53 @@ async function getStoppedSession(hooked) {
   if (!ok) throw new Error('startDebugging returned false');
   const session = await poll(() => started.find((item) => !item.parentSession), 15000);
   if (!session) throw new Error('debug session did not start');
-  const target = await poll(async () => {
-    const candidates = started.filter((item) => item.parentSession && item.parentSession.id === session.id);
-    return candidates[0] || session;
-  }, 1000);
+  const target = await poll(() => {
+    const candidates = started.filter((item) =>
+      item.parentSession && item.parentSession.id === session.id
+    );
+    return candidates[0] || null;
+  }, 15000) || session;
 
   const stopped = await poll(async () => {
-    try {
-      const threads = await target.customRequest('threads');
-      if (!threads.threads.length) return null;
-      const threadId = threads.threads[0].id;
-      const stack = await target.customRequest('stackTrace', { threadId, startFrame: 0, levels: 20 });
-      if (stack.stackFrames.length && stack.stackFrames[0].name === 'pausePoint') {
-        return { threadId, stack };
-      }
-    } catch (_) {}
+    const candidates = [
+      target,
+      ...started.filter((item) => item !== target),
+    ];
+    for (const candidate of candidates) {
+      try {
+        const threads = await candidate.customRequest('threads');
+        if (!threads.threads.length) continue;
+        const threadId = threads.threads[0].id;
+        const stack = await candidate.customRequest('stackTrace', { threadId, startFrame: 0, levels: 20 });
+        if (stack.stackFrames.length && stack.stackFrames[0].name === 'pausePoint') {
+          return { threadId, stack, target: candidate };
+        }
+      } catch (_) {}
+    }
     return null;
   }, 20000);
 
   if (!stopped) throw new Error('pausePoint breakpoint was not reached');
 
+  const stoppedTarget = stopped.target;
   const frame = stopped.stack.stackFrames[0];
-  const scopes = await target.customRequest('scopes', { frameId: frame.id });
+  const scopes = await stoppedTarget.customRequest('scopes', { frameId: frame.id });
   const variableNames = [];
   for (const scope of scopes.scopes) {
     if (!scope.variablesReference) continue;
-    const vars = await target.customRequest('variables', { variablesReference: scope.variablesReference });
+    const vars = await stoppedTarget.customRequest('variables', { variablesReference: scope.variablesReference });
     variableNames.push(...vars.variables.map((item) => item.name));
   }
 
-  await target.customRequest('next', { threadId: stopped.threadId });
+  await stoppedTarget.customRequest('next', { threadId: stopped.threadId });
   await delay(300);
-  await target.customRequest('stepIn', { threadId: stopped.threadId });
+  await stoppedTarget.customRequest('stepIn', { threadId: stopped.threadId });
   await delay(300);
-  await target.customRequest('continue', { threadId: stopped.threadId });
+  await stoppedTarget.customRequest('continue', { threadId: stopped.threadId });
   await delay(300);
-  await target.customRequest('pause', { threadId: stopped.threadId });
-  await target.customRequest('continue', { threadId: stopped.threadId });
-  await poll(() => !started.some((item) => item === target), 10000);
+  await stoppedTarget.customRequest('pause', { threadId: stopped.threadId });
+  await stoppedTarget.customRequest('continue', { threadId: stopped.threadId });
+  await poll(() => !started.some((item) => item === stoppedTarget), 10000);
 
   vscode.debug.removeBreakpoints([breakpoint]);
   startSub.dispose();
@@ -104,7 +114,7 @@ async function getStoppedSession(hooked) {
 
   return {
     hooked,
-    sessionType: target.type,
+    sessionType: stoppedTarget.type,
     topFrame: frame.name,
     line: frame.line,
     sourcePath: frame.source && frame.source.path,

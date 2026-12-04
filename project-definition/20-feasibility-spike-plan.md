@@ -77,7 +77,7 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The fixture runs with the same output and expected side effects; the bootstrap does not block ordinary debug startup; only eligible modules are transformed; conflicts fail safely. The API's Release Candidate status must be recorded as a product dependency risk.
 
-**Status (2026-12-04):** **PARTIAL PASS** — exact Node `v26.13.1`, `v24.13.1`, and `v22.21.1` behavior is recorded in `spike/fsp-003/REPORT.md` and `spike/fsp-003/results/comparison.json`. CJS/ESM CLI behavior, filtering, chaining, failures, and deregistration passed. `spawn` isolation passed; `fork`/`cluster`/`worker_threads` showed inherited preload visibility and are not defensibly isolated. The added js-debug hooked breakpoint suite did not reach its breakpoint, so ordinary debugger preservation remains unresolved. FSP-004 remains unauthorized.
+**Status (2026-12-04):** **PARTIAL PASS** — exact Node `v26.13.1`, `v24.13.1`, and `v22.21.1` behavior is recorded in `spike/fsp-003/REPORT.md` and `spike/fsp-003/results/comparison.json`. CJS/ESM CLI behavior, filtering, chaining, failures, and deregistration passed. `spawn` isolation passed; `fork`/`cluster`/`worker_threads` showed inherited preload visibility and are not defensibly isolated. A corrected js-debug baseline-versus-hooked CJS retry passed on Node `v26.13.1`, mapping the breakpoint to original TypeScript and exercising debugger controls; Node `24`/`22` debugger lanes remain untested. FSP-004 remains unauthorized.
 
 ### FSP-004 — Minimal runtime instrumentation
 

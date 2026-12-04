@@ -20,6 +20,7 @@
 | Node 22 experimental | `v22.21.1` |
 
 Machine-readable evidence: `spike/fsp-003/results/comparison.json`.
+The js-debug retry evidence: `spike/fsp-003/results/debugger-comparison.json`.
 
 ## 2. Commands executed
 
@@ -47,12 +48,12 @@ These results do not claim ordinary js-debug preservation in a hooked session be
 | Criterion | Result | Notes |
 |---|---|---|
 | Baseline/hooked output and side effects | **PASS** | CJS and ESM stdout and fixture values matched on 22/24/26 |
-| Ordinary js-debug behavior | **PARTIAL / UNRESOLVED** | Existing FSP-001/002 evidence covers ordinary debugging; FSP-003 baseline-versus-hooked suite failed to reach its breakpoint |
+| Ordinary js-debug behavior | **PASS for tested CJS lane** | Retry reached `pausePoint` in baseline and hooked `pwa-node` sessions, with original-TS line 10, stack/scopes/variables, next, step-in, continue, pause, continue and termination |
 | Eligible-module-only transformation | **PASS** | Built-ins, `node_modules`, and `generated-excluded` were excluded; helper/main were transformed |
 | CJS/ESM correctness | **PASS** | Independent CJS `--require` and ESM `--import` runs passed |
 | Loader chaining/conflict detection | **PASS for observed chaining** | CJS and ESM secondary-loader chains ran; conflict mode failed open |
 | Worker/child isolation | **PARTIAL** | Worker/fork/cluster exposed inherited preload in the harness; spawn was isolated; ownership markers prevented only the main-process hook claim in workers |
-| Source-map and original-source debugging | **PARTIAL** | Line-preserving and remapped map modes executed; hook-added breakpoint suites were not verified |
+| Source-map and original-source debugging | **PASS for tested CJS lane** | Line-preserving/remapped modes executed; baseline and hooked js-debug sessions mapped `pausePoint` to `src/main.ts:10` |
 | Shutdown/deregistration | **PASS for harness scope** | Explicit deregistration worked; registration error and process exits cleaned no application resources |
 
 ## 5. Confirmed capabilities
@@ -69,7 +70,7 @@ These results do not claim ordinary js-debug preservation in a hooked session be
 
 ## 6. Partial results and failures
 
-- Hooked js-debug breakpoint verification did not pass in the new FSP-003 suite.
+- The retry passed baseline and hooked CJS js-debug verification on Node `v26.13.1`.
 - Worker/fork/cluster isolation is not a defensible universal process boundary: inherited preloads execute unless the target claim rejects them.
 - A secondary ESM preload initially exposed a Windows URL invocation bug in the harness; the corrected relative-entry chain passed.
 - No debugger control evidence was added by FSP-003 for step-in/step-over/pause/continue/termination under a hooked session.
