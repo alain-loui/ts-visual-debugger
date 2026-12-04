@@ -97,6 +97,7 @@ dist
 
 # vuepress v2.x temp directory
 .temp
+prompts.md
 
 # Sveltekit cache directory
 .svelte-kit/
