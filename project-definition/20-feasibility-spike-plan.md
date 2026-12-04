@@ -111,6 +111,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** All supported fixture event locations resolve to the expected TypeScript location within a documented tolerance; invalid maps produce an explicit unknown/generated location rather than a guessed location.
 
+**Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-005 assessment is recorded in `spike/fsp-005/READINESS.md`. It defines source-map generation/composition, path normalization, breakpoint, stack, stepping and stale-map evidence plans. Execution requires separate explicit authorization.
+
 ### FSP-006 — Async context and invocation correlation
 
 **Question:** Which promise/callback flows preserve causality using `AsyncLocalStorage`?
