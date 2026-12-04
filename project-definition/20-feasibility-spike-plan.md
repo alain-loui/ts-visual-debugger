@@ -127,6 +127,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The harness correctly correlates the documented supported cases and reports unknown/incomplete context for unsupported cases. It must never attach a child invocation to a parent without evidence.
 
+**Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-006 assessment is recorded in `spike/fsp-006/READINESS.md`. It defines async-context, Promise, callback, timer, queue, cancellation and worker-boundary evidence rules. Execution requires separate explicit authorization.
+
 ### FSP-007 — Event transport, safety and backpressure
 
 **Question:** Can high-frequency events be delivered locally without creating an unsafe or unbounded channel?
