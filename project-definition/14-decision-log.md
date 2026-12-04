@@ -136,3 +136,80 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Decision:** Create `.kiro/specs/001-runtime-observation-feasibility/` as a Design-First spec with design, requirements and tasks artifacts.
 - **Reason:** The immediate work is to test a proposed architecture and strict runtime constraints before committing the first production feature scope.
 - **Reference:** https://kiro.dev/docs/specs/best-practices/
+
+## ADR-018 — Four independent semantic dimensions replace the single coverage enum
+
+- **Status:** Accepted (design); implementation validated by FSP-004/FSP-007 evidence
+- **Date:** 2026-12-04
+- **Context:** The original `19` envelope used one `coverage` field (`observed|partial|inferred`) that could not express the four evidence classes, conflated capture completeness with correlation, and left `static`/`unavailable` unrepresentable. The technical design review (D-01, D-08, D-13) and the earlier audit (F-01, F-08) confirmed the defect but warned against merging concepts into a single enum.
+- **Decision:** Record **origin**, **evidence class** (graph layer only), **capture completeness** and **per-target correlation** are four independent dimensions with the placements defined in `19` §3. An observed event with unknown correlation stays observed; a static relationship never appears on runtime records; `unavailable` is expressed only through coverage/diagnostic records.
+- **Alternatives considered:** one merged enum (rejected: conflates concerns); three dimensions (rejected: completeness and correlation degrade independently).
+- **Consequences:** The envelope grows correlation and completeness fields; the graph layer computes evidence class; coverage records become a defined family.
+- **Validation required:** invariants in `19` §13 (evidence preservation, incomplete observations, unknown correlation).
+- **Affected:** `19` §3, `18` §10, `05` §4, FR-031, NFR-021.
+
+## ADR-019 — Identifier ownership, composite scopes and the source-identity algorithm
+
+- **Status:** Accepted (design); minting fidelity validated by FSP-004/FSP-008
+- **Date:** 2026-12-04
+- **Context:** The identifier table lacked minting, ownership, scope and lifetime rules; `callOccurrenceId` was referenced but undefined; `processId` risked relying on OS PIDs; source identity had no algorithm for overloads, anonymous functions or multi-root workspaces (D-02, D-04, D-09, B-04).
+- **Decision:** The ownership table and rules in `19` §4: all runtime identities are scoped to `(sessionId, processId)`; `processId` derives from a launcher-issued instance token, not the PID alone; `objectId` identifies a live object only and is never reassigned after GC; `sourceEntityId` is the version-qualified pair `(sourceModelVersion, localId)` with the lexical-path + discriminator algorithm; `callOccurrenceId` is minted per executed call expression and links caller invocation, call-site entity, callee invocation, argument transfers and parameter bindings, with unsupported patterns labeled, not approximated. Cross-version identity stability is explicitly not promised.
+- **Alternatives considered:** offset/span-based identity (rejected: unstable across edits); unqualified symbol names (rejected: collide across files/overloads).
+- **Consequences:** Instrumentation planner must bake identities and model versions into instrumented code; analyzer owns a minting contract behind the `CompilerAdapter`.
+- **Validation required:** uniqueness/recursion/call-occurrence invariants; overload discriminator minting in FSP-008.
+- **Affected:** `19` §4, `18` §8–§9, FR-028, FR-030, FR-032, NFR-020.
+
+## ADR-020 — Source-model version handoff, supersession and bounded retention
+
+- **Status:** Accepted (design)
+- **Date:** 2026-12-04
+- **Context:** Events embed a `sourceModelVersion` the target must know, but no handoff existed; mid-session workspace edits could cause silent reinterpretation of historical events (D-03, D-16, B-9).
+- **Decision:** The seven-step handoff lifecycle and supersession policy in `19` §5: the analyzer publishes immutable, uniquely versioned models; the planner bakes identities and versions into instrumented code; the bootstrap receives the metadata; events resolve against their own version; re-resolution across versions is explicit (`resolved-across-model-version`, original retained); model-version retention is bounded with an eviction notice; original event identity and version are immutable after ingest.
+- **Alternatives considered:** always re-resolve against the current model (rejected: silent reinterpretation); unlimited model history (rejected: unbounded memory).
+- **Consequences:** The host must retain and index historical model versions within limits.
+- **Validation required:** supersession invariant tests; planner handoff exercised in FSP-004.
+- **Affected:** `19` §5, `18` §8–§9, FR-030, NFR-002, NFR-022.
+
+## ADR-021 — Synthetic trace-gap records are a first-class coverage contract
+
+- **Status:** Accepted (design)
+- **Date:** 2026-12-04
+- **Context:** Trace gaps were a paragraph with no creator, cause taxonomy, range, certainty or authentication rules (D-11); transport interruption was at risk of being equated with proven event loss; unauthenticated traffic risked session attribution.
+- **Decision:** The trace-gap contract in `19` §6: creators limited to SDK, ingress and supervisor with required evidence; a confirmed/uncertain certainty distinction (transport interruption is not proven loss); open-ended ranges for unknown extent; optional estimated lost count; authenticated session/process association only; ordering and persistence in the trace store; and the invariant that a gap never creates an execution occurrence, call, transfer or graph relationship, and nothing is synthesized to fill a gap.
+- **Alternatives considered:** infer gaps from sequence holes only (rejected: misses non-transport causes); treat all disconnects as loss (rejected: unproven).
+- **Consequences:** Ingress and supervisor gain gap-emission responsibilities; the diagnostics service aggregates them.
+- **Validation required:** FSP-007 negative and disconnect tests; gap-injection invariant test.
+- **Affected:** `19` §6, `18` §4/§14, FR-053, NFR-002, R-18.
+
+## ADR-022 — Minimal shared `trace-protocol` module; webview consumes a separate presentation contract
+
+- **Status:** Accepted (design)
+- **Date:** 2026-12-04
+- **Context:** No packaging path existed for the schema in the target process; `shared/` served host and webview only; the webview risked consuming the raw runtime protocol (D-15, B-3).
+- **Decision:** A minimal `trace-protocol` module shared by the target SDK and host ingress: envelope, discriminated payload unions, framing, handshake, version negotiation; zero runtime dependencies; no VS Code or extension-host imports; independently versioned (`protocolVersion` governs the channel, `schemaVersion` governs additive payload evolution); bundled into the single-file bootstrap. The webview consumes a separate validated presentation contract and never the runtime event protocol. Handshake incompatibility disables SDK emission (fail-open) and records a coverage notice; the debugged application is never terminated.
+- **Alternatives considered:** webview consuming raw events (rejected: unvalidated domain leakage); duplicating the schema per consumer (rejected: drift risk).
+- **Consequences:** Two contracts with one owner; bootstrap bundling must be self-contained (no dynamic imports).
+- **Validation required:** FSP-007 handshake/negative tests; bootstrap bundling in FSP-002/003.
+- **Affected:** `19` §10–§11, `18` §10, `09` §6, NFR-034, NFR-042.
+
+## ADR-023 — Trace Store owns history; Graph Engine owns cursor projection
+
+- **Status:** Accepted (design)
+- **Date:** 2026-12-04
+- **Context:** Replay/history ownership overlapped between the Graph Engine and Trace Store (D-17, B-5).
+- **Decision:** The Trace Store owns retained event history and checkpoints; the Graph Engine derives graph state at a cursor from a store prefix (checkpoints accelerate, never replace); the timeline cursor is presentation state. Replay satisfies `replay(prefix) == rebuild(prefix)`; checkpoint eviction changes cost, not results.
+- **Alternatives considered:** graph-owned history (rejected: couples retention to projection); store-owned projection (rejected: store gains domain semantics).
+- **Consequences:** Single source of truth for history; graph remains derivable and UI-independent.
+- **Validation required:** replay-consistency property test.
+- **Affected:** `19` §12, `18` §4/§12, FR-034, FR-045, NFR-022, NFR-041.
+
+## ADR-024 — DAP inspection is a separate host-side snapshot family, removed from the runtime protocol
+
+- **Status:** Accepted (design); deferred implementation
+- **Date:** 2026-12-04
+- **Context:** `capture.method: "dap-inspection"` was reserved with no converting component (D-14, B-2); DAP inspection is demand-driven and suspended-state-scoped and must not be presented as continuous telemetry.
+- **Decision:** `dap-inspection` is removed from the runtime event protocol's origin enumeration in the initial implementation. On-demand DAP inspection is represented as a separate host-side **inspection-snapshot** record family: suspended-state-scoped, never linked to durable object identities, never animated as runtime flow. A named DAP-inspection adapter is deferred until a production feature spec requires it.
+- **Alternatives considered:** keep the enum value with a stub converter (rejected: implies capability); treat DAP inspection as events (rejected: misrepresents demand-driven inspection).
+- **Consequences:** The runtime protocol's origin enum is `instrumentation | synthetic` only; the spike needs no DAP converter.
+- **Validation required:** none for the spike; production spec must define the snapshot family before implementation.
+- **Affected:** `19` §2/§3, `18` §7.2, FR-003, ADR-009.

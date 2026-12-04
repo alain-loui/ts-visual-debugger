@@ -82,3 +82,7 @@ Every displayed relationship must indicate the evidence class that created it, a
 - **Unavailable:** relevant detail could not be observed or safely collected.
 
 The UI should not animate a static potential call as if it definitely happened. Actual runtime data-flow animation should be driven by observed events or clearly labeled inferred events.
+
+### Record families and dimensions
+
+Records are separated into four families — runtime event records, coverage/diagnostic records, static-analysis records, and a deferred host-side inspection-snapshot family — each carrying an immutable origin. Capture completeness and per-target correlation are independent dimensions on runtime records; evidence class is computed at the relationship layer. Unavailable capabilities and incomplete observation are expressed through coverage/diagnostic records (CAP-12), never as ordinary observed execution events or graph edges. Full contract: `19` §2–§3.

@@ -71,6 +71,7 @@ The fixture must include an uninstrumented baseline and deterministic test input
 5. Exclude `node_modules`, built-ins and configured generated directories.
 6. Test that another loader can be chained or that the conflict is detected safely.
 7. Verify hook deregistration/disable and target process shutdown behavior.
+8. Test worker-thread and child-process scoping: verify the bootstrap disables instrumentation in workers (registration via `--require`/`--import` propagates to worker threads by default) and record how child processes interact with js-debug auto-debugging. Run per tested Node line (26/24 primary; 22 experimental per the LTS tiering).
 
 **Pass criteria:** The fixture runs with the same output and expected side effects; the bootstrap does not block ordinary debug startup; only eligible modules are transformed; conflicts fail safely. The API's Release Candidate status must be recorded as a product dependency risk.
 
@@ -85,7 +86,7 @@ The fixture must include an uninstrumented baseline and deterministic test input
 3. Add variable initialization/update and object mutation in separate test passes.
 4. Ensure generated code preserves return values, thrown errors, `this`, recursion and supported async behavior.
 5. Keep transformed code in memory; do not write into the source project.
-6. Use a schema-versioned runtime SDK and local event channel.
+6. Use the corrected runtime contract from `19` (envelope with origin, capture-completeness and correlation dimensions; version-qualified source identities baked in by the planner; call-occurrence identity; synthetic trace-gap records) and the `trace-protocol` module (ADR-018 through ADR-022).
 
 **Pass criteria:** The exact expected event sequence and source IDs match fixture expectations; uninstrumented application outputs and intended side effects match baseline; unsupported syntax is skipped with a coverage notice.
 
@@ -130,6 +131,7 @@ The fixture must include an uninstrumented baseline and deterministic test input
 4. Enforce message, event, queue and value-snapshot limits.
 5. Disconnect the collector while the app is running.
 6. Attempt malformed, oversized and unauthenticated messages.
+7. Verify ordered delivery of the stream transport and the bounded deterministic reorder policy defined in `19` §7; measure the reorder window and set its implementation value from evidence rather than assumption. Exercise the version handshake and the fail-open incompatibility path (ADR-022).
 
 **Pass criteria:** No unauthenticated message is accepted; queues remain bounded; the target application continues if visualization transport fails; a visible trace gap is recorded; cleanup removes endpoints and temporary resources.
 

@@ -61,6 +61,7 @@ After the architecture is approved, implementation modules are expected to align
 - `storage/` — bounded session trace storage and snapshots.
 - `webview/` — React UI, graph rendering and user interaction.
 - `shared/` — versioned contracts shared across extension host and webview.
+- `protocol/` — the minimal `trace-protocol` module shared by the target SDK and host ingress (envelope, payloads, framing, handshake); zero runtime dependencies, independently versioned, bundled into the bootstrap. The webview presentation contract under `shared/` is separate and is not consumed by the target process (ADR-022).
 - `test/` — unit, integration, fixture, property and performance tests.
 
 This is a conceptual layout. Final package boundaries follow the feasibility spike and approved design.

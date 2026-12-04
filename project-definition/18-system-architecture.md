@@ -106,6 +106,7 @@ The webview receives versioned, validated, sanitized view models—not raw DAP m
 | Runtime Bootstrap | Initialize trace SDK and loader integration | VS Code UI logic |
 | Runtime Trace SDK | Emit function, variable, object and async observations | Graph layout or UI state |
 | Local Event Transport | Authenticate, validate, batch and deliver trace events | General remote networking |
+| Diagnostics and Coverage Service | Aggregate capture diagnostics, coverage statements, trace-gap notices and rejection counters | Application execution semantics |
 | Event Normalizer | Validate schema, sequence and normalize event types | Guessing missing events |
 | Correlation Engine | Map runtime events to static entities and invocation ancestry | Changing raw observations |
 | Execution Graph Engine | Maintain graph nodes, edges, occurrences and projections | React/DOM dependencies |
@@ -225,9 +226,9 @@ The extension registers a DAP tracker for the actual debug type used by the sele
 
 ### 7.2 Responsibilities of DAP observation
 
-DAP observation can provide evidence about debugger state and requests. Paused-state inspection may use stack, scopes, variables and evaluate requests where the adapter supports them. Any DAP variable references must be treated as suspended-state handles, not persistent runtime IDs.
+DAP observation can provide evidence about debugger state and requests. Paused-state inspection may use stack, scopes, variables and evaluate requests where the adapter supports them. Any DAP variable references must be treated as suspended-state handles, not persistent runtime IDs. DAP messages must be filtered through an allowlist. The extension must not log or retain complete DAP messages by default because they may contain sensitive values.
 
-DAP messages must be filtered through an allowlist. The extension must not log or retain complete DAP messages by default because they may contain sensitive values.
+On-demand DAP inspection is not continuous telemetry. It is represented through a separate host-side **inspection-snapshot record family** (suspended-state-scoped, never linked to durable object identities, never animated as runtime flow), produced by a deferred DAP-inspection adapter; `dap-inspection` is not part of the runtime event protocol's origin enumeration in the initial implementation (ADR-024).
 
 ### 7.3 No second Inspector client by default
 
@@ -261,6 +262,8 @@ Static relationships are labeled `static` or `inferred`. They are never promoted
 6. Runtime helper calls emit events with stable source-entity IDs and per-execution occurrence IDs.
 7. The trace SDK batches bounded events and sends them through the local IPC channel.
 
+The bootstrap applies to the selected main-thread process only. Hook registration via `--require`/`--import` propagates to worker threads by default, and js-debug may auto-debug child processes; the bootstrap must scope or disable instrumentation in workers and children in the initial lane, and worker/child interaction is an explicit FSP-003 test dimension rather than an incidental behavior.
+
 ### 9.2 Instrumentation levels
 
 | Level | Intended data | Trade-off |
@@ -287,9 +290,13 @@ Do not serialize arbitrary objects with unrestricted `JSON.stringify`. The runti
 
 The processing pipeline is:
 
-`IPC frame → schema validation → session authentication → normalization → ordering → source correlation → invocation/async correlation → graph projection → bounded history`.
+`IPC frame → protocol/schema validation → session authentication → normalization → deterministic sequence ordering → version-aware source correlation → invocation/call-occurrence/async correlation → graph projection → bounded history`.
 
-No stage may fabricate events to fill a gap. The system must preserve raw event identity and provenance before projecting events into visual edges.
+Every runtime record carries its origin (instrumentation or synthetic), capture completeness and per-target correlation status as independent dimensions, per `19` §3. Evidence class (`observed`/`static`/`inferred`/`unavailable`) is computed at the graph-relationship layer, never on the raw records, and is never used to upgrade certainty.
+
+The target SDK and host ingress share a minimal `trace-protocol` module (envelope, discriminated payload unions, framing, handshake, version negotiation): zero runtime dependencies, no VS Code or extension-host imports, independently versioned, bundled into the single-file bootstrap. The webview does not consume this protocol; it consumes the separate presentation contract (ADR-022).
+
+No stage may fabricate events to fill a gap. The system must preserve raw event identity, origin and source-model version before projecting events into visual edges.
 
 The graph distinguishes:
 
@@ -340,9 +347,10 @@ The store should support:
 - ordered event append;
 - configurable maximum events/bytes;
 - checkpoint/snapshot creation;
-- reconstruction at a selected sequence;
 - truncation/eviction notices; and
 - deterministic cleanup at session end.
+
+Ownership is explicit (ADR-023): the Trace Store owns retained history and checkpoints; the Graph Engine owns projection at a cursor, deriving graph state from a store prefix and accelerating from checkpoints without treating them as a second source of truth; the timeline cursor is presentation state over the store. Replay must satisfy `replay(prefix) == rebuild(prefix)`, and checkpoint eviction changes replay cost, never replay results.
 
 A trace gap or eviction must be visible to the user and must not be rendered as a complete history.
 

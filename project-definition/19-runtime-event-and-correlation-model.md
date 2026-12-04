@@ -1,7 +1,9 @@
 # 19 — Runtime Event and Correlation Model
 
-- **Status:** Proposed domain contract for feasibility implementation.
-- **Purpose:** Define how runtime observations will be represented without confusing source definitions, runtime occurrences, values and inferred relationships.
+- **Status:** Proposed feasibility contract — corrected 2026-12-04 following the technical design review.
+- **Purpose:** Define how runtime observations are identified, transported, correlated and represented without confusing source definitions, runtime occurrences, values and inferred relationships.
+- **Governing decisions:** ADR-009, ADR-011, ADR-014, ADR-015 and ADR-018 through ADR-024 in `14-decision-log.md`.
+- **Authorization:** This contract governs the disposable feasibility harness (FSP-004, FSP-007) and the future production runtime model. It does not by itself authorize production implementation; the feasibility spike in `20-feasibility-spike-plan.md` remains the gate.
 
 ## 1. Modeling principles
 
@@ -11,174 +13,348 @@
 4. Object identity is distinct from object state at a given time.
 5. A static relation is not evidence that the relation executed.
 6. A missing event must remain missing; do not invent it from a plausible call graph.
-7. Every event carries the capture method and confidence/provenance metadata.
-8. Event and message contracts are versioned.
+7. Every record carries an immutable origin and, where applicable, capture-completeness and correlation metadata.
+8. Record origin, capture completeness and correlation are independent dimensions. Degrading one never degrades another: an observed runtime event with unknown parent correlation remains an observed runtime event.
+9. Evidence classification is never used to upgrade certainty. A static or inferred relationship can never be rendered, aggregated, replayed or exported as an observed runtime relationship.
+10. Identities are scoped. No identifier is meaningful outside its declared scope.
+11. All capture is bounded: serialization depth, property counts, byte budgets, queue sizes and trace retention have limits, and reaching a limit produces a visible consequence, never a silent omission.
+12. Event and message contracts are versioned; version incompatibility is detected explicitly, never guessed around.
 
-## 2. Core identifiers
+## 2. Record families
 
-| Identifier | Meaning | Lifetime |
+Records are separated into four families. Each family has its own origin rules and consumers.
+
+| Family | Produced by | Examples | Consumers |
+|---|---|---|---|
+| **Runtime event records** | Runtime Trace SDK in the target process | `function-enter`, `function-exit`, `argument-bind`, `return-value`, `variable-initialize`, `variable-write`, `object-mutation`, `branch-outcome`, `exception`, `async-context`, `promise-lifecycle` | Host ingress → normalizer → correlation |
+| **Coverage/diagnostic records** | Target SDK, host ingress, session supervisor, coverage service | `trace-gap`, capability/coverage statements, capture-mode limitations | Diagnostics aggregation, UI coverage surfaces |
+| **Static-analysis records** | Workspace Analyzer via the `CompilerAdapter` | Source entities, static relations, source-model versions | Correlation, graph |
+| **Host-side inspection snapshots** (deferred; see ADR-024) | A future DAP-inspection adapter in the extension host | Paused-state variable/stack inspection | Domain model, inspection UI |
+
+The runtime event protocol (target process ↔ extension host) carries only the first family plus SDK-emitted members of the second. Static-analysis records never cross the target↔host protocol. Host-side inspection snapshots never cross it either and are not continuous telemetry: DAP inspection is demand-driven and suspended-state-scoped, so it is represented as a separate snapshot family, never as a stream of runtime events, and its references are never durable object identities.
+
+## 3. Semantic dimensions
+
+### 3.1 Record origin
+
+Every record declares who produced it.
+
+| Origin | Meaning | Valid families |
 |---|---|---|
-| `sessionId` | One Flow Debugger trace session associated with a VS Code debug session | Session |
-| `processId` | Target process identity as observed by the collector | Process |
-| `threadId` | Target thread/worker identity where available | Thread |
-| `sourceEntityId` | Stable identity of a file/function/variable source entity within a source-model version | Source-model version |
-| `invocationId` | One actual invocation of a function | Invocation |
-| `parentInvocationId` | Parent invocation where causality is known | Invocation relation |
-| `asyncContextId` | Async execution context propagated by the runtime SDK | Async context |
-| `objectId` | Runtime object identity assigned by the tracer | Process lifetime/weak identity map |
-| `eventId` | Unique trace event identifier | Event |
-| `sequence` | Monotonic per-process event ordering value | Session/process |
-| `sourceModelVersion` | Source graph revision used for correlation | Source revision |
+| `instrumentation` | Emitted by instrumented application code through the Runtime Trace SDK | Runtime events |
+| `synthetic` | Generated by Flow Debugger components (SDK, ingress, supervisor) to describe capture state — never by the application | Coverage/diagnostic |
+| `static-analysis` | Derived from source structure by the Workspace Analyzer | Static-analysis |
+| `dap-inspection` | Captured from a paused-state DAP inspection (deferred) | Host-side inspection snapshots |
 
-No single ID should be overloaded to mean source definition, invocation, object instance and event.
+A record's origin is immutable after creation. No processing stage may rewrite it.
 
-## 3. Event envelope
+### 3.2 Relationship evidence
 
-The following is a conceptual schema. The implementation must use a runtime validator and an explicit schema version.
+Evidence class is a property of **graph relationships** (edges and displayed relations), computed by the Graph Engine from the record families. It is not a field on runtime event records, which are `observed` by construction when origin is `instrumentation`.
+
+| Class | Meaning | Visual/semantic treatment |
+|---|---|---|
+| `observed` | Supported by a captured runtime event | May be animated as runtime flow |
+| `static` | Derived from source structure without runtime proof | Must look different from runtime traffic; must never animate as executed flow |
+| `inferred` | Produced by an explicitly documented correlation rule from partial evidence | Must be visibly marked as inferred |
+| `unavailable` | The current capture mode/compatibility cannot observe this relationship class | Appears as a coverage limitation, never as a graph edge implying certainty |
+
+Evidence class is monotonic in one direction only: an edge may be *downgraded* for display honesty; it may never be upgraded. No transformation, aggregation, replay, layout or export step may turn `static` or `inferred` into `observed`.
+
+`unavailable` is expressed through coverage/diagnostic records (§2), never as an ordinary observed execution event or graph edge.
+
+### 3.3 Capture completeness
+
+Runtime event payloads declare whether the observation itself was fully captured.
+
+- `complete`: all intended observations for this event were captured within budget.
+- `partial`: some intended content was skipped, truncated or redacted, with reasons drawn from a closed set: `args-truncated`, `snapshot-truncated`, `params-skipped`, `value-opaque`, `redacted`, `budget-exceeded`.
+- Accounting fields record resource consumption against the applicable budget: `depthUsed`, `propertiesUsed`, `bytesUsed`, plus the applicable limits. Truncation must be explainable, not merely flagged.
+- Redaction is indicated with `redacted: true` markers on affected values; the redaction policy itself is a host-side configuration concern, while redaction execution occurs in the SDK before transport.
+
+### 3.4 Correlation
+
+Correlation outcomes are per-target and independent.
+
+| Target | Outcomes |
+|---|---|
+| Source entity | `resolved` (matched within the event's source-model version) · `generated-only` (only the generated location is known) · `unresolved` · `resolved-across-model-version` (re-resolved against a newer model; original reference retained, see §5) |
+| Parent invocation | `known` (with the parent invocationId) · `unknown` |
+| Asynchronous context | `known` (with the asyncContextId) · `unknown` |
+| Call-site linkage | `known` (with the callOccurrenceId) · `unknown` |
+
+A missing correlation must never invalidate an otherwise valid runtime observation. An event with `parentInvocation: unknown` is still `observed`, still `complete` if its payload was fully captured, and still replayable.
+
+### 3.5 Placement and valid combinations
+
+| Dimension | Runtime events | Coverage/diagnostic | Static-analysis | Inspection snapshots | Shared graph |
+|---|---|---|---|---|---|
+| Origin | ✔ | ✔ | ✔ | ✔ | derived |
+| Evidence class | — (implied `observed`) | may assert `unavailable` | `static`/`inferred` sources | never `observed` for flow | ✔ (computed) |
+| Capture completeness | ✔ | — | — | ✔ | surfaced |
+| Correlation | ✔ per target | — | — | suspended-state-scoped | consumed |
+
+Valid representative combinations:
+
+- observed function entry with unknown parent: origin `instrumentation`, completeness `complete`, `parentInvocation: unknown`.
+- static import edge: exists only in the graph, evidence `static`, origin `static-analysis`.
+- object mutation not observable in the current capture mode: coverage record asserting `unavailable`; no graph edge.
+- argument transfer with truncated value: origin `instrumentation`, completeness `partial` (`snapshot-truncated`), correlation `resolved`.
+
+## 4. Identity model
+
+### 4.1 Identifier ownership and lifecycle
+
+| Identifier | Responsible component | Creation point | Scope / uniqueness | Lifetime | Reuse | Survives replay / process restart | Logical entity or runtime occurrence |
+|---|---|---|---|---|---|---|---|
+| `sessionId` | Session Coordinator (extension host) | When a supported debug session's trace is initiated | Unique per VS Code debug session; global within the host instance | Trace session | Never | Survives replay within the session; a restarted debug session gets a new `sessionId` | Logical (session) |
+| `processId` | Runtime SDK bootstrap, from an instance token issued by the Launch Configuration Builder | Process initialization | Unique per target-process instance; **must not rely solely on the OS PID** — the host issues a random instance token at launch, and the PID is recorded as an attribute only | Process | Never; a relaunched process gets a new instance token and a new `processId` | Does not survive restart | Logical (process instance) |
+| `eventId` | Runtime SDK | At event emission | Unique within `(sessionId, processId)` | Event | Never | Retained in the Trace Store; survives replay | Occurrence |
+| `invocationId` | Runtime SDK | At instrumented function entry | Unique within `(sessionId, processId)` | Invocation | Never | Retained; survives replay | Occurrence |
+| `callOccurrenceId` | Runtime SDK | At each execution of an instrumented call expression | Unique within `(sessionId, processId)` | One evaluated call expression | Never | Retained; survives replay | Occurrence (see §4.3) |
+| `objectId` | Runtime SDK identity registry (WeakMap) | First observation of a live object | Unique within `(sessionId, processId)` | While the object is reachable | Only the same still-live object may re-observe its ID; an ID is never assigned to a different object, including after garbage collection | Never survives process restart; retained as a label in history | Logical (live object) |
+| `asyncContextId` | Runtime SDK | At async-context creation (§8) | Unique within `(sessionId, processId)` | Context duration | Never | Retained | Logical (execution context) |
+| `sourceModelVersion` | Workspace Analyzer | On each published source-model snapshot | Unique per workspace analyzer instance; a monotonic counter plus timestamp, incremented on every published model | Model history (bounded retention, §5) | Never | Retained history; survives process restart | Logical (model snapshot) |
+| `sourceEntityId` | Workspace Analyzer (via `CompilerAdapter`); baked into instrumented code by the Instrumentation Planner | During analysis/planning | Unique within its `sourceModelVersion` — identity is the pair `(sourceModelVersion, localId)` | Source-model version | Not across versions; a new model version mints a new identity space | Retained with the events that reference it | Logical (source entity) |
+
+No runtime identity may collide across its declared scope. All uniqueness guarantees are relative to `(sessionId, processId)` unless stated otherwise. Multi-session and multi-process isolation is enforced structurally: host components key all state by `sessionId`, and the Trace Store is session-scoped by default.
+
+### 4.2 Source identity algorithm
+
+`sourceEntityId` is version-qualified: `(sourceModelVersion, localId)`.
+
+**`localId` composition**, in order:
+
+1. **Workspace/file identity:** a workspace-root identifier plus a normalized, workspace-relative path (forward-slash normalized; case handling per platform policy). Multiple workspace roots are root-qualified so same-named files in different roots never collide.
+2. **Lexical nesting path:** the declaration chain from module scope to the entity, e.g. `MyModule › PaymentService › charge › validateCard`. Nested functions append their position in the chain.
+3. **Symbol discriminators:**
+   - overloads: the compiler-assigned symbol/signature discriminator, so each overload is a distinct entity;
+   - anonymous functions: nesting path plus an in-version stable discriminator derived from the enclosing declaration and the compiler's node identity (never a raw offset);
+   - same-name siblings in one scope: positional discriminator.
+
+**Spans and offsets are attributes, never keys.** Every source entity carries its source spans (and, for transformed execution, the generated-location mapping via source maps) as mutable attributes within the version.
+
+**Generated code:** `sourceEntityId` always denotes the original TypeScript entity. When only a generated location is known, the correlation status is `generated-only` and the original entity is not guessed.
+
+**Cross-version stability:** not promised. A source edit produces a new `sourceModelVersion` and a new identity space; re-resolution across versions is an explicit, marked operation (§5). Source offsets alone are never sufficient identity, and no cross-version stability claim may be made without supporting evidence (none exists today).
+
+### 4.3 Call occurrence identity
+
+A `callOccurrenceId` is minted by the Runtime SDK each time an instrumented call expression executes. It ties together:
+
+- the **caller invocation** (`invocationId` of the active invocation at the call site);
+- the **source call expression** (`(sourceModelVersion, localId)` of the call-site entity baked in at planning time);
+- the **callee invocation** (`invocationId` of the callee, recorded when the callee is instrumented and entry is observed);
+- **argument transfers** (each `argument-bind` event references the `callOccurrenceId` and an argument index);
+- **parameter bindings** (the callee-side binding event references the same `callOccurrenceId` when the linkage is instrumented).
+
+Repeated executions of the same source call expression produce distinct `callOccurrenceId`s sharing one call-site entity. Recursion from one expression yields a chain of distinct call occurrences and distinct invocations.
+
+**Unsupported or unresolved call patterns** are recorded honestly rather than fabricated:
+
+- calls through uninstrumented indirection (dynamic dispatch into non-instrumented modules): call occurrence recorded with `callee: unknown`, or skipped with a coverage notice;
+- spread/default/destructuring bindings outside the tested subset: parameter-binding correlation recorded as `unknown` rather than guessed;
+- calls into native or uninstrumented dependencies: no callee invocation exists; the edge is absent, not inferred.
+
+The precise supported call-syntax subset is an FSP-004 output; the model only requires that unsupported cases be labeled, never approximated.
+
+## 5. Source-model version handoff
+
+**Lifecycle:**
+
+1. The Workspace Analyzer builds a source model and publishes it with a new `sourceModelVersion`.
+2. The Instrumentation Planner consumes a published model version.
+3. The planner associates each instrumentation point with the `(sourceModelVersion, localId)` identities it plans against, and emits the instrumented code with those identities baked in.
+4. The bootstrap receives the required identity/version metadata (through the launch handoff, as part of the trace configuration).
+5. The target SDK emits events stamped with the model version against which the code was instrumented.
+6. Host ingress validates and the correlator resolves each event against **the version the event names**, not the currently active model.
+7. Supersession and retention are handled explicitly (below).
+
+**What makes a version unique:** the analyzer's monotonic counter plus publication timestamp; each published snapshot is immutable once published.
+
+**Supersession policy:**
+
+- The original identity and `sourceModelVersion` of an event are immutable after ingest.
+- Correlation resolves against the event's own version first. The host retains a bounded history of model versions: the session-start version and every subsequent version, up to a configured retention cap; when the cap is exceeded, the oldest version not referenced by retained events is evicted, with a coverage notice.
+- Re-resolution against a newer version is permitted only as an explicit operation marked `resolved-across-model-version`, retaining the original reference and recording the re-resolution basis (symbol-path match, span overlap within tolerance). It is never silent.
+- Unresolvable events are marked `unresolved`, keep their raw generated location, and surface as a coverage limitation.
+- A new source model never reinterprets historical events. Editing a file, adding/deleting files, renaming symbols, rebuilding output or changing source maps each produce a new model version; events from before the edit remain correlated against the version they were planned against.
+
+## 6. Trace-gap contract
+
+A trace-gap is a **synthetic coverage/diagnostic record**. It never represents application behavior.
+
+**Identity and association:** gap records are identified within the host trace store by an ingestion-order identity, and they reference the authenticated `(sessionId, processId)` whose stream is affected. SDK-emitted gap records travel over the authenticated channel; host-emitted gap records are created by trusted host components. Traffic that fails authentication is never attributed to a trusted session — it is counted as rejected, and if it plausibly displaced capacity, the gap cause is recorded as `auth-failure` with `certainty: uncertain` (§ below).
+
+**Creators and required evidence:**
+
+| Creator | Cause | Evidence required |
+|---|---|---|
+| Runtime SDK | `queue-overflow`, `batch-drop` | Drop counter, affected sequence range |
+| Host ingress | `schema-reject`, `auth-failure` | Rejection counter, frame metadata |
+| Session supervisor | `transport-disconnect`, `target-shutdown` | Disconnect detection, last received sequence |
+
+A gap record is created only when at least one of these detections exists. Silence in the stream is not a gap: an absence of records before trace start, or in uninstrumented modules, is not a claimed discontinuity.
+
+**Fields:** `kind: "trace-gap"`; `origin: "synthetic"`; `emittedBy: "sdk" | "ingress" | "supervisor"`; `cause: "queue-overflow" | "batch-drop" | "transport-disconnect" | "schema-reject" | "auth-failure" | "target-shutdown" | "unknown"`; `certainty: "confirmed" | "uncertain"`; `range: { fromSequence?, toSequence? }` where an open end means unknown extent; `estimatedLostCount?` (absent = unknown); `detectedAt` (host monotonic timestamp).
+
+**Confirmed vs uncertain:** a transport interruption is **not** proven event loss. If the transport reconnects and sequence continuity resumes, the interruption may be recorded as `uncertain` (or not recorded, if no discontinuity is ever observed). Loss is `confirmed` only when a discontinuity is detected (sequence hole at session end, explicit drop counter, or explicit shutdown). A batch drop with a known count is `confirmed` with `estimatedLostCount` set.
+
+**Ordering and persistence:** host-created gap records are stored at their detection position in the trace store; SDK-created gap records are stored at their sequence position. Gap records persist through replay like any retained record.
+
+**Invariant:** a trace-gap record must never create an application execution occurrence, function call, data-transfer event or graph relationship. No event is ever synthesized to fill a gap range. Gap records are excluded from application-event statistics.
+
+**UI contract:** a known gap is rendered as a claimed discontinuity (timeline gap band plus coverage notice). An ordinary absence of records is rendered as nothing; only a gap record may assert a gap.
+
+## 7. Event ordering contract
+
+- The runtime SDK assigns a monotonic `sequence` per process. This is the sole execution-ordering authority.
+- Wall-clock and monotonic timestamps are diagnostic information only. Causal relationships are never derived from timestamps.
+- The selected transport (session-scoped stream IPC: named pipe or Unix-domain socket) is required to provide ordered, reliable delivery within a connection. Whether the concrete transport guarantees this in practice is an FSP-007 verification item, not an assumption.
+- Batching preserves order: frames carry events in sequence order.
+- Host ingress validates per-process monotonicity. Out-of-order arrival within a batch or flush window (permitted by implementation-level buffering) is corrected by deterministic sequence-based ordering. The reorder window is an implementation parameter whose value is set from FSP-007 measurements, not invented here.
+- A sequence hole in an open session: after the reorder window closes with the hole unfilled, a trace-gap record is emitted (`cause: "batch-drop" | "unknown"`, `certainty` per §6). If later frames fill the hole, the gap record is superseded by a correction record; the gap never fabricates events.
+- Flush and shutdown: the SDK flushes bounded batches on trace stop; the supervisor records `target-shutdown` gaps for any unrecoverable tail.
+- Cross-process and cross-thread ordering is outside the initial lane (ADR-013); independent sequences apply, and cross-context order is explicitly not claimed.
+
+## 8. Asynchronous and promise identity
+
+- `asyncContextId` creation and transition events are owned by the Runtime SDK. Contexts are created when instrumented async execution begins within a propagated or new context (`AsyncLocalStorage` is the propagation mechanism; stable platform behavior, with documented context-loss cases).
+- The system may legitimately identify: a **parent invocation** (recorded at entry when the caller is instrumented and context is propagated), an **asynchronous context** (when propagation succeeds), a **promise instance** (minted as a `promiseId` when the creation or continuation site is instrumented) and a **promise continuation** (when the continuation executes in an observed context).
+- Promise lifecycle observation is partial by design: creation, return, fulfillment, rejection and continuation are observable only at instrumented sites. Universal promise lifecycle observation is not promised, and no promise relationship is invented from timing.
+- Custom thenables, callback APIs and context-loss paths are represented with `asyncContext: unknown`; they are never assigned a guessed parent.
+- Worker-thread relationships are excluded from the initial scope; cross-thread continuations are represented as unknown context, not approximated.
+- Causality evidence is captured directly (context propagation, call-site instrumentation) or absent. Timestamps never create causality.
+
+## 9. Runtime value and mutation contracts
+
+The bounded snapshot descriptor (kind, typeName, primitive, objectId, displaySummary, properties, truncated, redacted) is retained, with these completions:
+
+- **Accounting:** every snapshot records `depthUsed`, `propertiesUsed`, `bytesUsed` against the applicable budgets, so truncation is explainable.
+- **Nested mutation paths:** `object-mutation` events carry a property path as segments (`["customer", "address", "city"]`), not a single key.
+- **Object identity and GC:** the WeakMap registry assigns `objectId` on first observation of a live object; a still-live object re-observed reuses its ID; after garbage collection the ID is retired and never reassigned to another object.
+- **Getter/proxy safety:** snapshot inspection must not invoke application getters, setter side effects or arbitrary user code. Property enumeration uses safe descriptors where possible; proxy/enumeration traps are caught and the value is recorded as `opaque`. Any inspection path that could execute user code is treated as unsupported.
+- **Exception messages:** truncated, redacted and treated as untrusted strings, with the same budget accounting as any snapshot.
+- **Closures, cross-module mutation by uninstrumented dependencies and alias lineage** are documented limitations: closure-captured reads require expression-level instrumentation (outside the first capture level); alias lineage beyond shared `objectId` is not claimed.
+
+Behaviors still requiring feasibility verification (FSP-004 semantics tests): the exact supported syntax subset for argument/parameter binding, nested-mutation capture fidelity, budget enforcement under adversarial object shapes, and exception-path event pairing.
+
+## 10. Protocol compatibility and validation
+
+**`protocolVersion` vs `schemaVersion`:** `protocolVersion` governs the channel — framing, handshake, envelope structure, authentication exchange; incompatible changes bump it. `schemaVersion` governs payload evolution — event types and payloads evolve additively (new optional fields, new event kinds tagged by the handshake) within a `protocolVersion`. Both are carried in the handshake and (for records) in the envelope.
+
+**Handshake:** on connection the SDK presents the one-time session token; the host acknowledges with the accepted `protocolVersion`/`schemaVersion` range. If no compatible version exists, the SDK disables emission (fail-open: the application is unaffected) and the host records a coverage notice. The debugged session is never terminated by protocol incompatibility.
+
+**Runtime validation rules:**
+
+- Unknown optional fields: ignored (forward compatibility).
+- Unknown event kinds: rejected to a diagnostic side channel with a counter; never interpreted.
+- Malformed payloads: rejected with a counter; a threshold triggers a `schema-reject` trace-gap. One bad record never terminates the session or drops the connection.
+- Authentication failure: the frame is dropped and counted; it is never attributed to any session, and cannot displace authenticated capacity without a recorded `auth-failure` gap (§6).
+- Message-size limits: every frame is bounded; oversized frames are rejected and counted.
+- Session isolation: every frame must carry the authenticated `sessionId`; the ingress validates it against the connection's bound session. Cross-session attribution is a protocol violation and is counted.
+
+The target process and the host each reject incompatible messages safely, in the sense above: explicit rejection, explicit counting, no guessing, no crash, no termination of the debugged application.
+
+## 11. Event envelope and taxonomy
+
+Conceptual schema (implementation must use a runtime validator and an explicit schema definition as the single source of truth):
 
 ```typescript
+type RuntimeOrigin = "instrumentation" | "synthetic";  // runtime protocol v1
+// Host-side only: "static-analysis" | "dap-inspection" (deferred)
+
 interface TraceEventEnvelope {
+  protocolVersion: 1;
   schemaVersion: 1;
   sessionId: string;
   processId: string;
   threadId?: string;
-  eventId: string;
-  sequence: number;
-  timestampMonotonicNs?: string;
-  timestampWallClockMs?: number;
-  eventType: TraceEventType;
-  capture: {
-    method: "instrumentation" | "dap-inspection" | "static-analysis";
-    coverage: "observed" | "partial" | "inferred";
-    instrumenterVersion?: string;
-    sourceModelVersion?: string;
-  };
-  source?: SourceLocation;
+  eventId: string;              // unique within (sessionId, processId)
+  sequence: number;             // monotonic per process — ordering authority
+  timestampMonotonicNs?: string; // diagnostic only
+  timestampWallClockMs?: number; // diagnostic only
+  origin: RuntimeOrigin;
   invocationId?: string;
-  parentInvocationId?: string;
-  asyncContextId?: string;
-  payload: TraceEventPayload;
+  parentInvocation?: { status: "known"; id: string } | { status: "unknown" };
+  asyncContext?: { status: "known"; id: string } | { status: "unknown" };
+  source?: {
+    sourceModelVersion: string;
+    localId?: string;           // (sourceModelVersion, localId) = sourceEntityId
+    correlation: "resolved" | "generated-only" | "unresolved"
+               | "resolved-across-model-version";
+    generatedLocation?: SourceLocation;
+    originalLocation?: SourceLocation;
+  };
+  captureCompleteness?: {
+    status: "complete" | "partial";
+    reasons?: Array<"args-truncated" | "snapshot-truncated" | "params-skipped"
+      | "value-opaque" | "redacted" | "budget-exceeded">;
+    budget?: { depthUsed: number; propertiesUsed: number; bytesUsed: number };
+  };
+  payload: TraceEventPayload;   // discriminated union, below
 }
 ```
 
-The actual wire schema should use discriminated payload types rather than an unrestricted `unknown` object. Raw runtime object references must never cross the IPC boundary.
+**Taxonomy (runtime protocol):**
 
-## 4. Initial event taxonomy
-
-| Event | Required information | Intended graph meaning |
+| Event | Required information | Graph meaning |
 |---|---|---|
-| `function-enter` | source entity, invocation ID, parent when known | A function invocation began |
-| `function-exit` | invocation ID, completion kind | Invocation returned, threw or yielded/closed where supported |
-| `argument-bind` | invocation ID, parameter/source binding, value snapshot | A call argument was bound to a parameter |
-| `return-value` | invocation ID, return site and bounded value snapshot | A function produced a return value |
+| `function-enter` | source entity, invocation ID, parent when known | An invocation began |
+| `function-exit` | invocation ID, completion kind (returned/threw/yielded) | An invocation completed |
+| `argument-bind` | callOccurrenceId, argument index, parameter/source binding, value snapshot | An argument was transferred and bound |
+| `return-value` | invocation ID, callOccurrenceId when known, bounded value snapshot | A return was produced |
 | `variable-initialize` | variable source entity, assignment site, value snapshot | A variable received its initial value |
 | `variable-write` | variable source entity, write site, value snapshot | A variable was updated |
-| `object-mutation` | object ID, property key descriptor, mutation site and bounded value snapshot | A tracked object property changed |
+| `object-mutation` | objectId, property path segments, mutation site, bounded snapshot | A tracked property changed |
 | `branch-outcome` | branch source entity, selected outcome | A conditional path was selected |
-| `exception` | exception type/name/message policy, source location and invocation | An exception was observed |
-| `async-context` | async context ID and relation to parent context | Supported asynchronous continuation was correlated |
-| `trace-gap` | reason, sequence range if known, affected coverage | Some trace information is unavailable or dropped |
+| `exception` | type/name, redacted+truncated message policy, location, invocation | An exception was observed |
+| `async-context` | asyncContextId, relation to parent context | A supported async continuation was correlated |
+| `promise-lifecycle` | promiseId, phase (created/fulfilled/rejected/continuation), related invocation when known | Partial promise causality (§8) |
+| `trace-gap` | see §6 — synthetic, not an application event | Capture discontinuity notice |
 
-The first spike may implement only function entry, function exit, argument and return observations. Remaining event types require individual syntax and semantics tests.
+The first spike implements `function-enter`, `function-exit`, `argument-bind` and `return-value` only; the remaining types require their own semantics tests (FSP-004).
 
-## 5. Evidence provenance
+Raw runtime object references never cross the IPC or webview boundary. The webview consumes a separate presentation contract (ADR-022); it never consumes this protocol.
 
-Every graph edge and event must carry one of the following evidence classes:
+## 12. Replay and graph ownership
 
-| Class | Meaning | Visual treatment requirement |
-|---|---|---|
-| `observed` | Directly captured from a supported runtime event | May be animated when the event occurs |
-| `static` | Derived from source structure without runtime proof | Must look different from runtime traffic and must not pulse as executed flow |
-| `inferred` | Correlated using partial evidence or a documented heuristic | Must be visibly marked as inferred |
-| `unavailable` | The system knows the relationship/event cannot be observed in this mode | Must appear as a coverage limitation, not a graph edge implying certainty |
+- The **Trace Store** owns retained event history and checkpoints: ordered append, bounded retention, checkpoint/snapshot creation, deterministic cleanup.
+- The **Graph Engine** owns graph projection at a specified cursor: it derives graph state from a store prefix, accelerating from checkpoints but never treating them as a second source of truth.
+- The **timeline cursor** is presentation state over the store.
+- Replay invariant: replaying a trace prefix produces the same graph state as incrementally building from the same prefix.
+- Checkpoint eviction must not change replay results, only replay cost.
 
-Evidence class must not be lost during aggregation, replay, graph layout or export.
+## 13. Invariants and verification methods
 
-## 6. Invocation and transfer semantics
+| Invariant | Verification method |
+|---|---|
+| Identifier uniqueness and isolation: no identity collides outside its scope; no session A event mutates session B state | Property test with interleaved multi-session streams; unit tests on key composition |
+| Every invocation has a unique `(sessionId, processId, invocationId)`; recursion yields distinct invocations sharing one source entity | Runtime fixture with recursion; expected-trace comparison |
+| `function-enter`/`function-exit` pairing: at most one terminal exit per completion kind; unpaired entries surface as diagnostics, never synthesized exits | Fixture + normalizer unit tests |
+| Call-occurrence identity: repeated calls from one expression yield distinct `callOccurrenceId`s; argument/parameter bindings link through it | Fixture with loops; event-sequence assertion |
+| Evidence preservation: no stage changes a record's origin, and no static/inferred edge is ever rendered, aggregated or exported as observed | Property test over transform pipeline; UI contract test |
+| Incomplete observations: `partial` completeness never downgrades origin; unknown parent never downgrades the event | Unit + property tests |
+| Unknown parents remain unknown; no parent is assigned from timestamps or plausible call graphs | Async context-loss fixture; assertion of `unknown` |
+| Object identity: equal primitives never create lineage; `objectId` reuse only for the same live object; no reassignment after GC | Property test with adversarial object graphs |
+| Trace gaps never create execution events, calls, transfers or graph edges; nothing fills a gap | Gap-injection test in the harness |
+| Source-model supersession: original version references immutable; `resolved-across-model-version` retains both; no silent reinterpretation | Unit test with simulated mid-session edit |
+| Protocol incompatibility: unknown kind / bad version / wrong token rejected explicitly with counters; no crash, no session termination | FSP-007 negative tests |
+| Deterministic ordering: sequence-based normalization is deterministic under valid arrival permutations; timestamps never define order | Property test (fast-check candidate) |
+| Replay consistency: `replay(prefix) == rebuild(prefix)`; checkpoint eviction changes cost, not result | Property test + store unit tests |
+| Redaction: no record leaves the target with redacted content; no raw values in logs | Security/privacy test suite |
+| Bounded serialization: cycles terminate; depth/property/byte budgets enforced; accounting emitted | Property test with circular/deep structures |
 
-### 6.1 Function calls
+Documented invariants are design requirements. None is experimentally validated until the corresponding test exists and passes; no invariant may be reported as validated merely because it appears here.
 
-A function invocation receives a new `invocationId`. Where the instrumenter knows the active parent invocation, it records `parentInvocationId`. Recursive calls therefore create separate invocation occurrences even though they share a `sourceEntityId`.
+## 14. Unverified hypotheses and feasibility dependencies
 
-### 6.2 Arguments and parameters
+1. js-debug bootloader coexistence with the Flow preload and hook registration (FSP-002/003) — hypothesis, per ADR-011.
+2. `module.registerHooks()` behavior per Node line (1.1 on Node 22, RC on 24/26) and CJS/ESM coverage (FSP-003).
+3. Source-map composition from runtime-transformed code to original TypeScript (FSP-005).
+4. The concrete argument/parameter binding syntax subset and nested-mutation fidelity (FSP-004).
+5. Transport ordered-delivery behavior, reorder window sizing, and backpressure thresholds (FSP-007).
+6. Compiler-adapter identity minting across the TS6/TS7.1 transition, including overload discriminators (FSP-008).
+7. Budget values for snapshot depth/property/byte limits — to be set from FSP-010 measurements, not invented here.
 
-A supported call-site observation and callee parameter binding can be connected through a call occurrence ID. The edge represents an observed argument-to-parameter transfer, not a claim that every intermediate copy or alias was tracked.
-
-### 6.3 Return values
-
-A return observation is linked to its invocation. A caller-side assignment or use may be connected to that return when the instrumenter can establish the call-site relation. For async functions, the system must distinguish the returned Promise object from the later fulfilled/rejected outcome.
-
-### 6.4 Variables
-
-Variable initialization and writes are separate events. For a statement such as `const total = subtotal + tax`, the instrumenter can capture the assignment and its value. The exact lineage from `subtotal` and `tax` into `total` requires expression/read instrumentation or a static dependency correlation and must be labeled according to the evidence available.
-
-### 6.5 Objects
-
-A `WeakMap`-based identity registry may assign a tracer-local `objectId` without keeping the object alive. Each mutation has its own event and state snapshot. Proxies, accessors, native objects and mutations performed by uninstrumented dependencies may be partially visible or unsupported.
-
-## 7. Safe value snapshots
-
-A value snapshot should be a bounded descriptor, for example:
-
-```typescript
-interface ValueSnapshot {
-  kind: "primitive" | "object" | "array" | "function" | "symbol" | "native" | "opaque";
-  typeName?: string;
-  primitive?: string | number | boolean | null;
-  objectId?: string;
-  displaySummary: string;
-  properties?: Array<{
-    key: string;
-    value: ValueSnapshot;
-    truncated?: boolean;
-    redacted?: boolean;
-  }>;
-  truncated?: boolean;
-  redacted?: boolean;
-}
-```
-
-Required safeguards:
-
-- never recursively serialize without depth, property-count and byte limits;
-- detect cycles;
-- avoid evaluating getters or invoking arbitrary methods for inspection;
-- redact likely secrets before transport;
-- never log raw values by default;
-- treat property keys as data, not HTML;
-- represent inaccessible/uninspectable values as opaque; and
-- show truncation/redaction markers in the interface.
-
-## 8. Event ordering and gaps
-
-The initial implementation can guarantee monotonic ordering within one instrumented process by assigning `sequence` in the runtime SDK. Wall-clock timestamps are diagnostic only and are not sufficient for precise ordering. Multiple workers or processes require independent sequences and an explicit cross-process correlation model, which is outside the first support lane.
-
-If a queue overflows, a process disconnects, or instrumentation is unavailable, the system emits or synthesizes a `trace-gap` record with a reason. A synthetic gap notice must not be confused with an observed application event.
-
-## 9. Async causality
-
-`AsyncLocalStorage` is the starting mechanism for carrying invocation context across supported asynchronous operations. If a custom callback or thenable loses context, the system must not invent a parent relation. An `AsyncResource` integration may be introduced for known callback boundaries after tests.
-
-Promise lifecycle events must distinguish:
-
-- Promise creation/return;
-- fulfillment;
-- rejection; and
-- continuation execution.
-
-The first implementation can provide partial async correlation. Complete asynchronous causality is not a release assumption.
-
-## 10. Correlation pipeline
-
-1. Validate schema version and session token.
-2. Assign/verify process and sequence identity.
-3. Resolve the source location through transformed and original source maps.
-4. Resolve `sourceEntityId` against the active source-model version.
-5. Associate invocation and parent invocation IDs.
-6. Associate async context where evidence exists.
-7. Create graph projections with evidence labels.
-8. Retain the event under configured trace limits.
-9. Publish a bounded graph patch to the webview.
-
-If any step cannot establish a relation, retain the event with partial/unknown correlation instead of dropping it or inventing a connection.
-
+These remain hypotheses until their experiments produce evidence; none is an accepted platform fact.

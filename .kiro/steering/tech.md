@@ -11,6 +11,7 @@ inclusion: always
 - Debugger direction: complement the existing VS Code JavaScript debugger; do not replace it initially.
 - Debug observation: use VS Code debug-session APIs and the read-access `DebugAdapterTracker` for DAP state; do not assume DAP exposes every assignment or transfer.
 - Runtime data flow: use a separate, opt-in, session-scoped instrumentation channel; no second Inspector session by default.
+- The runtime event protocol and the webview presentation protocol are separate versioned contracts; the webview never consumes the raw runtime event stream (ADR-022).
 - Static analysis: use a compiler-neutral `CompilerAdapter`; evaluate TypeScript 6 API compatibility and TypeScript 7.1 API separately.
 - Custom interface: VS Code Webview with React + TypeScript is preferred.
 - Visualization: evaluate SVG, Canvas and hybrid rendering using measured graph scale and interaction requirements.
