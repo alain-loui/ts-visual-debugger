@@ -5,7 +5,7 @@
 - Every requirement must be linked to one or more verification methods.
 - A passing build or generated code is not proof of product correctness.
 - Runtime capture must be tested against known fixtures with expected event traces.
-- Tests must validate the difference between observed, static, inferred and unavailable relationships.
+- Tests must validate the difference between observed, static and inferred relationships, and that unavailable observation is represented as a coverage state rather than a relationship.
 - Performance, privacy and compatibility are release criteria, not post-release polish.
 
 ## 2. Verification layers

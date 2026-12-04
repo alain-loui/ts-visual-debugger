@@ -74,12 +74,13 @@ Static, inferred and runtime-observed edge classes must be visually and semantic
 
 ## 4. Event provenance and confidence
 
-Every displayed relationship must indicate the evidence class that created it, at minimum:
+Every displayed relationship must indicate the evidence class that created it. Graph relationship evidence classes are exactly three:
 
 - **Observed:** collected from a supported runtime/debugger event.
 - **Static:** derived from source analysis, not evidence that execution occurred.
 - **Inferred:** derived through an explicitly documented correlation rule.
-- **Unavailable:** relevant detail could not be observed or safely collected.
+
+**Unavailable** is exclusively a coverage/diagnostic state — an assertion that the current capture mode or compatibility cannot observe a relationship class — expressed through coverage/diagnostic records (CAP-12), never as an evidence class on a graph relationship, an ordinary observed execution event, or a graph edge.
 
 The UI should not animate a static potential call as if it definitely happened. Actual runtime data-flow animation should be driven by observed events or clearly labeled inferred events.
 

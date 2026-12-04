@@ -94,7 +94,7 @@ The system MUST correlate captured runtime events with static source entities us
 
 ### FR-031 — Confidence labels
 
-The system MUST distinguish observed, static, inferred and unavailable relationships in its data model and UI.
+The system MUST distinguish observed, static and inferred relationships in its data model and UI, and MUST represent unavailable observation as an explicit coverage/diagnostic state rather than as a relationship class.
 
 ### FR-032 — Execution occurrences
 

@@ -44,7 +44,7 @@ Expose coverage limitations, protect sensitive values, preserve standard debuggi
 
 ## 5. Product principles
 
-1. **Evidence is visible:** observed, static, inferred and unavailable relationships use different visual semantics.
+1. **Evidence is visible:** observed, static and inferred relationships use different visual semantics; unavailable observation appears as an explicit coverage state, never as a relationship.
 2. **Source is authoritative:** graph nodes must link to source where possible; the graph must not become a disconnected illustration.
 3. **User controls observation:** tracing can be started, paused, resumed and stopped; capture depth and privacy controls are configurable.
 4. **No silent source damage:** instrumentation must not silently rewrite project files or leave generated changes behind.

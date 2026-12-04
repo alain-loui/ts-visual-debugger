@@ -292,7 +292,7 @@ The processing pipeline is:
 
 `IPC frame → protocol/schema validation → session authentication → normalization → deterministic sequence ordering → version-aware source correlation → invocation/call-occurrence/async correlation → graph projection → bounded history`.
 
-Every runtime record carries its origin (instrumentation or synthetic), capture completeness and per-target correlation status as independent dimensions, per `19` §3. Evidence class (`observed`/`static`/`inferred`/`unavailable`) is computed at the graph-relationship layer, never on the raw records, and is never used to upgrade certainty.
+Every runtime record carries its origin (instrumentation or synthetic), capture completeness and per-target correlation status as independent dimensions, per `19` §3. Evidence class is exactly one of `observed`, `static` or `inferred`, computed at the graph-relationship layer, never on the raw records, and never used to upgrade certainty. `Unavailable` is exclusively a coverage/diagnostic state, never a relationship evidence class.
 
 The target SDK and host ingress share a minimal `trace-protocol` module (envelope, discriminated payload unions, framing, handshake, version negotiation): zero runtime dependencies, no VS Code or extension-host imports, independently versioned, bundled into the single-file bootstrap. The webview does not consume this protocol; it consumes the separate presentation contract (ADR-022).
 

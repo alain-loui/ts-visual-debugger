@@ -16,6 +16,7 @@
 | Static relationship | Relationship inferred from source structure, not proof that it occurred at runtime. |
 | Observed relationship | Relationship supported by captured runtime/debugger evidence. |
 | Inferred relationship | Relationship produced by a documented correlation rule where evidence is indirect or incomplete. |
+| Unavailable (coverage state) | Diagnostic assertion that the current capture mode or compatibility cannot observe a relationship class; not a graph evidence class and never an execution event. |
 | Provenance | Information describing where an event or relationship came from and how it was derived. |
 | Capture coverage | The subset of runtime behavior the current instrumentation/configuration can observe. |
 | Trace | Ordered collection of events captured during a debug session. |

@@ -94,7 +94,7 @@ The extension MUST provide structured diagnostic logs with configurable verbosit
 
 ### NFR-050 — Evidence clarity
 
-Users MUST be able to understand whether a visual connection is observed, static, inferred or unavailable without relying on color alone.
+Users MUST be able to understand whether a visual connection is observed, static or inferred without relying on color alone, and unavailable observation MUST be presented as an explicit coverage state rather than as a relationship.
 
 ### NFR-051 — User control
 

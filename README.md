@@ -44,7 +44,7 @@ The first Kiro spec is [`001-runtime-observation-feasibility`](.kiro/specs/001-r
 - Accuracy before visual spectacle.
 - Standard debugging must remain usable.
 - DAP is not a continuous variable trace source.
-- Static, observed, inferred and unavailable relationships remain distinct.
+- Static, observed and inferred relationships remain distinct; unavailable observation is a coverage state, never a relationship.
 - Do not create a second Inspector session by default.
 - Do not modify user source files to enable tracing.
 - Source and runtime values remain local by default.

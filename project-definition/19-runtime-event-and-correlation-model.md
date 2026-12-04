@@ -57,11 +57,10 @@ Evidence class is a property of **graph relationships** (edges and displayed rel
 | `observed` | Supported by a captured runtime event | May be animated as runtime flow |
 | `static` | Derived from source structure without runtime proof | Must look different from runtime traffic; must never animate as executed flow |
 | `inferred` | Produced by an explicitly documented correlation rule from partial evidence | Must be visibly marked as inferred |
-| `unavailable` | The current capture mode/compatibility cannot observe this relationship class | Appears as a coverage limitation, never as a graph edge implying certainty |
+
+Graph relationship evidence classes are exactly these three. `unavailable` is **exclusively a coverage/diagnostic state**: it asserts that the current capture mode or compatibility cannot observe a relationship class, and it is expressed only through coverage/diagnostic records (§2), never as an evidence class on a graph relationship, never as an ordinary observed execution event, and never as a graph edge. A missing observability statement never creates a fabricated execution relationship.
 
 Evidence class is monotonic in one direction only: an edge may be *downgraded* for display honesty; it may never be upgraded. No transformation, aggregation, replay, layout or export step may turn `static` or `inferred` into `observed`.
-
-`unavailable` is expressed through coverage/diagnostic records (§2), never as an ordinary observed execution event or graph edge.
 
 ### 3.3 Capture completeness
 
@@ -109,13 +108,16 @@ Valid representative combinations:
 |---|---|---|---|---|---|---|---|
 | `sessionId` | Session Coordinator (extension host) | When a supported debug session's trace is initiated | Unique per VS Code debug session; global within the host instance | Trace session | Never | Survives replay within the session; a restarted debug session gets a new `sessionId` | Logical (session) |
 | `processId` | Runtime SDK bootstrap, from an instance token issued by the Launch Configuration Builder | Process initialization | Unique per target-process instance; **must not rely solely on the OS PID** — the host issues a random instance token at launch, and the PID is recorded as an attribute only | Process | Never; a relaunched process gets a new instance token and a new `processId` | Does not survive restart | Logical (process instance) |
+| `threadId` | Runtime SDK | First event emitted from a thread, or bootstrap registration (worker threads are out of the initial lane; the first lane is main-thread only) | Unique within `(sessionId, processId)`; main thread carries the bootstrap-assigned identity | Thread lifetime | Never | Retained | Logical (execution thread) |
 | `eventId` | Runtime SDK | At event emission | Unique within `(sessionId, processId)` | Event | Never | Retained in the Trace Store; survives replay | Occurrence |
 | `invocationId` | Runtime SDK | At instrumented function entry | Unique within `(sessionId, processId)` | Invocation | Never | Retained; survives replay | Occurrence |
 | `callOccurrenceId` | Runtime SDK | At each execution of an instrumented call expression | Unique within `(sessionId, processId)` | One evaluated call expression | Never | Retained; survives replay | Occurrence (see §4.3) |
 | `objectId` | Runtime SDK identity registry (WeakMap) | First observation of a live object | Unique within `(sessionId, processId)` | While the object is reachable | Only the same still-live object may re-observe its ID; an ID is never assigned to a different object, including after garbage collection | Never survives process restart; retained as a label in history | Logical (live object) |
 | `asyncContextId` | Runtime SDK | At async-context creation (§8) | Unique within `(sessionId, processId)` | Context duration | Never | Retained | Logical (execution context) |
+| `promiseId` | Runtime SDK promise registry (separate WeakMap namespace, distinct from the object-identity registry) | At first observation of a live promise instance at any instrumented lifecycle site (creation, continuation, await resume) | Unique within `(sessionId, processId)` | While the promise instance is reachable | Only the same still-live promise; retired at GC, never reassigned | Never survives process restart; retained as a label in history | Logical (promise instance) |
 | `sourceModelVersion` | Workspace Analyzer | On each published source-model snapshot | Unique per workspace analyzer instance; a monotonic counter plus timestamp, incremented on every published model | Model history (bounded retention, §5) | Never | Retained history; survives process restart | Logical (model snapshot) |
 | `sourceEntityId` | Workspace Analyzer (via `CompilerAdapter`); baked into instrumented code by the Instrumentation Planner | During analysis/planning | Unique within its `sourceModelVersion` — identity is the pair `(sourceModelVersion, localId)` | Source-model version | Not across versions; a new model version mints a new identity space | Retained with the events that reference it | Logical (source entity) |
+| `gapRecordId` | Host ingress / Diagnostics and Coverage Service | At gap detection (host) or at ingest (for SDK-emitted gap records) | Unique within `(sessionId)`; monotonic in detection order | Trace session | Never | Retained and replay-stable | Diagnostic record identity (not an execution identity) |
 
 No runtime identity may collide across its declared scope. All uniqueness guarantees are relative to `(sessionId, processId)` unless stated otherwise. Multi-session and multi-process isolation is enforced structurally: host components key all state by `sessionId`, and the Trace Store is session-scoped by default.
 
@@ -184,7 +186,13 @@ The precise supported call-syntax subset is an FSP-004 output; the model only re
 
 A trace-gap is a **synthetic coverage/diagnostic record**. It never represents application behavior.
 
-**Identity and association:** gap records are identified within the host trace store by an ingestion-order identity, and they reference the authenticated `(sessionId, processId)` whose stream is affected. SDK-emitted gap records travel over the authenticated channel; host-emitted gap records are created by trusted host components. Traffic that fails authentication is never attributed to a trusted session — it is counted as rejected, and if it plausibly displaced capacity, the gap cause is recorded as `auth-failure` with `certainty: uncertain` (§ below).
+**Identity, ordering and association:**
+
+- Every gap record receives a host-minted `gapRecordId`, unique within `(sessionId)` and monotonic in **detection order**. This is a diagnostic-record identity, distinct from a runtime `eventId`: host-created diagnostic records do not fabricate a target runtime sequence number. Two orderings are kept separate and never conflated — **execution ordering** (the target's per-process `sequence`) and **diagnostic detection ordering** (the host's per-session `gapRecordId` counter).
+- **SDK-created vs host-created records:** SDK gap records travel over the authenticated channel as records in stream order (they occupy a genuine target sequence position and also receive a host `gapRecordId` at ingest); host-created gap records carry no target sequence, only an anchor: the `lastKnownSequence` — the highest validated target sequence at detection time — plus their `gapRecordId` detection position.
+- Both forms are associated only with the authenticated `(sessionId, processId)` of the affected stream. SDK-emitted gap records ride the authenticated channel; host-emitted gap records are created by trusted host components. Traffic that fails authentication is never attributed to a trusted session — it is counted as rejected, and if it plausibly displaced capacity, the gap cause is recorded as `auth-failure` with `certainty: uncertain`.
+- **Persistence and replay:** gap records are stored at their position (SDK records at their sequence position, host records at their detection position relative to the anchor) and are replay-stable: their `gapRecordId` and content do not change across replay, export or projection.
+- **Correction when delayed events fill a hole:** if later frames fill a sequence range previously reported as a gap, the gap record is **not deleted**. A `gap-corrected` diagnostic record is emitted, referencing the original `gapRecordId` and the filled range; the UI must render the corrected range as filled while the audit trail retains both records. Correction never synthesizes the events themselves — the late events are real records that arrived late; only the gap's *claim* is retracted.
 
 **Creators and required evidence:**
 
@@ -199,8 +207,6 @@ A gap record is created only when at least one of these detections exists. Silen
 **Fields:** `kind: "trace-gap"`; `origin: "synthetic"`; `emittedBy: "sdk" | "ingress" | "supervisor"`; `cause: "queue-overflow" | "batch-drop" | "transport-disconnect" | "schema-reject" | "auth-failure" | "target-shutdown" | "unknown"`; `certainty: "confirmed" | "uncertain"`; `range: { fromSequence?, toSequence? }` where an open end means unknown extent; `estimatedLostCount?` (absent = unknown); `detectedAt` (host monotonic timestamp).
 
 **Confirmed vs uncertain:** a transport interruption is **not** proven event loss. If the transport reconnects and sequence continuity resumes, the interruption may be recorded as `uncertain` (or not recorded, if no discontinuity is ever observed). Loss is `confirmed` only when a discontinuity is detected (sequence hole at session end, explicit drop counter, or explicit shutdown). A batch drop with a known count is `confirmed` with `estimatedLostCount` set.
-
-**Ordering and persistence:** host-created gap records are stored at their detection position in the trace store; SDK-created gap records are stored at their sequence position. Gap records persist through replay like any retained record.
 
 **Invariant:** a trace-gap record must never create an application execution occurrence, function call, data-transfer event or graph relationship. No event is ever synthesized to fill a gap range. Gap records are excluded from application-event statistics.
 
@@ -220,8 +226,8 @@ A gap record is created only when at least one of these detections exists. Silen
 ## 8. Asynchronous and promise identity
 
 - `asyncContextId` creation and transition events are owned by the Runtime SDK. Contexts are created when instrumented async execution begins within a propagated or new context (`AsyncLocalStorage` is the propagation mechanism; stable platform behavior, with documented context-loss cases).
-- The system may legitimately identify: a **parent invocation** (recorded at entry when the caller is instrumented and context is propagated), an **asynchronous context** (when propagation succeeds), a **promise instance** (minted as a `promiseId` when the creation or continuation site is instrumented) and a **promise continuation** (when the continuation executes in an observed context).
-- Promise lifecycle observation is partial by design: creation, return, fulfillment, rejection and continuation are observable only at instrumented sites. Universal promise lifecycle observation is not promised, and no promise relationship is invented from timing.
+- The system may legitimately identify: a **parent invocation** (recorded at entry when the caller is instrumented and context is propagated), an **asynchronous context** (when propagation succeeds), a **promise instance** (a `promiseId`, minted from a dedicated WeakMap registry — deliberately a distinct identity, not an alias of `objectId`, because a promise is a logical lifecycle entity that must remain referenceable across phases even when the underlying object is never value-snapshotted; the same live instance may carry both an `objectId` and a `promiseId`, and they never alias) and a **promise continuation** (when the continuation executes in an observed context).
+- A promise not observed at creation is handled honestly: if the same live promise instance is later observed at an instrumented site, it receives its `promiseId` at that point, marked `creation-unobserved`; phases that cannot be attributed to a live instrumented instance are recorded with `promiseId: unknown`. Universal Promise lifecycle observation is not promised — `promiseId` exists only where an instrumented site actually observes the instance, and no promise relationship is invented from timing.
 - Custom thenables, callback APIs and context-loss paths are represented with `asyncContext: unknown`; they are never assigned a guessed parent.
 - Worker-thread relationships are excluded from the initial scope; cross-thread continuations are represented as unknown context, not approximated.
 - Causality evidence is captured directly (context propagation, call-site instrumentation) or absent. Timestamps never create causality.
@@ -310,7 +316,7 @@ interface TraceEventEnvelope {
 | `branch-outcome` | branch source entity, selected outcome | A conditional path was selected |
 | `exception` | type/name, redacted+truncated message policy, location, invocation | An exception was observed |
 | `async-context` | asyncContextId, relation to parent context | A supported async continuation was correlated |
-| `promise-lifecycle` | promiseId, phase (created/fulfilled/rejected/continuation), related invocation when known | Partial promise causality (§8) |
+| `promise-lifecycle` | promiseId (or `promiseId: unknown`), phase (created/fulfilled/rejected/continuation), `creation-unobserved` marker when first seen after creation, related invocation when known | Partial promise causality (§8) |
 | `trace-gap` | see §6 — synthetic, not an application event | Capture discontinuity notice |
 
 The first spike implements `function-enter`, `function-exit`, `argument-bind` and `return-value` only; the remaining types require their own semantics tests (FSP-004).

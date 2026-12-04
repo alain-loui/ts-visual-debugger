@@ -17,7 +17,7 @@ Combine a whole-codebase structural view with observed runtime execution: functi
 
 ## Trust rule
 
-Never portray static or inferred relationships as confirmed runtime facts. Distinguish observed, static, inferred and unavailable coverage. The system must be transparent about unsupported instrumentation cases.
+Never portray static or inferred relationships as confirmed runtime facts. Distinguish observed, static and inferred relationships, and represent unavailable observation as an explicit coverage state. The system must be transparent about unsupported instrumentation cases.
 
 ## Product scope
 

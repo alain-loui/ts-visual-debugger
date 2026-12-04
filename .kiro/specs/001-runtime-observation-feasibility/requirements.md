@@ -118,4 +118,4 @@ Acceptance:
 
 ## 4. Traceability
 
-This spike supports FR-002, FR-003, FR-020 through FR-030, NFR-001, NFR-010 through NFR-013, NFR-020 through NFR-033 and open questions OQ-01 through OQ-10 in the project-definition documents.
+This spike supports FR-002, FR-003, FR-020 through FR-030, NFR-001, NFR-010 through NFR-013, NFR-020 through NFR-033 in the project-definition documents. It is the validation vehicle for open questions OQ-01 through OQ-10 and, specifically, for the refined questions from the 2026-12-04 feasibility review: OQ-13 (js-debug/bootloader coexistence — FSP-002/003), OQ-14 (`module.registerHooks()` composition per LTS line — FSP-003), OQ-15 (AST transformation and source-map preservation — FSP-004/005), OQ-16 (compiler API adapter target — FSP-008), OQ-17 (local IPC security and overhead — FSP-007), OQ-18 (trace coverage matrix — FSP-004/010) and OQ-19 (Node/module support matrix and tiering — FSP-003).

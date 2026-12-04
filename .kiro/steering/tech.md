@@ -30,7 +30,7 @@ The runtime bootstrap mechanism, use of Node `module.registerHooks()`, transform
 - Do not silently rewrite user source files or overwrite debugger-managed `NODE_OPTIONS`.
 - Source maps must map transformed execution back to original TypeScript wherever supported.
 - All event/value queues and trace retention must be bounded.
-- Static, observed, inferred and unavailable evidence must remain distinct.
+- Static, observed and inferred evidence must remain distinct; unavailable observation is a coverage state, never a relationship.
 - Source and runtime values remain local by default; no remote transmission by default.
 - Runtime events sent to the webview must be schema-validated and sanitized.
 

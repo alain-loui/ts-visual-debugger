@@ -21,10 +21,10 @@ A second Inspector connection inside the target process is **not** the default t
 | VS Code debug lifecycle | VS Code exposes debug-session start/termination events and debug-session APIs. | The extension can discover and correlate supported sessions. | Supported public API; prototype required |
 | DAP observation | `DebugAdapterTracker` receives messages sent between VS Code and a debug adapter. The tracker is observational. | Use it as a debugger control/state observation channel, not a variable-assignment stream. | Supported public API |
 | Paused-state variables | DAP describes a stopped → threads → stackTrace → scopes → variables request flow. Variable references are scoped to the suspended state. | Values can be inspected when paused; do not treat those references as durable trace objects. | Protocol-defined |
-| Runtime instrumentation | Node's synchronous module hooks can customize module resolution/loading and can return transformed source. | A bootstrap plus module-load transformation is a plausible route for launched Node processes. | Candidate; compatibility and stability tests required |
+| Runtime instrumentation | Node's synchronous module hooks can customize module resolution/loading and can return transformed source. | A bootstrap plus module-load transformation is a plausible route for launched Node processes. | Candidate; per-line stability verified 2026-12-04 (docs v22.21.1, v24.13.1, v26.14.0): Release Candidate (1.2) on Node 24 (≥ 24.13.1) and 26; Active Development (1.1) on Node 22; release-lifecycle data from the official schedule checked 2026-12-04 |
 | Second Inspector connection | Node documents a caveat that breakpoints with a same-thread Inspector session are not recommended. | Avoid a second Inspector session in the initial architecture. | Rejected as default; reopen only with evidence |
 | Static TypeScript analysis | TypeScript provides program, source and semantic analysis APIs. TS 7.1 introduces a redesigned API. | A compiler adapter can provide the source model. Compiler-version strategy must account for the TS 6 → TS 7 transition. | Feasible; API selection open |
-| TypeScript 7 API status | TypeScript 7.0 does not ship a programmatic API. TypeScript 7.1 Beta introduces `typescript/sync`, `typescript/async`, `typescript/fs`, and AST entry points. | Do not bind the system to a beta API without an adapter and compatibility tests. | Open / beta |
+| TypeScript 7 API status | TypeScript 7.0 does not ship a programmatic API. TypeScript 7.1 Beta introduces `typescript/sync`, `typescript/async`, `typescript/fs`, and AST entry points. | Do not bind the system to a beta API without an adapter and compatibility tests. | Open / beta — re-verified 2026-12-04: 7.1 remains in beta (official devblogs latest post is the 2026-10-20 beta; npm `typescript@latest` resolves to 7.0.2); re-check before FSP-008 |
 | Async context | Node `AsyncLocalStorage` is stable and propagates state through normal callbacks and promise chains. Node also documents cases of context loss. | Use it to correlate supported async continuations; mark gaps and custom callback integrations as incomplete. | Feasible with limits |
 | Source maps | Node and `js-debug` support source-map-aware debugging; transformed source needs correct map composition. | Mapping transformed execution back to original TypeScript is feasible but must be proved with fixtures. | High-priority spike |
 | Graph UI | VS Code Webviews support custom interfaces and host/webview messaging. | A React shell with a Canvas/SVG renderer is appropriate. | Feasible; scale benchmark required |
@@ -78,8 +78,10 @@ Benefits:
 
 Risks and conditions:
 
-- `module.registerHooks()` is documented as Release Candidate, not a stable contract;
-- load-hook ordering and chaining with `js-debug` and other user loaders must be tested;
+- `module.registerHooks()` stability differs by release line (verified 2026-12-04 against the version-pinned docs): Release Candidate (Stability 1.2) on Node 24 (since v24.13.1) and Node 26; **Active Development (Stability 1.1)** on Node 22 (available since v22.15.0), with no RC backport to the 22 line;
+- the asynchronous `module.register()` path is deprecated on the 25/26 lines (v25.9.0; runtime deprecation DEP0205 in v26.0.0) but remains non-deprecated on the supported LTS lines 22 and 24 — its documented separate-thread overhead and CommonJS caveats make it unsuitable for this product's CJS requirements regardless of availability, so it is at most a narrowly scoped compatibility option, not the fallback (the out-of-tree pre-instrumented build remains the fallback);
+- Node 22 is in maintenance LTS until 2027-04-30 (EOL) — an Active-Development API on a short-runway line is an experimental tier, not a production target; Node 24 (maintenance, EOL 2028-04-30) and Node 26 (active LTS, EOL 2029-04-30) are the candidate primary tracing targets; Node 20/23/25 are EOL and Node 27 is alpha;
+- load-hook ordering and chaining with `js-debug` and other user loaders must be tested; `--require`/`--import` registration propagates to worker threads by default, so the bootstrap must scope or disable instrumentation in workers, and js-debug auto-debugged child processes need explicit testing;
 - module transformation adds load-time overhead;
 - transforming application modules can alter timing and observable behavior;
 - source maps must be composed from transformed JavaScript through any existing maps back to `.ts`;
@@ -188,3 +190,15 @@ These are sequencing decisions, not permanent product exclusions.
 - TypeScript 7.0 announcement: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
 - TypeScript 7.1 Beta announcement: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/
 - Kiro spec best practices: https://kiro.dev/docs/specs/best-practices/
+
+## 10. Re-verification record — 2026-12-04
+
+Version-pinned facts re-verified on 2026-12-04 against official sources; exact tested versions are recorded separately from general platform support claims:
+
+- Node.js `module.registerHooks()`: docs v22.21.1 — Stability 1.1 (Active Development, synchronous hooks); docs v24.13.1 — Stability 1.2 (Release Candidate since v24.13.1); docs v26.14.0 — Stability 1.2. No RC backport to the 22 line. (https://nodejs.org/docs/v22.21.1/api/module.html, https://nodejs.org/docs/v24.13.1/api/module.html, https://nodejs.org/docs/v26.14.0/api/module.html)
+- Node.js `module.register()`: non-deprecated on 22 and 24; deprecated v25.9.0, runtime deprecation DEP0205 in v26.0.0; Node 27 removal status unverified (alpha).
+- Node.js release lifecycle per the official schedule (https://github.com/nodejs/Release/blob/main/schedule.json): Node 22 maintenance, EOL 2027-04-30; Node 24 maintenance, EOL 2028-04-30; Node 26 active LTS, EOL 2029-04-30; Node 20/23/25 EOL; Node 27 alpha.
+- TypeScript 7.1: still in beta — official devblogs latest announcement remains "Announcing TypeScript 7.1 Beta" (2026-10-20); npm `typescript@latest` resolves to 7.0.2 (checked 2026-12-04). `@typescript/typescript6` confirmed as the TS6 API compatibility package (`tsc6` binary). A 7.1.x RC milestone exists on the TypeScript GitHub tracker; no stable 7.1 release announcement found. Re-check immediately before FSP-008.
+- DAP object-reference lifetime (suspended-state scoping) confirmed in the DAP overview; js-debug bootloader mechanism (`NODE_OPTIONS --require`) confirmed in the vscode-js-debug repository's COMMON_PROBLEMS.md; the VS Code Node.js debugging guide (updated 2026-12-02) states NODE_OPTIONS must be appended, never overwritten.
+
+A beta or Release Candidate API is never described as stable anywhere in this document; the support matrix records tested version numbers, not general platform claims.
