@@ -1,0 +1,439 @@
+{
+  "runAt": "2026-12-04T16:14:00.624Z",
+  "injected": {
+    "runLabel": "injected",
+    "failures": [],
+    "steps": {
+      "sessions": {
+        "parent": {
+          "id": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "type": "pwa-node",
+          "name": "Launch Fixture (Injected)"
+        },
+        "target": {
+          "id": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "type": "pwa-node",
+          "name": "main.js [12864] « Launch Fixture (Injected)",
+          "parentId": "0f45230b-1ecd-4953-8337-c92db90d837c"
+        }
+      },
+      "breakpointHit": {
+        "topFrameName": "pausePoint",
+        "line": 20,
+        "expectedLine": 20,
+        "mappedToOriginalTs": true
+      },
+      "stackTrace": {
+        "totalFrames": 10,
+        "topFrames": [
+          "pausePoint",
+          "main",
+          "<anonymous>",
+          "<anonymous>"
+        ]
+      },
+      "scopeNames": [
+        "Local: pausePoint",
+        "Closure",
+        "Global"
+      ],
+      "variableNames": [
+        "i",
+        "this",
+        "__createBinding",
+        "__setModuleDefault",
+        "add",
+        "APP_MODE",
+        "appStartNs",
+        "bootstrapState",
+        "child_process_1",
+        "fs",
+        "OUT",
+        "path",
+        "pausePoint",
+        "sleep"
+      ],
+      "variablesObserved": true,
+      "stepOver": {
+        "fromLine": 20,
+        "toLine": 21
+      },
+      "stepIn": {
+        "topFrame": "add",
+        "line": 16,
+        "depth": 11
+      },
+      "secondBreakpointStop": {
+        "topFrame": "pausePoint",
+        "line": 20
+      },
+      "pauseWhileRunning": {
+        "confirmedRunningBeforePause": true,
+        "topFrame": "process.processTimers"
+      },
+      "sessionTerminated": true
+    },
+    "appReport": {
+      "appMode": "normal",
+      "args": [
+        "--greeting",
+        "hello world"
+      ],
+      "execArgvHasTraceWarnings": true,
+      "execArgvHasBootstrapRequire": true,
+      "userCustomVar": "preserve-me",
+      "hasUserMaxOldSpace": true,
+      "hasJsDebugBootloader": true,
+      "appStartNs": "583049918153600",
+      "bootstrapVisibleAtEntry": true,
+      "bootstrapLoadedBeforeApp": true,
+      "bootstrapState": {
+        "loaded": true,
+        "pid": 12864,
+        "loadTimeNs": "583049909367800",
+        "mode": "ok",
+        "initialized": true,
+        "failedSafe": false,
+        "error": null,
+        "configRead": {
+          "sessionToken": "bcd5a9e958a0",
+          "createdAt": "2026-12-04T16:14:00.657Z",
+          "bootstrapMode": "ok"
+        },
+        "hasUserMaxOldSpaceInNodeOptions": true,
+        "hasJsDebugInNodeOptions": true,
+        "execArgvCount": 3,
+        "execArgvHasTraceWarnings": true
+      },
+      "childProbeStatus": 0,
+      "childProbeResult": {
+        "bootstrapLoaded": false,
+        "hasBootstrapRequire": false
+      },
+      "sum": 3,
+      "labels": [
+        "pause-0:1",
+        "pause-1:2"
+      ],
+      "done": true
+    },
+    "tracker": {
+      "runName": "injected",
+      "startedAt": "2026-12-04T16:14:00.660Z",
+      "sessions": [
+        {
+          "sessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "parentSessionId": null,
+          "debugType": "pwa-node",
+          "debugName": "Launch Fixture (Injected)",
+          "lifecycle": [
+            {
+              "at": "2026-12-04T16:14:01.907Z",
+              "what": "onWillStartSession"
+            },
+            {
+              "at": "2026-12-04T16:14:11.899Z",
+              "what": "onError:connection closed"
+            },
+            {
+              "at": "2026-12-04T16:14:11.903Z",
+              "what": "onWillStopSession"
+            }
+          ],
+          "messageCount": 24
+        },
+        {
+          "sessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "parentSessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "debugType": "pwa-node",
+          "debugName": "main.js [12864]",
+          "lifecycle": [
+            {
+              "at": "2026-12-04T16:14:03.789Z",
+              "what": "onWillStartSession"
+            },
+            {
+              "at": "2026-12-04T16:14:11.742Z",
+              "what": "onError:connection closed"
+            },
+            {
+              "at": "2026-12-04T16:14:11.745Z",
+              "what": "onWillStopSession"
+            }
+          ],
+          "messageCount": 349
+        },
+        {
+          "sessionId": "ee64809a-ab94-40bd-96f4-feb48dfd78ce",
+          "parentSessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "debugType": "pwa-node",
+          "debugName": "[43332]",
+          "lifecycle": [
+            {
+              "at": "2026-12-04T16:14:05.081Z",
+              "what": "onWillStartSession"
+            },
+            {
+              "at": "2026-12-04T16:14:06.071Z",
+              "what": "onError:connection closed"
+            },
+            {
+              "at": "2026-12-04T16:14:06.072Z",
+              "what": "onWillStopSession"
+            }
+          ],
+          "messageCount": 199
+        }
+      ],
+      "vscodeSessions": [
+        {
+          "event": "onDidStartDebugSession",
+          "at": "2026-12-04T16:14:02.938Z",
+          "sessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "parentSessionId": null,
+          "debugType": "pwa-node",
+          "name": "Launch Fixture (Injected)"
+        },
+        {
+          "event": "onDidStartDebugSession",
+          "at": "2026-12-04T16:14:04.398Z",
+          "sessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "parentSessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "debugType": "pwa-node",
+          "name": "main.js [12864] « Launch Fixture (Injected)"
+        },
+        {
+          "event": "onDidStartDebugSession",
+          "at": "2026-12-04T16:14:06.045Z",
+          "sessionId": "ee64809a-ab94-40bd-96f4-feb48dfd78ce",
+          "parentSessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "debugType": "pwa-node",
+          "name": "[43332]"
+        },
+        {
+          "event": "onDidTerminateDebugSession",
+          "at": "2026-12-04T16:14:06.076Z",
+          "sessionId": "ee64809a-ab94-40bd-96f4-feb48dfd78ce",
+          "parentSessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "debugType": "pwa-node",
+          "name": "[43332]"
+        },
+        {
+          "event": "onDidTerminateDebugSession",
+          "at": "2026-12-04T16:14:11.759Z",
+          "sessionId": "f2e5abf8-cbe7-48a8-8df6-a50d90d87532",
+          "parentSessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "debugType": "pwa-node",
+          "name": "main.js [12864] « Launch Fixture (Injected)"
+        },
+        {
+          "event": "onDidTerminateDebugSession",
+          "at": "2026-12-04T16:14:11.929Z",
+          "sessionId": "0f45230b-1ecd-4953-8337-c92db90d837c",
+          "parentSessionId": null,
+          "debugType": "pwa-node",
+          "name": "Launch Fixture (Injected)"
+        }
+      ],
+      "categories": {
+        "editor->da request initialize": 3,
+        "da->editor response initialize": 3,
+        "da->editor event initialized": 3,
+        "editor->da request launch": 3,
+        "editor->da request setBreakpoints": 3,
+        "editor->da request setExceptionBreakpoints": 3,
+        "da->editor event output": 8,
+        "da->editor response setBreakpoints": 3,
+        "da->editor response setExceptionBreakpoints": 3,
+        "editor->da request configurationDone": 3,
+        "da->editor response configurationDone": 3,
+        "editor->da request threads": 27,
+        "da->editor response threads": 27,
+        "da->editor response launch": 3,
+        "editor->da request other:enableNetworking": 3,
+        "da->editor response other:enableNetworking": 3,
+        "da->editor event thread": 4,
+        "da->editor event loadedSource": 349,
+        "editor->da request other:canEmulate": 2,
+        "editor->da request stackTrace": 26,
+        "da->editor event breakpoint": 1,
+        "da->editor response stackTrace": 26,
+        "da->editor event terminated": 3,
+        "editor->da request disconnect": 3,
+        "da->editor response other:canEmulate": 2,
+        "da->editor response disconnect": 3,
+        "da->editor event stopped": 5,
+        "editor->da request scopes": 4,
+        "da->editor response scopes": 4,
+        "editor->da request other:breakpointLocations": 8,
+        "da->editor response other:breakpointLocations": 8,
+        "editor->da request variables": 3,
+        "da->editor response variables": 3,
+        "editor->da request next": 1,
+        "da->editor response next": 1,
+        "da->editor event continued": 5,
+        "editor->da request stepIn": 1,
+        "da->editor response stepIn": 1,
+        "editor->da request continue": 3,
+        "da->editor response continue": 3,
+        "editor->da request pause": 1,
+        "da->editor response pause": 1
+      },
+      "stdout": [
+        "FSP002_STDOUT:sum=3;labels=pause-0:1,pause-1:2",
+        "FSP002_STDOUT:done"
+      ],
+      "stderr": [
+        "FSP002_STDERR:expected-diagnostic-line"
+      ],
+      "diagnosticOutput": [],
+      "exitCodes": [],
+      "mutationCount": 0,
+      "cleanupEvents": [
+        {
+          "dirPath": "C:\\Users\\alain\\AppData\\Local\\Temp\\fsp002 temp e5uugn",
+          "existed": true,
+          "removed": true,
+          "reason": "onDidTerminateDebugSession"
+        }
+      ]
+    },
+    "builtSummary": {
+      "runtimeArgs": [
+        "--trace-warnings",
+        "--require",
+        "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-002\\bootstrap with spaces\\bootstrap.cjs"
+      ],
+      "preservedUserCustomVar": "preserve-me",
+      "preservedUserNodeOptions": "--max-old-space-size=512",
+      "tempDirWithSpaces": true,
+      "tempDirExistedBeforeRun": true,
+      "tempDirExistsAfterTermination": false
+    },
+    "bootstrapLog": {
+      "loaded": true,
+      "pid": 12864,
+      "loadTimeNs": "583049909367800",
+      "mode": "ok",
+      "initialized": true,
+      "failedSafe": false,
+      "error": null,
+      "configRead": {
+        "sessionToken": "bcd5a9e958a0",
+        "createdAt": "2026-12-04T16:14:00.657Z",
+        "bootstrapMode": "ok"
+      },
+      "hasUserMaxOldSpaceInNodeOptions": true,
+      "hasJsDebugInNodeOptions": true,
+      "execArgvCount": 3,
+      "execArgvHasTraceWarnings": true
+    }
+  },
+  "failuresMatrix": {
+    "missingBootstrapPreLaunchGuard": {
+      "guardRejectedInjection": true,
+      "reason": "bootstrap file not found at c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-002\\nonexistent dir\\missing-bootstrap.cjs",
+      "failOpenFallbackSucceeded": true
+    },
+    "missingBootstrapRawRequire": {
+      "startOk": true,
+      "startError": null,
+      "terminated": true,
+      "exitCodes": [],
+      "diagnosticOutput": [
+        "[telemetry] js-debug/launch",
+        "[console] C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe --trace-warnings --require c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-002\\nonexistent dir\\missing-bootstrap.cjs .\\compiled\\main.js --greeting hello world",
+        "[stderr] Process exited with code 1",
+        "[stderr] Uncaught Error Error: Cannot find module 'c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-002\\nonexistent dir\\missing-bootstrap.cjs'\nRequire stack:\n- internal/preload\n    at <anonymous> (<node_internals>/internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (<nod"
+      ],
+      "appRan": false,
+      "tempDirCleanedAfterTermination": true
+    },
+    "bootstrapInitThrow": {
+      "debuggerPreserved": true,
+      "appCompleted": true,
+      "exitCodes": [],
+      "bootstrapLog": {
+        "loaded": true,
+        "pid": 33676,
+        "loadTimeNs": "583069315767500",
+        "mode": "init-throw",
+        "initialized": false,
+        "failedSafe": true,
+        "error": "simulated bootstrap initialization failure",
+        "configRead": null,
+        "hasUserMaxOldSpaceInNodeOptions": true,
+        "hasJsDebugInNodeOptions": true,
+        "execArgvCount": 3,
+        "execArgvHasTraceWarnings": true
+      },
+      "tempDirCleanedAfterTermination": true
+    },
+    "unexpectedMalformedConfig": {
+      "debuggerPreserved": true,
+      "appCompleted": true,
+      "exitCodes": [],
+      "bootstrapLog": {
+        "loaded": true,
+        "pid": 42296,
+        "loadTimeNs": "583075998914900",
+        "mode": "bad-config",
+        "initialized": false,
+        "failedSafe": true,
+        "error": "Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+        "configRead": null,
+        "hasUserMaxOldSpaceInNodeOptions": true,
+        "hasJsDebugInNodeOptions": true,
+        "execArgvCount": 3,
+        "execArgvHasTraceWarnings": true
+      },
+      "tempDirCleanedAfterTermination": true
+    },
+    "targetEarlyExit": {
+      "startOk": true,
+      "terminated": true,
+      "exitCodes": [],
+      "diagnosticOutput": [
+        "[telemetry] js-debug/launch",
+        "[console] C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe --trace-warnings --require c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-002\\bootstrap with spaces\\bootstrap.cjs .\\compiled\\main.js --greeting hello world",
+        "[stderr] Process exited with code 42"
+      ],
+      "appReport": {
+        "appMode": "early-exit",
+        "bootstrapVisibleAtEntry": true,
+        "bootstrapState": {
+          "loaded": true,
+          "pid": 50552,
+          "loadTimeNs": "583081804989900",
+          "mode": "ok",
+          "initialized": true,
+          "failedSafe": false,
+          "error": null,
+          "configRead": {
+            "sessionToken": "83fa660c3381",
+            "createdAt": "2026-12-04T16:14:34.618Z",
+            "bootstrapMode": "ok"
+          },
+          "hasUserMaxOldSpaceInNodeOptions": true,
+          "hasJsDebugInNodeOptions": true,
+          "execArgvCount": 3,
+          "execArgvHasTraceWarnings": true
+        },
+        "exitCode": 42
+      },
+      "bootstrapLoaded": true,
+      "tempDirCleanedAfterTermination": true
+    },
+    "interruptedSessionCleanup": {
+      "existedDuringRun": true,
+      "terminatedAfterStopDebugging": true,
+      "tempDirCleanedAfterTermination": true,
+      "activeTempDirsRemaining": 0
+    },
+    "unsupportedLaunchConfig": {
+      "rejected": true,
+      "reason": "unsupported runtimeExecutable 'npm' (direct node runtime only; npm/pnpm/yarn deferred)",
+      "tempDirCreated": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "fsp-002-launch-bootstrap-spike",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Disposable feasibility harness for FSP-002 (Non-persistent launch bootstrap injection)",
+  "scripts": {
+    "build": "tsc -p fixture/tsconfig.json",
+    "test": "node run-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vscode/test-electron": "^2.4.1",
+    "typescript": "^5.9.3"
+  }
+}

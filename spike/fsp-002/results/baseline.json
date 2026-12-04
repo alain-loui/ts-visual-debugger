@@ -1,0 +1,275 @@
+{
+  "runLabel": "baseline",
+  "failures": [],
+  "steps": {
+    "sessions": {
+      "parent": {
+        "id": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "type": "pwa-node",
+        "name": "Launch Fixture"
+      },
+      "target": {
+        "id": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "type": "pwa-node",
+        "name": "main.js [40624] « Launch Fixture",
+        "parentId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c"
+      }
+    },
+    "breakpointHit": {
+      "topFrameName": "pausePoint",
+      "line": 20,
+      "expectedLine": 20,
+      "mappedToOriginalTs": true
+    },
+    "stackTrace": {
+      "totalFrames": 10,
+      "topFrames": [
+        "pausePoint",
+        "main",
+        "<anonymous>",
+        "<anonymous>"
+      ]
+    },
+    "scopeNames": [
+      "Local: pausePoint",
+      "Closure",
+      "Global"
+    ],
+    "variableNames": [
+      "i",
+      "this",
+      "__createBinding",
+      "__setModuleDefault",
+      "add",
+      "APP_MODE",
+      "appStartNs",
+      "bootstrapState",
+      "child_process_1",
+      "fs",
+      "OUT",
+      "path",
+      "pausePoint",
+      "sleep"
+    ],
+    "variablesObserved": true,
+    "stepOver": {
+      "fromLine": 20,
+      "toLine": 21
+    },
+    "stepIn": {
+      "topFrame": "add",
+      "line": 16,
+      "depth": 11
+    },
+    "secondBreakpointStop": {
+      "topFrame": "pausePoint",
+      "line": 20
+    },
+    "pauseWhileRunning": {
+      "confirmedRunningBeforePause": true,
+      "topFrame": "process.processTimers"
+    },
+    "sessionTerminated": true
+  },
+  "appReport": {
+    "appMode": "normal",
+    "args": [
+      "--greeting",
+      "hello world"
+    ],
+    "execArgvHasTraceWarnings": true,
+    "execArgvHasBootstrapRequire": false,
+    "userCustomVar": "preserve-me",
+    "hasUserMaxOldSpace": true,
+    "hasJsDebugBootloader": true,
+    "appStartNs": "583020094325800",
+    "bootstrapVisibleAtEntry": false,
+    "bootstrapLoadedBeforeApp": false,
+    "bootstrapState": null,
+    "childProbeStatus": 0,
+    "childProbeResult": {
+      "bootstrapLoaded": false,
+      "hasBootstrapRequire": false
+    },
+    "sum": 3,
+    "labels": [
+      "pause-0:1",
+      "pause-1:2"
+    ],
+    "done": true
+  },
+  "tracker": {
+    "runName": "baseline",
+    "startedAt": "2026-12-04T16:13:30.779Z",
+    "sessions": [
+      {
+        "sessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "debugName": "Launch Fixture",
+        "lifecycle": [
+          {
+            "at": "2026-12-04T16:13:32.283Z",
+            "what": "onWillStartSession"
+          },
+          {
+            "at": "2026-12-04T16:13:42.129Z",
+            "what": "onError:connection closed"
+          },
+          {
+            "at": "2026-12-04T16:13:42.130Z",
+            "what": "onWillStopSession"
+          }
+        ],
+        "messageCount": 24
+      },
+      {
+        "sessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "parentSessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "debugType": "pwa-node",
+        "debugName": "main.js [40624]",
+        "lifecycle": [
+          {
+            "at": "2026-12-04T16:13:34.357Z",
+            "what": "onWillStartSession"
+          },
+          {
+            "at": "2026-12-04T16:13:41.955Z",
+            "what": "onError:connection closed"
+          },
+          {
+            "at": "2026-12-04T16:13:41.956Z",
+            "what": "onWillStopSession"
+          }
+        ],
+        "messageCount": 360
+      },
+      {
+        "sessionId": "c01b152a-7f1c-43fc-8c37-7c26ce00be5b",
+        "parentSessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "debugType": "pwa-node",
+        "debugName": "[45060]",
+        "lifecycle": [
+          {
+            "at": "2026-12-04T16:13:35.244Z",
+            "what": "onWillStartSession"
+          },
+          {
+            "at": "2026-12-04T16:13:35.665Z",
+            "what": "onError:connection closed"
+          },
+          {
+            "at": "2026-12-04T16:13:35.665Z",
+            "what": "onWillStopSession"
+          }
+        ],
+        "messageCount": 24
+      }
+    ],
+    "vscodeSessions": [
+      {
+        "event": "onDidStartDebugSession",
+        "at": "2026-12-04T16:13:33.844Z",
+        "sessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "name": "Launch Fixture"
+      },
+      {
+        "event": "onDidStartDebugSession",
+        "at": "2026-12-04T16:13:34.591Z",
+        "sessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "parentSessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "debugType": "pwa-node",
+        "name": "main.js [40624] « Launch Fixture"
+      },
+      {
+        "event": "onDidStartDebugSession",
+        "at": "2026-12-04T16:13:35.612Z",
+        "sessionId": "c01b152a-7f1c-43fc-8c37-7c26ce00be5b",
+        "parentSessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "debugType": "pwa-node",
+        "name": "[45060]"
+      },
+      {
+        "event": "onDidTerminateDebugSession",
+        "at": "2026-12-04T16:13:35.671Z",
+        "sessionId": "c01b152a-7f1c-43fc-8c37-7c26ce00be5b",
+        "parentSessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "debugType": "pwa-node",
+        "name": "[45060]"
+      },
+      {
+        "event": "onDidTerminateDebugSession",
+        "at": "2026-12-04T16:13:41.969Z",
+        "sessionId": "7c65d2d7-00ab-4bff-8865-d48ad6b09a9a",
+        "parentSessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "debugType": "pwa-node",
+        "name": "main.js [40624] « Launch Fixture"
+      },
+      {
+        "event": "onDidTerminateDebugSession",
+        "at": "2026-12-04T16:13:42.143Z",
+        "sessionId": "821594ea-6f0a-4af7-86b8-ab14fc7cd39c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "name": "Launch Fixture"
+      }
+    ],
+    "categories": {
+      "editor->da request initialize": 3,
+      "da->editor response initialize": 3,
+      "da->editor event initialized": 3,
+      "editor->da request launch": 3,
+      "editor->da request setBreakpoints": 3,
+      "editor->da request setExceptionBreakpoints": 3,
+      "da->editor event output": 8,
+      "da->editor response setBreakpoints": 3,
+      "da->editor response setExceptionBreakpoints": 3,
+      "editor->da request configurationDone": 3,
+      "da->editor response configurationDone": 3,
+      "editor->da request threads": 31,
+      "da->editor response threads": 31,
+      "da->editor response launch": 3,
+      "editor->da request other:enableNetworking": 3,
+      "da->editor response other:enableNetworking": 3,
+      "da->editor event thread": 4,
+      "editor->da request other:canEmulate": 2,
+      "da->editor event loadedSource": 173,
+      "da->editor event breakpoint": 1,
+      "editor->da request stackTrace": 30,
+      "da->editor response stackTrace": 30,
+      "da->editor response other:canEmulate": 2,
+      "da->editor event terminated": 3,
+      "editor->da request disconnect": 3,
+      "da->editor response disconnect": 3,
+      "da->editor event stopped": 5,
+      "editor->da request scopes": 3,
+      "da->editor response scopes": 3,
+      "editor->da request other:breakpointLocations": 8,
+      "da->editor response other:breakpointLocations": 8,
+      "editor->da request variables": 2,
+      "da->editor response variables": 2,
+      "editor->da request next": 1,
+      "da->editor event continued": 5,
+      "da->editor response next": 1,
+      "editor->da request stepIn": 1,
+      "da->editor response stepIn": 1,
+      "editor->da request continue": 3,
+      "da->editor response continue": 3,
+      "editor->da request pause": 1,
+      "da->editor response pause": 1
+    },
+    "stdout": [
+      "FSP002_STDOUT:sum=3;labels=pause-0:1,pause-1:2",
+      "FSP002_STDOUT:done"
+    ],
+    "stderr": [
+      "FSP002_STDERR:expected-diagnostic-line"
+    ],
+    "diagnosticOutput": [],
+    "exitCodes": [],
+    "mutationCount": 0,
+    "cleanupEvents": []
+  }
+}

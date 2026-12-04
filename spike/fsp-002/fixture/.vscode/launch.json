@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Fixture",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/compiled/main.js",
+      "cwd": "${workspaceFolder}",
+      "args": ["--greeting", "hello world"],
+      "runtimeArgs": ["--trace-warnings"],
+      "env": {
+        "USER_CUSTOM_VAR": "preserve-me",
+        "NODE_OPTIONS": "--max-old-space-size=512"
+      },
+      "outFiles": ["${workspaceFolder}/compiled/*.js"],
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "Unsupported NPM Script",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start"]
+    }
+  ]
+}

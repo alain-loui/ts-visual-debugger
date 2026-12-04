@@ -221,13 +221,16 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Validation required:** none for the spike; production spec must define the snapshot family before implementation.
 - **Affected:** `19` §2/§3, `18` §7.2, FR-003, ADR-009.
 
-## ADR-025 — Architecture baseline ratified; FSP-001 authorized
+## ADR-025 — Architecture baseline ratified; FSP-001 passed; FSP-002 authorized
 
 - **Status:** Accepted
-- **Date:** 2026-12-04
-- **Context:** ADR-018 through ADR-024 completed the runtime-model correction pass and the final contract-consistency pass. The product owner reviewed the decision summaries, the correction reports and the cross-document consistency audit.
-- **Decision:** ADR-018 through ADR-024 are ratified as design decisions with status `Accepted (design; implementation validation pending)`. Documents 05, 14, 17, 18, 19 and 20 constitute the approved architectural baseline. Controlled feasibility experimentation may begin, with **FSP-001 (DAP Observer and Debugger Preservation) as the only authorized experiment**; FSP-002 and subsequent experiments require explicit separate authorization after FSP-001 is reviewed.
-- **Alternatives considered:** ratifying with implementation validation (rejected: no evidence exists yet); deferring all experimentation (rejected: the architecture explicitly gates on spike evidence).
+- **Date:** 2026-12-04 (updated 2026-12-04 for FSP-002 authorization)
+- **Context:** ADR-018 through ADR-024 completed the runtime-model correction pass and the final contract-consistency pass. The product owner reviewed the decision summaries, the correction reports and the cross-document consistency audit, authorized FSP-001, and subsequently reviewed and accepted the completed FSP-001 evidence (`spike/fsp-001-dap-observer` @ `7090467`).
+- **Decision:** ADR-018 through ADR-024 remain ratified as design decisions with status `Accepted (design; implementation validation pending)` (with ADR-024 implementation deferred). Documents 05, 14, 17, 18, 19 and 20 constitute the approved architectural baseline.
+  - **FSP-001 (DAP Observer and Debugger Preservation):** Completed and assessed as **PASS** (`spike/fsp-001-dap-observer` @ `7090467`).
+  - **FSP-002 (Non-persistent Launch Bootstrap Injection):** Explicitly authorized for execution on `2026-12-04` (scope: Non-persistent Launch Bootstrap Injection only).
+  - **FSP-003 onward:** Not authorized; require separate explicit authorization after FSP-002 review.
+- **Alternatives considered:** ratifying with implementation validation (rejected: no evidence exists yet); deferring all experimentation (rejected: the architecture explicitly gates on spike evidence); authorizing multiple FSPs simultaneously (rejected: sequential gated validation).
 - **Consequences:** Settled design questions may not be reopened without new contradictory evidence. Ratification confers no experimental validation and no production-implementation authorization; the distinction between design acceptance, experimental validation and production readiness is binding.
-- **Validation evidence:** none yet; FSP-001 outcomes will be recorded against `20-feasibility-spike-plan.md` pass criteria.
+- **Validation evidence:** FSP-001 **PASS** (`spike/fsp-001/REPORT.md`, `spike/fsp-001/results/comparison.json` @ `7090467`). FSP-002 **PASS** (`spike/fsp-002/REPORT.md`, `spike/fsp-002/results/comparison.json` on `spike/fsp-002-launch-bootstrap`; tested on Windows `win32 10.0.26100 x64`, Node `v26.13.1`, VS Code `1.149.0`, `console: "internalConsole"`). FSP-003 onward remain unauthorized pending product-owner review.
 - **Affected:** all project-definition documents, `.kiro/specs/001-runtime-observation-feasibility/`.

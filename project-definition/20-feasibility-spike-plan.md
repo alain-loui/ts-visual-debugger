@@ -58,6 +58,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The target process loads the bootstrap; normal debugger behavior remains intact; no project configuration file is written or modified; failures are surfaced without silently falling back to false trace claims.
 
+**Status (2026-12-04):** **PASS** (tested on Windows `win32 10.0.26100 x64`, Node `v26.13.1`, VS Code `1.149.0`, `console: "internalConsole"`). Evidence recorded in `spike/fsp-002/REPORT.md` and `spike/fsp-002/results/comparison.json` on branch `spike/fsp-002-launch-bootstrap`; requires pre-launch bootstrap existence guard to fail open before `--require` injection. FSP-003 remains unauthorized pending review.
+
 ### FSP-003 — Node module-hook compatibility
 
 **Question:** Can a session-scoped Node bootstrap use the synchronous module load hook to transform selected application modules without breaking the loader chain?

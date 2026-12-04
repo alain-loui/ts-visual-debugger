@@ -1,0 +1,13 @@
+{
+  "name": "fsp002-launch-bootstrap",
+  "displayName": "FSP-002 Launch Bootstrap Harness",
+  "description": "Disposable feasibility harness extension for FSP-002 (non-persistent launch bootstrap injection + DAP preservation)",
+  "version": "0.0.1",
+  "publisher": "ts-flow-debugger",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js"
+}

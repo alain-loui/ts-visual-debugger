@@ -1,0 +1,7 @@
+{
+  "name": "fsp002-fixture-app",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Unmodified target project fixture for FSP-002",
+  "main": "compiled/main.js"
+}
