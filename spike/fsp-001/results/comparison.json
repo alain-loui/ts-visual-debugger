@@ -1,0 +1,347 @@
+{
+  "runDate": "2026-12-04T15:51:54.698Z",
+  "versions": {
+    "os": "win32 10.0.26100 (x64)",
+    "node": "v26.13.1",
+    "vscode": "1.149.0 / fd90a6deb021003d28f232fd2199a70348aa3d28 / x64",
+    "typescript": "Version 5.9.3",
+    "testElectronPackage": "^2.4.1"
+  },
+  "baselineExitOk": true,
+  "observedExitOk": true,
+  "baselineSuite": {
+    "mode": "off",
+    "failures": [],
+    "steps": {
+      "extensionActive": true,
+      "breakpointSourceLine": 26,
+      "breakpointRegistered": true,
+      "sessionStarted": {
+        "parent": {
+          "id": "b9b33e50-59b5-4d31-9f77-c6873232a23c",
+          "type": "pwa-node",
+          "name": "fsp001-fixture"
+        },
+        "target": {
+          "id": "5e42242c-d916-4ef3-9bb9-0d4417690e00",
+          "type": "pwa-node",
+          "name": "main.js [10544] « fsp001-fixture",
+          "parentId": "b9b33e50-59b5-4d31-9f77-c6873232a23c"
+        }
+      },
+      "breakpointHit": {
+        "topFrameName": "pausePoint",
+        "line": 26,
+        "expectedLine": 26,
+        "sourceName": "fixture/main.ts",
+        "mappedToOriginalTs": true
+      },
+      "stackTrace": {
+        "totalFrames": 11,
+        "frameNames": [
+          "pausePoint",
+          "work",
+          "main",
+          "<anonymous>"
+        ]
+      },
+      "scopeNames": [
+        "Local: pausePoint",
+        "Closure",
+        "Global"
+      ],
+      "variableNames": [
+        "i",
+        "this",
+        "add",
+        "fs",
+        "marker",
+        "OUT",
+        "pausePoint",
+        "sideEffect",
+        "sleep",
+        "work"
+      ],
+      "variablesObserved": true,
+      "stepOver": {
+        "fromLine": 26,
+        "toLine": 27,
+        "topFrame": "pausePoint"
+      },
+      "stepIn": {
+        "topFrame": "marker",
+        "line": 14,
+        "depth": 12
+      },
+      "secondBreakpointStop": {
+        "topFrame": "pausePoint",
+        "line": 26
+      },
+      "pauseWhileRunning": {
+        "confirmedRunningBeforePause": true,
+        "topFrame": "process.processTimers",
+        "line": 604
+      },
+      "sessionTerminated": true
+    },
+    "notes": [
+      "configured type='node'; runtime session type='pwa-node' (parent/child=true)"
+    ],
+    "markerFile": "markers-off.txt",
+    "markerCount": 5,
+    "markers": "start:3\nside-effect:5\npause 0\npause 1\ndone\n",
+    "expectedMarkers": [
+      "start:3",
+      "side-effect:5",
+      "pause 0",
+      "pause 1",
+      "done"
+    ],
+    "markersComplete": true
+  },
+  "observedSuite": {
+    "mode": "on",
+    "failures": [],
+    "steps": {
+      "extensionActive": true,
+      "breakpointSourceLine": 26,
+      "breakpointRegistered": true,
+      "sessionStarted": {
+        "parent": {
+          "id": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+          "type": "pwa-node",
+          "name": "fsp001-fixture"
+        },
+        "target": {
+          "id": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+          "type": "pwa-node",
+          "name": "main.js [22532] « fsp001-fixture",
+          "parentId": "9d4af769-dda1-44f9-8076-a685b2c36c5c"
+        }
+      },
+      "breakpointHit": {
+        "topFrameName": "pausePoint",
+        "line": 26,
+        "expectedLine": 26,
+        "sourceName": "fixture/main.ts",
+        "mappedToOriginalTs": true
+      },
+      "stackTrace": {
+        "totalFrames": 11,
+        "frameNames": [
+          "pausePoint",
+          "work",
+          "main",
+          "<anonymous>"
+        ]
+      },
+      "scopeNames": [
+        "Local: pausePoint",
+        "Closure",
+        "Global"
+      ],
+      "variableNames": [
+        "i",
+        "this",
+        "add",
+        "fs",
+        "marker",
+        "OUT",
+        "pausePoint",
+        "sideEffect",
+        "sleep",
+        "work"
+      ],
+      "variablesObserved": true,
+      "stepOver": {
+        "fromLine": 26,
+        "toLine": 27,
+        "topFrame": "pausePoint"
+      },
+      "stepIn": {
+        "topFrame": "marker",
+        "line": 14,
+        "depth": 12
+      },
+      "secondBreakpointStop": {
+        "topFrame": "pausePoint",
+        "line": 26
+      },
+      "pauseWhileRunning": {
+        "confirmedRunningBeforePause": true,
+        "topFrame": "process.processTimers",
+        "line": 604
+      },
+      "sessionTerminated": true
+    },
+    "notes": [
+      "configured type='node'; runtime session type='pwa-node' (parent/child=true)"
+    ],
+    "markerFile": "markers-on.txt",
+    "markerCount": 5,
+    "markers": "start:3\nside-effect:5\npause 0\npause 1\ndone\n",
+    "expectedMarkers": [
+      "start:3",
+      "side-effect:5",
+      "pause 0",
+      "pause 1",
+      "done"
+    ],
+    "markersComplete": true
+  },
+  "markerComparison": {
+    "identical": true,
+    "baselineLines": 5,
+    "observedLines": 5,
+    "content": "start:3\nside-effect:5\npause 0\npause 1\ndone\n"
+  },
+  "trackerRun": {
+    "startedAt": "2026-12-04T15:51:33.244Z",
+    "flushedAt": "2026-12-04T15:51:51.229Z",
+    "sessions": [
+      {
+        "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "debugName": "fsp001-fixture",
+        "workspaceFolder": null,
+        "startedAt": "2026-12-04T15:51:36.151Z",
+        "lifecycle": [
+          {
+            "at": "2026-12-04T15:51:36.151Z",
+            "what": "onWillStartSession"
+          },
+          {
+            "at": "2026-12-04T15:51:51.098Z",
+            "what": "onError:connection closed"
+          },
+          {
+            "at": "2026-12-04T15:51:51.136Z",
+            "what": "onWillStopSession"
+          }
+        ],
+        "firstStoppedSeen": false,
+        "messageCount": 24
+      },
+      {
+        "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+        "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "debugType": "pwa-node",
+        "debugName": "main.js [22532]",
+        "workspaceFolder": null,
+        "startedAt": "2026-12-04T15:51:41.975Z",
+        "lifecycle": [
+          {
+            "at": "2026-12-04T15:51:41.975Z",
+            "what": "onWillStartSession"
+          },
+          {
+            "at": "2026-12-04T15:51:50.920Z",
+            "what": "onError:connection closed"
+          },
+          {
+            "at": "2026-12-04T15:51:50.922Z",
+            "what": "onWillStopSession"
+          }
+        ],
+        "firstStoppedSeen": true,
+        "messageCount": 335
+      }
+    ],
+    "vscodeSessions": [
+      {
+        "event": "onDidStartDebugSession",
+        "at": "2026-12-04T15:51:40.942Z",
+        "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "name": "fsp001-fixture"
+      },
+      {
+        "event": "onDidStartDebugSession",
+        "at": "2026-12-04T15:51:42.314Z",
+        "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+        "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "debugType": "pwa-node",
+        "name": "main.js [22532] « fsp001-fixture"
+      },
+      {
+        "event": "onDidTerminateDebugSession",
+        "at": "2026-12-04T15:51:50.997Z",
+        "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+        "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "debugType": "pwa-node",
+        "name": "main.js [22532] « fsp001-fixture"
+      },
+      {
+        "event": "onDidTerminateDebugSession",
+        "at": "2026-12-04T15:51:51.229Z",
+        "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+        "parentSessionId": null,
+        "debugType": "pwa-node",
+        "name": "fsp001-fixture"
+      }
+    ],
+    "categories": {
+      "editor->da request initialize": 2,
+      "da->editor response initialize": 2,
+      "editor->da request launch": 2,
+      "da->editor event initialized": 2,
+      "da->editor event output": 5,
+      "editor->da request setBreakpoints": 2,
+      "editor->da request setExceptionBreakpoints": 2,
+      "da->editor response setBreakpoints": 2,
+      "da->editor response setExceptionBreakpoints": 2,
+      "editor->da request configurationDone": 2,
+      "da->editor response configurationDone": 2,
+      "editor->da request threads": 22,
+      "da->editor response threads": 22,
+      "da->editor response launch": 2,
+      "editor->da request other": 11,
+      "editor->da request other:enableNetworking": 2,
+      "da->editor response other": 11,
+      "da->editor response other:enableNetworking": 2,
+      "da->editor event thread": 2,
+      "editor->da request other:canEmulate": 1,
+      "da->editor event stopped": 5,
+      "da->editor response other:canEmulate": 1,
+      "da->editor event loadedSource": 173,
+      "da->editor event breakpoint": 1,
+      "editor->da request stackTrace": 24,
+      "da->editor response stackTrace": 24,
+      "editor->da request scopes": 4,
+      "da->editor response scopes": 4,
+      "editor->da request other:breakpointLocations": 8,
+      "da->editor response other:breakpointLocations": 8,
+      "editor->da request variables": 3,
+      "da->editor response variables": 3,
+      "editor->da request next": 1,
+      "da->editor response next": 1,
+      "da->editor event continued": 5,
+      "editor->da request stepIn": 1,
+      "da->editor response stepIn": 1,
+      "editor->da request continue": 3,
+      "da->editor response continue": 3,
+      "editor->da request pause": 1,
+      "da->editor response pause": 1,
+      "da->editor event terminated": 2,
+      "editor->da request disconnect": 2,
+      "da->editor response disconnect": 2
+    },
+    "mutationCount": 0,
+    "violations": []
+  },
+  "payloadAudit": {
+    "ok": true,
+    "hitKeys": [],
+    "hitValues": [],
+    "violationsCount": 0
+  },
+  "acceptance": {
+    "sessionIdentified": true,
+    "relevantDapTrafficObserved": true,
+    "debuggerControlsBehaveSameAsBaseline": true,
+    "noFullMessagesRetained": true,
+    "trackerDoesNotMutateMessages": true
+  }
+}

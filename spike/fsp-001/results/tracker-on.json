@@ -1,0 +1,136 @@
+{
+  "startedAt": "2026-12-04T15:51:33.244Z",
+  "flushedAt": "2026-12-04T15:51:51.229Z",
+  "sessions": [
+    {
+      "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "parentSessionId": null,
+      "debugType": "pwa-node",
+      "debugName": "fsp001-fixture",
+      "workspaceFolder": null,
+      "startedAt": "2026-12-04T15:51:36.151Z",
+      "lifecycle": [
+        {
+          "at": "2026-12-04T15:51:36.151Z",
+          "what": "onWillStartSession"
+        },
+        {
+          "at": "2026-12-04T15:51:51.098Z",
+          "what": "onError:connection closed"
+        },
+        {
+          "at": "2026-12-04T15:51:51.136Z",
+          "what": "onWillStopSession"
+        }
+      ],
+      "firstStoppedSeen": false,
+      "messageCount": 24
+    },
+    {
+      "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+      "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "debugType": "pwa-node",
+      "debugName": "main.js [22532]",
+      "workspaceFolder": null,
+      "startedAt": "2026-12-04T15:51:41.975Z",
+      "lifecycle": [
+        {
+          "at": "2026-12-04T15:51:41.975Z",
+          "what": "onWillStartSession"
+        },
+        {
+          "at": "2026-12-04T15:51:50.920Z",
+          "what": "onError:connection closed"
+        },
+        {
+          "at": "2026-12-04T15:51:50.922Z",
+          "what": "onWillStopSession"
+        }
+      ],
+      "firstStoppedSeen": true,
+      "messageCount": 335
+    }
+  ],
+  "vscodeSessions": [
+    {
+      "event": "onDidStartDebugSession",
+      "at": "2026-12-04T15:51:40.942Z",
+      "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "parentSessionId": null,
+      "debugType": "pwa-node",
+      "name": "fsp001-fixture"
+    },
+    {
+      "event": "onDidStartDebugSession",
+      "at": "2026-12-04T15:51:42.314Z",
+      "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+      "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "debugType": "pwa-node",
+      "name": "main.js [22532] « fsp001-fixture"
+    },
+    {
+      "event": "onDidTerminateDebugSession",
+      "at": "2026-12-04T15:51:50.997Z",
+      "sessionId": "89c7bbbf-a656-42c7-aaa3-e8e70bbced54",
+      "parentSessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "debugType": "pwa-node",
+      "name": "main.js [22532] « fsp001-fixture"
+    },
+    {
+      "event": "onDidTerminateDebugSession",
+      "at": "2026-12-04T15:51:51.229Z",
+      "sessionId": "9d4af769-dda1-44f9-8076-a685b2c36c5c",
+      "parentSessionId": null,
+      "debugType": "pwa-node",
+      "name": "fsp001-fixture"
+    }
+  ],
+  "categories": {
+    "editor->da request initialize": 2,
+    "da->editor response initialize": 2,
+    "editor->da request launch": 2,
+    "da->editor event initialized": 2,
+    "da->editor event output": 5,
+    "editor->da request setBreakpoints": 2,
+    "editor->da request setExceptionBreakpoints": 2,
+    "da->editor response setBreakpoints": 2,
+    "da->editor response setExceptionBreakpoints": 2,
+    "editor->da request configurationDone": 2,
+    "da->editor response configurationDone": 2,
+    "editor->da request threads": 22,
+    "da->editor response threads": 22,
+    "da->editor response launch": 2,
+    "editor->da request other": 11,
+    "editor->da request other:enableNetworking": 2,
+    "da->editor response other": 11,
+    "da->editor response other:enableNetworking": 2,
+    "da->editor event thread": 2,
+    "editor->da request other:canEmulate": 1,
+    "da->editor event stopped": 5,
+    "da->editor response other:canEmulate": 1,
+    "da->editor event loadedSource": 173,
+    "da->editor event breakpoint": 1,
+    "editor->da request stackTrace": 24,
+    "da->editor response stackTrace": 24,
+    "editor->da request scopes": 4,
+    "da->editor response scopes": 4,
+    "editor->da request other:breakpointLocations": 8,
+    "da->editor response other:breakpointLocations": 8,
+    "editor->da request variables": 3,
+    "da->editor response variables": 3,
+    "editor->da request next": 1,
+    "da->editor response next": 1,
+    "da->editor event continued": 5,
+    "editor->da request stepIn": 1,
+    "da->editor response stepIn": 1,
+    "editor->da request continue": 3,
+    "da->editor response continue": 3,
+    "editor->da request pause": 1,
+    "da->editor response pause": 1,
+    "da->editor event terminated": 2,
+    "editor->da request disconnect": 2,
+    "da->editor response disconnect": 2
+  },
+  "mutationCount": 0,
+  "violations": []
+}

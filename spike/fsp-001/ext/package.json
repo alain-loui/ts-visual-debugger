@@ -1,0 +1,13 @@
+{
+  "name": "fsp001-dap-observer",
+  "displayName": "FSP-001 DAP Observer",
+  "description": "Disposable feasibility harness extension: observes DAP traffic without mutating it",
+  "version": "0.0.1",
+  "publisher": "ts-flow-debugger",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js"
+}

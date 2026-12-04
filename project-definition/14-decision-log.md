@@ -146,8 +146,8 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-018 — Four independent semantic dimensions replace the single coverage enum
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
-- **Date:** 2026-12-04 (consistency amendment same date)
+- **Status:** Accepted (design; implementation validation pending)
+- **Date:** 2026-12-04 (ratified by product owner 2026-12-04; consistency amendment same date)
 - **Context:** The original `19` envelope used one `coverage` field (`observed|partial|inferred`) that could not express the four evidence classes, conflated capture completeness with correlation, and left `static`/`unavailable` unrepresentable. The technical design review (D-01, D-08, D-13) and the earlier audit (F-01, F-08) confirmed the defect but warned against merging concepts into a single enum.
 - **Decision:** Record **origin**, **evidence class** (graph layer only), **capture completeness** and **per-target correlation** are four independent dimensions with the placements defined in `19` §3. **Consistency amendment:** graph relationship evidence classes are exactly `observed`, `static` and `inferred`; `unavailable` is exclusively a coverage/diagnostic state, never a relationship evidence class. An observed event with unknown correlation stays observed; a static relationship never appears on runtime records; `unavailable` is expressed only through coverage/diagnostic records.
 - **Alternatives considered:** one merged enum (rejected: conflates concerns); three dimensions (rejected: completeness and correlation degrade independently).
@@ -157,7 +157,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-019 — Identifier ownership, composite scopes and the source-identity algorithm
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
+- **Status:** Accepted (design; implementation validation pending)
 - **Date:** 2026-12-04
 - **Context:** The identifier table lacked minting, ownership, scope and lifetime rules; `callOccurrenceId` was referenced but undefined; `processId` risked relying on OS PIDs; source identity had no algorithm for overloads, anonymous functions or multi-root workspaces (D-02, D-04, D-09, B-04).
 - **Decision:** The ownership table and rules in `19` §4: all runtime identities are scoped to `(sessionId, processId)`; `processId` derives from a launcher-issued instance token, not the PID alone; `objectId` identifies a live object only and is never reassigned after GC; `sourceEntityId` is the version-qualified pair `(sourceModelVersion, localId)` with the lexical-path + discriminator algorithm; `callOccurrenceId` is minted per executed call expression and links caller invocation, call-site entity, callee invocation, argument transfers and parameter bindings, with unsupported patterns labeled, not approximated. Cross-version identity stability is explicitly not promised.
@@ -168,7 +168,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-020 — Source-model version handoff, supersession and bounded retention
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
+- **Status:** Accepted (design; implementation validation pending)
 - **Date:** 2026-12-04
 - **Context:** Events embed a `sourceModelVersion` the target must know, but no handoff existed; mid-session workspace edits could cause silent reinterpretation of historical events (D-03, D-16, B-9).
 - **Decision:** The seven-step handoff lifecycle and supersession policy in `19` §5: the analyzer publishes immutable, uniquely versioned models; the planner bakes identities and versions into instrumented code; the bootstrap receives the metadata; events resolve against their own version; re-resolution across versions is explicit (`resolved-across-model-version`, original retained); model-version retention is bounded with an eviction notice; original event identity and version are immutable after ingest.
@@ -179,7 +179,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-021 — Synthetic trace-gap records are a first-class coverage contract
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
+- **Status:** Accepted (design; implementation validation pending)
 - **Date:** 2026-12-04
 - **Context:** Trace gaps were a paragraph with no creator, cause taxonomy, range, certainty or authentication rules (D-11); transport interruption was at risk of being equated with proven event loss; unauthenticated traffic risked session attribution.
 - **Decision:** The trace-gap contract in `19` §6: creators limited to SDK, ingress and supervisor with required evidence; a confirmed/uncertain certainty distinction (transport interruption is not proven loss); open-ended ranges for unknown extent; optional estimated lost count; authenticated session/process association only; ordering and persistence in the trace store; and the invariant that a gap never creates an execution occurrence, call, transfer or graph relationship, and nothing is synthesized to fill a gap.
@@ -190,7 +190,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-022 — Minimal shared `trace-protocol` module; webview consumes a separate presentation contract
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
+- **Status:** Accepted (design; implementation validation pending)
 - **Date:** 2026-12-04
 - **Context:** No packaging path existed for the schema in the target process; `shared/` served host and webview only; the webview risked consuming the raw runtime protocol (D-15, B-3).
 - **Decision:** A minimal `trace-protocol` module shared by the target SDK and host ingress: envelope, discriminated payload unions, framing, handshake, version negotiation; zero runtime dependencies; no VS Code or extension-host imports; independently versioned (`protocolVersion` governs the channel, `schemaVersion` governs additive payload evolution); bundled into the single-file bootstrap. The webview consumes a separate validated presentation contract and never the runtime event protocol. Handshake incompatibility disables SDK emission (fail-open) and records a coverage notice; the debugged application is never terminated.
@@ -201,7 +201,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-023 — Trace Store owns history; Graph Engine owns cursor projection
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification
+- **Status:** Accepted (design; implementation validation pending)
 - **Date:** 2026-12-04
 - **Context:** Replay/history ownership overlapped between the Graph Engine and Trace Store (D-17, B-5).
 - **Decision:** The Trace Store owns retained event history and checkpoints; the Graph Engine derives graph state at a cursor from a store prefix (checkpoints accelerate, never replace); the timeline cursor is presentation state. Replay satisfies `replay(prefix) == rebuild(prefix)`; checkpoint eviction changes cost, not results.
@@ -212,7 +212,7 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 
 ## ADR-024 — DAP inspection is a separate host-side snapshot family, removed from the runtime protocol
 
-- **Status:** Proposed — design complete, awaiting product-owner ratification; implementation deferred
+- **Status:** Accepted (design; implementation validation pending); implementation deferred
 - **Date:** 2026-12-04
 - **Context:** `capture.method: "dap-inspection"` was reserved with no converting component (D-14, B-2); DAP inspection is demand-driven and suspended-state-scoped and must not be presented as continuous telemetry.
 - **Decision:** `dap-inspection` is removed from the runtime event protocol's origin enumeration in the initial implementation. On-demand DAP inspection is represented as a separate host-side **inspection-snapshot** record family: suspended-state-scoped, never linked to durable object identities, never animated as runtime flow. A named DAP-inspection adapter is deferred until a production feature spec requires it.
@@ -220,3 +220,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Consequences:** The runtime protocol's origin enum is `instrumentation | synthetic` only; the spike needs no DAP converter.
 - **Validation required:** none for the spike; production spec must define the snapshot family before implementation.
 - **Affected:** `19` §2/§3, `18` §7.2, FR-003, ADR-009.
+
+## ADR-025 — Architecture baseline ratified; FSP-001 authorized
+
+- **Status:** Accepted
+- **Date:** 2026-12-04
+- **Context:** ADR-018 through ADR-024 completed the runtime-model correction pass and the final contract-consistency pass. The product owner reviewed the decision summaries, the correction reports and the cross-document consistency audit.
+- **Decision:** ADR-018 through ADR-024 are ratified as design decisions with status `Accepted (design; implementation validation pending)`. Documents 05, 14, 17, 18, 19 and 20 constitute the approved architectural baseline. Controlled feasibility experimentation may begin, with **FSP-001 (DAP Observer and Debugger Preservation) as the only authorized experiment**; FSP-002 and subsequent experiments require explicit separate authorization after FSP-001 is reviewed.
+- **Alternatives considered:** ratifying with implementation validation (rejected: no evidence exists yet); deferring all experimentation (rejected: the architecture explicitly gates on spike evidence).
+- **Consequences:** Settled design questions may not be reopened without new contradictory evidence. Ratification confers no experimental validation and no production-implementation authorization; the distinction between design acceptance, experimental validation and production readiness is binding.
+- **Validation evidence:** none yet; FSP-001 outcomes will be recorded against `20-feasibility-spike-plan.md` pass criteria.
+- **Affected:** all project-definition documents, `.kiro/specs/001-runtime-observation-feasibility/`.
