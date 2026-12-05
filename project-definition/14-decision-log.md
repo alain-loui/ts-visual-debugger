@@ -301,3 +301,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** TypeScript `5.9.3` and `6.0.3` source models, nested/class/function/overload identities, aliases, project-reference app/shared projects, syntax/semantic diagnostics and model supersession.
 - **Limitations:** TypeScript `7.1.0-beta` lacks the legacy `createProgram/readConfigFile` surface used by the experiment; incremental compiler-update APIs, anonymous-discriminator breadth, resource-GC and large-project benchmarks remain untested.
 - **Consequences:** FSP-009 remains separately gated.
+
+## ADR-031 — FSP-009 Visual Renderer Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-009 was explicitly authorized after renderer readiness review.
+- **Decision:** Record FSP-009 as **PASS within a deterministic synthetic benchmark lane**. Do not commit a production renderer choice without real browser/webview evidence.
+- **Evidence:** `spike/fsp-009/REPORT.md` and `spike/fsp-009/results/comparison.json`.
+- **Confirmed:** evidence-aware fixtures, trace-gap semantics, deterministic replay projection and SVG/Canvas/Hybrid scale measurements.
+- **Limitations:** real React/webview/GPU/browser, layout-worker, screen-reader and VS Code theme/CSP behavior remain untested.
+- **Consequences:** FSP-010 remains separately gated.

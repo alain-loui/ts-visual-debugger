@@ -190,6 +190,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-009 assessment is recorded in `spike/fsp-009/READINESS.md`. It defines SVG/Canvas/hybrid prototype scope, evidence-aware semantics, trace-gap display, accessibility, performance metrics and acceptance criteria. Execution requires the separate Prompt 15 action.
 
+**Execution Status (2026-12-05):** **PASS within the deterministic synthetic benchmark lane** — evidence is recorded in `spike/fsp-009/REPORT.md` and `spike/fsp-009/results/comparison.json`. SVG suited small fixtures; Canvas/hybrid performed better at medium/dense/stress scales. Real browser/webview, accessibility audit, layout-worker and Trace Store/Graph Engine integration remain untested.
+
 ### FSP-010 — Instrumentation overhead and behavior preservation
 
 **Question:** What cost does each capture level add, and does it change application behavior?

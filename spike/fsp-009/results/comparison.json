@@ -1,0 +1,271 @@
+{
+  "runTimestamp": "2026-12-05T10:47:07.761Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "node": "v26.13.1"
+  },
+  "measurements": [
+    {
+      "renderer": "svg",
+      "fixture": "small",
+      "nodes": 50,
+      "edges": 100,
+      "repeat": 5,
+      "layoutMedianMs": 0.0039,
+      "layoutP95Ms": 0.007,
+      "frameMedianMs": 0.0325,
+      "frameP95Ms": 0.0402,
+      "updateMedianMs": 0.0014,
+      "updateP95Ms": 0.0028,
+      "memoryPeakBytes": 11399544
+    },
+    {
+      "renderer": "canvas",
+      "fixture": "small",
+      "nodes": 50,
+      "edges": 100,
+      "repeat": 5,
+      "layoutMedianMs": 0.0068,
+      "layoutP95Ms": 0.0394,
+      "frameMedianMs": 0.0232,
+      "frameP95Ms": 0.0389,
+      "updateMedianMs": 0.0012,
+      "updateP95Ms": 0.0017,
+      "memoryPeakBytes": 11862848
+    },
+    {
+      "renderer": "hybrid",
+      "fixture": "small",
+      "nodes": 50,
+      "edges": 100,
+      "repeat": 5,
+      "layoutMedianMs": 0.0077,
+      "layoutP95Ms": 0.011,
+      "frameMedianMs": 0.0313,
+      "frameP95Ms": 0.0367,
+      "updateMedianMs": 0.001,
+      "updateP95Ms": 0.0019,
+      "memoryPeakBytes": 11629480
+    },
+    {
+      "renderer": "svg",
+      "fixture": "medium",
+      "nodes": 250,
+      "edges": 1000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0192,
+      "layoutP95Ms": 0.0199,
+      "frameMedianMs": 0.3345,
+      "frameP95Ms": 0.3869,
+      "updateMedianMs": 0.0087,
+      "updateP95Ms": 0.0109,
+      "memoryPeakBytes": 12489416
+    },
+    {
+      "renderer": "canvas",
+      "fixture": "medium",
+      "nodes": 250,
+      "edges": 1000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0729,
+      "layoutP95Ms": 0.0761,
+      "frameMedianMs": 0.2217,
+      "frameP95Ms": 0.2277,
+      "updateMedianMs": 0.0101,
+      "updateP95Ms": 0.011,
+      "memoryPeakBytes": 13420800
+    },
+    {
+      "renderer": "hybrid",
+      "fixture": "medium",
+      "nodes": 250,
+      "edges": 1000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0131,
+      "layoutP95Ms": 0.0503,
+      "frameMedianMs": 0.1859,
+      "frameP95Ms": 0.1916,
+      "updateMedianMs": 0.0044,
+      "updateP95Ms": 0.005,
+      "memoryPeakBytes": 13949688
+    },
+    {
+      "renderer": "svg",
+      "fixture": "dense",
+      "nodes": 1000,
+      "edges": 5000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0246,
+      "layoutP95Ms": 0.0255,
+      "frameMedianMs": 0.5673,
+      "frameP95Ms": 0.5702,
+      "updateMedianMs": 0.0019,
+      "updateP95Ms": 0.0026,
+      "memoryPeakBytes": 16927736
+    },
+    {
+      "renderer": "canvas",
+      "fixture": "dense",
+      "nodes": 1000,
+      "edges": 5000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0289,
+      "layoutP95Ms": 0.0359,
+      "frameMedianMs": 0.5525,
+      "frameP95Ms": 0.5727,
+      "updateMedianMs": 0.0021,
+      "updateP95Ms": 0.0038,
+      "memoryPeakBytes": 18618744
+    },
+    {
+      "renderer": "hybrid",
+      "fixture": "dense",
+      "nodes": 1000,
+      "edges": 5000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0104,
+      "layoutP95Ms": 0.0113,
+      "frameMedianMs": 0.4,
+      "frameP95Ms": 0.4,
+      "updateMedianMs": 0.001,
+      "updateP95Ms": 0.0011,
+      "memoryPeakBytes": 14828168
+    },
+    {
+      "renderer": "svg",
+      "fixture": "stress",
+      "nodes": 5000,
+      "edges": 25000,
+      "repeat": 5,
+      "layoutMedianMs": 0.2312,
+      "layoutP95Ms": 0.2759,
+      "frameMedianMs": 3.8817,
+      "frameP95Ms": 4.8814,
+      "updateMedianMs": 0.0095,
+      "updateP95Ms": 0.0096,
+      "memoryPeakBytes": 18985272
+    },
+    {
+      "renderer": "canvas",
+      "fixture": "stress",
+      "nodes": 5000,
+      "edges": 25000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0653,
+      "layoutP95Ms": 0.0685,
+      "frameMedianMs": 1.4835,
+      "frameP95Ms": 1.4911,
+      "updateMedianMs": 0.0052,
+      "updateP95Ms": 0.0054,
+      "memoryPeakBytes": 14474872
+    },
+    {
+      "renderer": "hybrid",
+      "fixture": "stress",
+      "nodes": 5000,
+      "edges": 25000,
+      "repeat": 5,
+      "layoutMedianMs": 0.0566,
+      "layoutP95Ms": 0.0695,
+      "frameMedianMs": 1.8535,
+      "frameP95Ms": 2.2186,
+      "updateMedianMs": 0.006,
+      "updateP95Ms": 0.0063,
+      "memoryPeakBytes": 17346336
+    }
+  ],
+  "accessibility": [
+    {
+      "fixture": "small",
+      "keyboardNavigation": true,
+      "evidenceLabels": true,
+      "noColorOnlyEvidence": true,
+      "reducedMotionControl": true,
+      "timelineTextAlternative": true,
+      "traceGapLabel": true,
+      "unavailableNotEdge": true
+    },
+    {
+      "fixture": "medium",
+      "keyboardNavigation": true,
+      "evidenceLabels": true,
+      "noColorOnlyEvidence": true,
+      "reducedMotionControl": true,
+      "timelineTextAlternative": true,
+      "traceGapLabel": true,
+      "unavailableNotEdge": true
+    },
+    {
+      "fixture": "dense",
+      "keyboardNavigation": true,
+      "evidenceLabels": true,
+      "noColorOnlyEvidence": true,
+      "reducedMotionControl": true,
+      "timelineTextAlternative": true,
+      "traceGapLabel": true,
+      "unavailableNotEdge": true
+    },
+    {
+      "fixture": "stress",
+      "keyboardNavigation": true,
+      "evidenceLabels": true,
+      "noColorOnlyEvidence": true,
+      "reducedMotionControl": true,
+      "timelineTextAlternative": true,
+      "traceGapLabel": true,
+      "unavailableNotEdge": true
+    }
+  ],
+  "replay": [
+    {
+      "fixture": "small",
+      "deterministic": true,
+      "cursor250": {
+        "cursor": 250,
+        "nodes": 1,
+        "edges": 48
+      }
+    },
+    {
+      "fixture": "medium",
+      "deterministic": true,
+      "cursor250": {
+        "cursor": 250,
+        "nodes": 1,
+        "edges": 250
+      }
+    },
+    {
+      "fixture": "dense",
+      "deterministic": true,
+      "cursor250": {
+        "cursor": 250,
+        "nodes": 251,
+        "edges": 250
+      }
+    },
+    {
+      "fixture": "stress",
+      "deterministic": true,
+      "cursor250": {
+        "cursor": 250,
+        "nodes": 251,
+        "edges": 250
+      }
+    }
+  ],
+  "violations": [],
+  "evidenceAware": true,
+  "acceptance": {
+    "evidenceAware": true,
+    "noTraceGapAsApplicationEvent": true,
+    "replayDeterministic": true,
+    "accessibilityChecksPassed": true
+  },
+  "recommendation": {
+    "small": "svg",
+    "medium": "canvas",
+    "dense": "hybrid",
+    "stress": "canvas-or-hybrid"
+  }
+}
