@@ -207,6 +207,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** Measurements are repeatable and reported; no release threshold is invented before data; behavioral differences are investigated and documented; instrumentation levels have clearly stated costs.
 
+**Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-010 readiness is recorded in `spike/fsp-010/READINESS.md`. It defines exact environment capture, benchmark lanes, workload tiers, metrics, threshold development rules and accepted outcomes. Execution requires separate explicit authorization.
+
 ## 4. Required spike outputs
 
 Each FSP must produce:
