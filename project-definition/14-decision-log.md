@@ -333,3 +333,12 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Required narrow lane:** Windows x64, VS Code Desktop, direct Node launch, Node 26.13.1, CJS and separately gated ESM, overview/argument capture, local named-pipe candidate, TypeScript 5.9/6 adapter and explicit process/worker exclusions.
 - **Blockers:** real combined js-debug/instrumentation benchmark, real named-pipe integration, Node 24/22 and ESM debugger/source-map evidence, process/thread isolation, real browser/webview/renderer evidence, mutation/deep thresholds and real long-run memory/cleanup evidence.
 - **Consequences:** Prompt 18 may be authorized only for implementation-baseline planning; Prompt 21 production implementation remains blocked.
+
+## ADR-034 — Production Implementation Baseline
+
+- **Status:** Accepted (baseline planning; implementation deferred)
+- **Date:** 2026-12-05
+- **Context:** The owner authorized progression to Prompt 18 after Prompt 17.
+- **Decision:** Create a clean implementation baseline for planning/specification only. No production feature code or dependency scaffold is authorized yet.
+- **Baseline:** Windows x64, VS Code Desktop, direct Node 26.13.1, CJS first, overview/argument capture, local named-pipe candidate, TypeScript 5.9/6 adapter, and explicit exclusions for mutation/deep capture, workers/children, broad ESM/Node 24/22 and platform expansion.
+- **Consequences:** Production implementation remains gated by the unresolved blockers in ADR-033 and `23-unresolved-risk-register.md`.

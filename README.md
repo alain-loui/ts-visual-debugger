@@ -15,11 +15,18 @@ The product is being engineered as a complete developer tool, not as a deadline-
 
 ## Current stage
 
-**Stage:** Feasibility design prepared; prototype experiments are the next work.
+**Stage:** Feasibility experiments completed and implementation baseline under review.
 
-The product-definition baseline, preliminary technical feasibility assessment, proposed system architecture, runtime event model and executable spike plan are in place. The architecture keeps the existing VS Code JavaScript debugger as execution controller, observes debugger state through DAP/session APIs, and proposes a separate session-scoped runtime instrumentation channel for detailed data-flow events. DAP alone is not assumed to provide every assignment or transfer.
+FSP-001 through FSP-010 now have evidence records. The final feasibility decision is **CONDITIONALLY FEASIBLE; NOT IMPLEMENTATION-READY**. Production feature code is not authorized until the unresolved integration and threshold gates in [`21-final-feasibility-decision.md`](project-definition/21-final-feasibility-decision.md) are closed.
 
-The first Kiro spec is [`001-runtime-observation-feasibility`](.kiro/specs/001-runtime-observation-feasibility/README.md). It is a Design-First feasibility spike. The experiments have not yet been executed, and no production extension code has been started.
+The current implementation baseline is limited to:
+- VS Code Desktop and direct Node launch;
+- Windows x64;
+- Node `26.13.1`;
+- CJS first, with ESM separately gated;
+- overview/argument capture before mutation/deep capture;
+- local named-pipe transport only;
+- TypeScript 5.9/6 compatibility analysis.
 
 ## Read in this order
 
