@@ -151,6 +151,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** No unauthenticated message is accepted; queues remain bounded; the target application continues if visualization transport fails; a visible trace gap is recorded; cleanup removes endpoints and temporary resources.
 
+**Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-007 readiness is recorded in `spike/fsp-007/READINESS.md`. It defines the threat model, named-pipe candidate, authentication, framing, validation, backpressure, reconnection, cleanup and security/performance evidence plan. Execution requires the separate Prompt 11 action.
+
 ### FSP-008 — TypeScript compiler adapter comparison
 
 **Question:** Which compiler API should power the source model across the TypeScript 6/7 transition?
