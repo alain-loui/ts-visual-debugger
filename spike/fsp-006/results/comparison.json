@@ -1,0 +1,1226 @@
+{
+  "runTimestamp": "2026-12-05T09:39:38.751Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "node": "v26.13.1",
+    "typescript": "N/A"
+  },
+  "versions": [
+    {
+      "line": "26",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe",
+      "version": "v26.13.1",
+      "available": true
+    },
+    {
+      "line": "24",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v24.13.1\\node.exe",
+      "version": "v24.13.1",
+      "available": true
+    },
+    {
+      "line": "22",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v22.21.1\\node.exe",
+      "version": "v22.21.1",
+      "available": true
+    }
+  ],
+  "fixture": {
+    "eventCount": 21,
+    "sequenceOrdered": true,
+    "replayDeterministic": true,
+    "promiseLifecycleCount": 9,
+    "asyncContextCount": 1,
+    "timerContextObserved": true,
+    "emitterContextObserved": true,
+    "microtaskCount": 2,
+    "exceptionCount": 2,
+    "workerBoundaryCount": 1,
+    "unknownAsyncCount": 2,
+    "unknownPromiseCount": 1,
+    "duplicatePromiseIds": false,
+    "kinds": [
+      "function-enter",
+      "promise-lifecycle",
+      "async-context",
+      "function-exit",
+      "exception",
+      "callback",
+      "microtask",
+      "worker-boundary"
+    ],
+    "evidenceClasses": [
+      "observed"
+    ],
+    "events": [
+      {
+        "eventId": "event-1",
+        "sequence": 1,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "invocationId": "invocation-root",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "function-enter"
+      },
+      {
+        "eventId": "event-2",
+        "sequence": 2,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "invocationId": "invocation-1",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-root"
+        },
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "function-enter"
+      },
+      {
+        "eventId": "event-3",
+        "sequence": 3,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-1",
+        "phase": "created",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-4",
+        "sequence": 4,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-1",
+        "phase": "fulfilled",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-5",
+        "sequence": 5,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "asyncContextId": "async-1",
+        "relation": "timer-continuation",
+        "parentContextId": "async-1",
+        "kind": "async-context"
+      },
+      {
+        "eventId": "event-6",
+        "sequence": 6,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "invocationId": "invocation-1",
+        "completionKind": "returned",
+        "kind": "function-exit"
+      },
+      {
+        "eventId": "event-7",
+        "sequence": 7,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-2",
+        "phase": "created",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-8",
+        "sequence": 8,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-3",
+        "phase": "created",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-9",
+        "sequence": 9,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-4",
+        "phase": "created",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-10",
+        "sequence": 10,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-4",
+        "phase": "rejected",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-11",
+        "sequence": 11,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "typeName": "Error",
+        "message": "fsp006 rejection",
+        "kind": "exception"
+      },
+      {
+        "eventId": "event-12",
+        "sequence": 12,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "unknown",
+        "phase": "continuation",
+        "creationUnobserved": true,
+        "asyncContext": {
+          "status": "unknown"
+        },
+        "outputValue": "thenable-value",
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-13",
+        "sequence": 13,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-5",
+        "phase": "created",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-14",
+        "sequence": 14,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "promiseId": "promise-5",
+        "phase": "rejected",
+        "creationUnobserved": false,
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "promise-lifecycle"
+      },
+      {
+        "eventId": "event-15",
+        "sequence": 15,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "typeName": "AbortError",
+        "message": "aborted",
+        "kind": "exception"
+      },
+      {
+        "eventId": "event-16",
+        "sequence": 16,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "callbackKind": "EventEmitter.once",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "callback"
+      },
+      {
+        "eventId": "event-17",
+        "sequence": 17,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "microtask"
+      },
+      {
+        "eventId": "event-18",
+        "sequence": 18,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "phase": "nextTick",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "microtask"
+      },
+      {
+        "eventId": "event-19",
+        "sequence": 19,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "callbackKind": "timer",
+        "asyncContext": {
+          "status": "known",
+          "id": "async-1"
+        },
+        "kind": "callback"
+      },
+      {
+        "eventId": "event-20",
+        "sequence": 20,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "asyncContext": {
+          "status": "unknown"
+        },
+        "workerMessage": {
+          "workerThread": true,
+          "asyncContext": "unavailable"
+        },
+        "crossThreadParent": false,
+        "kind": "worker-boundary"
+      },
+      {
+        "eventId": "event-21",
+        "sequence": 21,
+        "origin": "instrumentation",
+        "evidence": "observed",
+        "invocationId": "invocation-root",
+        "completionKind": "returned",
+        "kind": "function-exit"
+      }
+    ]
+  },
+  "perNode": {
+    "22": {
+      "node": "v22.21.1",
+      "pid": 10096,
+      "eventCount": 21,
+      "sequenceOrdered": true,
+      "sequenceHoles": [],
+      "replayDeterministic": true,
+      "promiseLifecycleCount": 9,
+      "unknownAsyncCount": 2,
+      "unknownPromiseCount": 1,
+      "timerContextObserved": true,
+      "emitterContextObserved": true,
+      "microtaskCount": 2,
+      "exceptionCount": 2,
+      "cancellationObserved": true,
+      "workerUnknown": true,
+      "noTimestampCausality": true,
+      "events": [
+        {
+          "eventId": "event-1",
+          "sequence": 1,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "parentInvocation": {
+            "status": "unknown"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-2",
+          "sequence": 2,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "parentInvocation": {
+            "status": "known",
+            "id": "invocation-root"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-3",
+          "sequence": 3,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-4",
+          "sequence": 4,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "fulfilled",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-5",
+          "sequence": 5,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContextId": "async-1",
+          "relation": "timer-continuation",
+          "parentContextId": "async-1",
+          "kind": "async-context"
+        },
+        {
+          "eventId": "event-6",
+          "sequence": 6,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        },
+        {
+          "eventId": "event-7",
+          "sequence": 7,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-2",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-8",
+          "sequence": 8,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-3",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-9",
+          "sequence": 9,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-10",
+          "sequence": 10,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-11",
+          "sequence": 11,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "Error",
+          "message": "fsp006 rejection",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-12",
+          "sequence": 12,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "unknown",
+          "phase": "continuation",
+          "creationUnobserved": true,
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "outputValue": "thenable-value",
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-13",
+          "sequence": 13,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-14",
+          "sequence": 14,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-15",
+          "sequence": 15,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "AbortError",
+          "message": "aborted",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-16",
+          "sequence": 16,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "EventEmitter.once",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-17",
+          "sequence": 17,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-18",
+          "sequence": 18,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "phase": "nextTick",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-19",
+          "sequence": 19,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "timer",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-20",
+          "sequence": 20,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "workerMessage": {
+            "workerThread": true,
+            "asyncContext": "unavailable"
+          },
+          "crossThreadParent": false,
+          "kind": "worker-boundary"
+        },
+        {
+          "eventId": "event-21",
+          "sequence": 21,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        }
+      ]
+    },
+    "24": {
+      "node": "v24.13.1",
+      "pid": 7704,
+      "eventCount": 21,
+      "sequenceOrdered": true,
+      "sequenceHoles": [],
+      "replayDeterministic": true,
+      "promiseLifecycleCount": 9,
+      "unknownAsyncCount": 2,
+      "unknownPromiseCount": 1,
+      "timerContextObserved": true,
+      "emitterContextObserved": true,
+      "microtaskCount": 2,
+      "exceptionCount": 2,
+      "cancellationObserved": true,
+      "workerUnknown": true,
+      "noTimestampCausality": true,
+      "events": [
+        {
+          "eventId": "event-1",
+          "sequence": 1,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "parentInvocation": {
+            "status": "unknown"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-2",
+          "sequence": 2,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "parentInvocation": {
+            "status": "known",
+            "id": "invocation-root"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-3",
+          "sequence": 3,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-4",
+          "sequence": 4,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "fulfilled",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-5",
+          "sequence": 5,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContextId": "async-1",
+          "relation": "timer-continuation",
+          "parentContextId": "async-1",
+          "kind": "async-context"
+        },
+        {
+          "eventId": "event-6",
+          "sequence": 6,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        },
+        {
+          "eventId": "event-7",
+          "sequence": 7,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-2",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-8",
+          "sequence": 8,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-3",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-9",
+          "sequence": 9,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-10",
+          "sequence": 10,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-11",
+          "sequence": 11,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "Error",
+          "message": "fsp006 rejection",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-12",
+          "sequence": 12,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "unknown",
+          "phase": "continuation",
+          "creationUnobserved": true,
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "outputValue": "thenable-value",
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-13",
+          "sequence": 13,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-14",
+          "sequence": 14,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-15",
+          "sequence": 15,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "AbortError",
+          "message": "aborted",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-16",
+          "sequence": 16,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "EventEmitter.once",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-17",
+          "sequence": 17,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-18",
+          "sequence": 18,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "phase": "nextTick",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-19",
+          "sequence": 19,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "timer",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-20",
+          "sequence": 20,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "workerMessage": {
+            "workerThread": true,
+            "asyncContext": "unavailable"
+          },
+          "crossThreadParent": false,
+          "kind": "worker-boundary"
+        },
+        {
+          "eventId": "event-21",
+          "sequence": 21,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        }
+      ]
+    },
+    "26": {
+      "node": "v26.13.1",
+      "pid": 51384,
+      "eventCount": 21,
+      "sequenceOrdered": true,
+      "sequenceHoles": [],
+      "replayDeterministic": true,
+      "promiseLifecycleCount": 9,
+      "unknownAsyncCount": 2,
+      "unknownPromiseCount": 1,
+      "timerContextObserved": true,
+      "emitterContextObserved": true,
+      "microtaskCount": 2,
+      "exceptionCount": 2,
+      "cancellationObserved": true,
+      "workerUnknown": true,
+      "noTimestampCausality": true,
+      "events": [
+        {
+          "eventId": "event-1",
+          "sequence": 1,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "parentInvocation": {
+            "status": "unknown"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-2",
+          "sequence": 2,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "parentInvocation": {
+            "status": "known",
+            "id": "invocation-root"
+          },
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "function-enter"
+        },
+        {
+          "eventId": "event-3",
+          "sequence": 3,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-4",
+          "sequence": 4,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-1",
+          "phase": "fulfilled",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-5",
+          "sequence": 5,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContextId": "async-1",
+          "relation": "timer-continuation",
+          "parentContextId": "async-1",
+          "kind": "async-context"
+        },
+        {
+          "eventId": "event-6",
+          "sequence": 6,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-1",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        },
+        {
+          "eventId": "event-7",
+          "sequence": 7,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-2",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-8",
+          "sequence": 8,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-3",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-9",
+          "sequence": 9,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-10",
+          "sequence": 10,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-4",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-11",
+          "sequence": 11,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "Error",
+          "message": "fsp006 rejection",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-12",
+          "sequence": 12,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "unknown",
+          "phase": "continuation",
+          "creationUnobserved": true,
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "outputValue": "thenable-value",
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-13",
+          "sequence": 13,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "created",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-14",
+          "sequence": 14,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "promiseId": "promise-5",
+          "phase": "rejected",
+          "creationUnobserved": false,
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "promise-lifecycle"
+        },
+        {
+          "eventId": "event-15",
+          "sequence": 15,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "typeName": "AbortError",
+          "message": "aborted",
+          "kind": "exception"
+        },
+        {
+          "eventId": "event-16",
+          "sequence": 16,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "EventEmitter.once",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-17",
+          "sequence": 17,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-18",
+          "sequence": 18,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "phase": "nextTick",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "microtask"
+        },
+        {
+          "eventId": "event-19",
+          "sequence": 19,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "callbackKind": "timer",
+          "asyncContext": {
+            "status": "known",
+            "id": "async-1"
+          },
+          "kind": "callback"
+        },
+        {
+          "eventId": "event-20",
+          "sequence": 20,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "asyncContext": {
+            "status": "unknown"
+          },
+          "workerMessage": {
+            "workerThread": true,
+            "asyncContext": "unavailable"
+          },
+          "crossThreadParent": false,
+          "kind": "worker-boundary"
+        },
+        {
+          "eventId": "event-21",
+          "sequence": 21,
+          "origin": "instrumentation",
+          "evidence": "observed",
+          "invocationId": "invocation-root",
+          "completionKind": "returned",
+          "kind": "function-exit"
+        }
+      ]
+    }
+  },
+  "sequenceHoles": [],
+  "acceptance": {
+    "promisesAndAwait": true,
+    "timers": true,
+    "eventEmitter": true,
+    "microtasks": true,
+    "exceptions": true,
+    "cancellation": true,
+    "workerUnknown": true,
+    "noTimestampCausality": true,
+    "duplicatePromiseIds": true,
+    "sequenceOrdered": true,
+    "replayDeterministic": true
+  }
+}

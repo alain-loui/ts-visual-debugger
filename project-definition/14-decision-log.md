@@ -268,3 +268,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** external and inline map modes preserve Node `22.21.1`, `24.13.1`, and `26.13.1` application output; real js-debug breakpoint, stack, scope, next/step/pause/continue behavior passed for baseline, external and inline CJS sessions on Node `26.13.1`.
 - **Limitations:** missing/malformed/stale states have CLI evidence only; ESM, Node 24/22 debugger lanes, bundlers, stale source edits and cross-model re-resolution remain untested.
 - **Consequences:** FSP-006 remains separately gated.
+
+## ADR-028 — FSP-006 Async Correlation Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-006 was explicitly authorized after async-correlation readiness review.
+- **Decision:** Record FSP-006 as **PASS within the tested in-process main-thread async lane**. Do not claim universal async causality.
+- **Evidence:** `spike/fsp-006/REPORT.md`, `spike/fsp-006/results/comparison.json`, and exact per-Node result files.
+- **Confirmed:** Promise lifecycle, direct async context, timers, EventEmitter callbacks, microtasks, exceptions, cancellation and deterministic replay on Node `26.13.1`, `24.13.1`, and `22.21.1`.
+- **Limitations:** custom thenables and worker cross-thread parents remain unknown; I/O callbacks, child/cluster workers, `AsyncResource`, transport gaps and full replay projection remain untested.
+- **Consequences:** FSP-007 remains separately gated.

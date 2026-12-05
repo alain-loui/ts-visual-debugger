@@ -133,6 +133,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-006 assessment is recorded in `spike/fsp-006/READINESS.md`. It defines async-context, Promise, callback, timer, queue, cancellation and worker-boundary evidence rules. Execution requires separate explicit authorization.
 
+**Execution Status (2026-12-05):** **PASS within the tested main-thread async lane** — Node `v26.13.1`, `v24.13.1`, and `v22.21.1` evidence records Promise, timer, emitter, microtask, exception, cancellation and worker-boundary behavior. Replay and sequence ordering passed. Custom thenable and worker cross-thread causality remain unknown rather than inferred.
+
 ### FSP-007 — Event transport, safety and backpressure
 
 **Question:** Can high-frequency events be delivered locally without creating an unsafe or unbounded channel?
