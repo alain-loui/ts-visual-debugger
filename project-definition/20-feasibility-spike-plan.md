@@ -188,6 +188,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** The UI remains responsive at a declared benchmark envelope; graph rendering is evidence-aware; users can reduce motion and inspect edges/values without depending on color alone.
 
+**Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-009 assessment is recorded in `spike/fsp-009/READINESS.md`. It defines SVG/Canvas/hybrid prototype scope, evidence-aware semantics, trace-gap display, accessibility, performance metrics and acceptance criteria. Execution requires the separate Prompt 15 action.
+
 ### FSP-010 — Instrumentation overhead and behavior preservation
 
 **Question:** What cost does each capture level add, and does it change application behavior?
