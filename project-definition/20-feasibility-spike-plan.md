@@ -170,6 +170,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Pass criteria:** A compiler adapter can build the required file/function/symbol model and update it incrementally for the selected compatibility lane. Beta API usage must remain isolated until stable.
 
+**Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-008 assessment is recorded in `spike/fsp-008/READINESS.md`. It defines TypeScript 6/7.1 lanes, source identities, project/reference analysis, incremental supersession, static-versus-runtime separation and acceptance criteria. Execution requires the separate Prompt 13 action.
+
 ### FSP-009 — Graph renderer and UI throughput
 
 **Question:** Which rendering model supports the initial graph sizes and animated events without blocking the UI?
