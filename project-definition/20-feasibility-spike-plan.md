@@ -115,6 +115,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-005 assessment is recorded in `spike/fsp-005/READINESS.md`. It defines source-map generation/composition, path normalization, breakpoint, stack, stepping and stale-map evidence plans. Execution requires separate explicit authorization.
 
+**Execution Status (2026-12-05):** **PASS within the tested CJS lane** — external and inline source-map modes preserved Node `22.21.1`, `24.13.1`, and `26.13.1` application output. A real js-debug baseline/external/inline suite passed on Node `26.13.1`; missing, malformed and stale states were classified explicitly. ESM and broader build-tool lanes remain untested.
+
 ### FSP-006 — Async context and invocation correlation
 
 **Question:** Which promise/callback flows preserve causality using `AsyncLocalStorage`?

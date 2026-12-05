@@ -1,0 +1,203 @@
+{
+  "runTimestamp": "2026-12-05T09:29:55.756Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "vscode": "1.149.0",
+    "typescript": "5.9.3"
+  },
+  "sourceHash": "4efe5af1a9b33cc03c71a422d163a78e7ff0760fa1735e68990b3740b0f5c56d",
+  "baselineMapHash": "f68597a91b356b412d2569faa59c2d09d676d41ca5d46623d6eb2fc6918d680f",
+  "locations": {
+    "originalMapLoaded": true,
+    "sources": [
+      "../src/main.ts"
+    ],
+    "inlineSources": true,
+    "resolved": [
+      {
+        "name": "nested",
+        "line": 3,
+        "column": 2,
+        "correlation": "generated-only",
+        "originalLocation": null
+      },
+      {
+        "name": "class-method",
+        "line": 10,
+        "column": 4,
+        "correlation": "resolved",
+        "originalLocation": {
+          "source": "../src/main.ts",
+          "line": 10,
+          "column": 2
+        }
+      },
+      {
+        "name": "async",
+        "line": 16,
+        "column": 2,
+        "correlation": "resolved",
+        "originalLocation": {
+          "source": "../src/main.ts",
+          "line": 18,
+          "column": 0
+        }
+      }
+    ]
+  },
+  "versions": [
+    {
+      "line": "26",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe",
+      "version": "v26.13.1",
+      "available": true
+    },
+    {
+      "line": "24",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v24.13.1\\node.exe",
+      "version": "v24.13.1",
+      "available": true
+    },
+    {
+      "line": "22",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v22.21.1\\node.exe",
+      "version": "v22.21.1",
+      "available": true
+    }
+  ],
+  "perVersion": {
+    "22": {
+      "baseline": {
+        "status": 0,
+        "stdout": "FSP005_CJS:15:16.5:34\n",
+        "stderr": "",
+        "error": null
+      },
+      "modes": {
+        "external": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "inline": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "missing": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "malformed": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "stale": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        }
+      }
+    },
+    "24": {
+      "baseline": {
+        "status": 0,
+        "stdout": "FSP005_CJS:15:16.5:34\n",
+        "stderr": "",
+        "error": null
+      },
+      "modes": {
+        "external": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "inline": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "missing": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "malformed": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "stale": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        }
+      }
+    },
+    "26": {
+      "baseline": {
+        "status": 0,
+        "stdout": "FSP005_CJS:15:16.5:34\n",
+        "stderr": "",
+        "error": null
+      },
+      "modes": {
+        "external": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "inline": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "missing": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "malformed": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        },
+        "stale": {
+          "status": 0,
+          "stdout": "FSP005_CJS:15:16.5:34\n",
+          "stderr": "",
+          "error": null
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "outputParityByNode": {
+      "22": true,
+      "24": true,
+      "26": true
+    },
+    "externalMap": true,
+    "inlineMap": true,
+    "missingMapStatus": "generated-only",
+    "malformedMapStatus": "unresolved",
+    "staleMapStatus": "stale-map",
+    "originalSourceMapResolved": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fsp-005-source-maps",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p fixtures/cjs-app/tsconfig.json",
+    "test": "npm run build && node run-test.mjs",
+    "test:debugger": "npm run build && node run-debugger.mjs",
+    "test:all": "npm test && npm run test:debugger"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vscode/test-electron": "^2.4.1",
+    "source-map": "^0.7.6",
+    "typescript": "^5.9.3"
+  }
+}

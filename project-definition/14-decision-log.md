@@ -257,3 +257,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** in-memory AST transformation, invocation lifecycle, call relationships, recursion, exceptions, object snapshots, mutations, redaction, sequencing, trace-gap correction and CJS/ESM baseline parity on Node `26.13.1`, `24.13.1`, and `22.21.1`; baseline/hooked CJS js-debug controls on Node `26.13.1`.
 - **Limitations:** no production IPC, async/promise instrumentation, full variable capture, source-map composition or Node 24/22 js-debug lane.
 - **Consequences:** FSP-005 and later experiments remain separately gated.
+
+## ADR-027 — FSP-005 Source-Map Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-005 was explicitly authorized after source-map readiness review.
+- **Decision:** Record FSP-005 as **PASS within the tested CJS external/inline source-map lane**. Do not claim universal build-tool or ESM compatibility.
+- **Evidence:** `spike/fsp-005/REPORT.md`, `spike/fsp-005/results/comparison.json`, and `spike/fsp-005/results/debugger-comparison.json`.
+- **Confirmed:** external and inline map modes preserve Node `22.21.1`, `24.13.1`, and `26.13.1` application output; real js-debug breakpoint, stack, scope, next/step/pause/continue behavior passed for baseline, external and inline CJS sessions on Node `26.13.1`.
+- **Limitations:** missing/malformed/stale states have CLI evidence only; ESM, Node 24/22 debugger lanes, bundlers, stale source edits and cross-model re-resolution remain untested.
+- **Consequences:** FSP-006 remains separately gated.

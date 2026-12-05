@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "hooked": false,
+    "mode": "external",
+    "sessionType": "pwa-node",
+    "topFrame": "nested",
+    "line": 2,
+    "sourcePath": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "expectedSource": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "stackDepth": 10,
+    "scopes": [
+      "Local: nested",
+      "Closure",
+      "Global"
+    ],
+    "nextReached": true
+  },
+  "external": {
+    "hooked": true,
+    "mode": "external",
+    "sessionType": "pwa-node",
+    "topFrame": "nested",
+    "line": 2,
+    "sourcePath": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "expectedSource": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "stackDepth": 10,
+    "scopes": [
+      "Local: nested",
+      "Closure",
+      "Global"
+    ],
+    "nextReached": true
+  },
+  "inline": {
+    "hooked": true,
+    "mode": "inline",
+    "sessionType": "pwa-node",
+    "topFrame": "nested",
+    "line": 2,
+    "sourcePath": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "expectedSource": "c:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-005\\fixtures\\cjs-app\\src\\main.ts",
+    "stackDepth": 10,
+    "scopes": [
+      "Local: nested",
+      "Closure",
+      "Global"
+    ],
+    "nextReached": true
+  },
+  "passed": true
+}

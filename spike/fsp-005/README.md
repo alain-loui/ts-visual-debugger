@@ -2,4 +2,13 @@
 
 This directory contains the FSP-005 preparation and readiness assessment only.
 
-FSP-005 is not authorized for execution. No source-map compositor or production source-navigation implementation is included.
+FSP-005 is implemented only as a disposable source-map feasibility harness.
+
+Run:
+
+```powershell
+npm install
+npm run test:all
+```
+
+Evidence is in `REPORT.md`, `results/comparison.json`, and `results/debugger-comparison.json`.
