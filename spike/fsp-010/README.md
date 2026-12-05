@@ -1,5 +1,11 @@
 # FSP-010 Instrumentation Overhead and Stability Readiness
 
-This directory contains Prompt 16 readiness preparation only.
+FSP-010 is implemented only as a disposable overhead and stability benchmark.
 
-FSP-010 is not authorized for execution. No benchmark suite or production threshold decision is implemented here.
+Run:
+
+```powershell
+npm test
+```
+
+Evidence is in `REPORT.md` and `results/comparison.json`.

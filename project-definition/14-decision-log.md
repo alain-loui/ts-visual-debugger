@@ -312,3 +312,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** evidence-aware fixtures, trace-gap semantics, deterministic replay projection and SVG/Canvas/Hybrid scale measurements.
 - **Limitations:** real React/webview/GPU/browser, layout-worker, screen-reader and VS Code theme/CSP behavior remain untested.
 - **Consequences:** FSP-010 remains separately gated.
+
+## ADR-032 — FSP-010 Overhead and Stability Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-010 was completed after readiness preparation.
+- **Decision:** Record FSP-010 as **PARTIAL PASS**. Mutation/deep capture is a measured stress cliff and must be bounded or excluded until real integration evidence narrows the cost.
+- **Evidence:** `spike/fsp-010/REPORT.md` and `spike/fsp-010/results/comparison.json`.
+- **Confirmed:** repeatable normal/overview/argument/mutation/deep synthetic lanes, 100K burst queue bounds, stable checksums, synthetic storage/renderer measurements and explicit cliff verification.
+- **Limitations:** no real js-debug benchmark, no real combined visualization lane, no Node 24/22 benchmark, no long-run leak test and no final threshold approval.
+- **Consequences:** phase feasibility is not yet complete; Prompt 17 requires review of FSP-001 through FSP-010 evidence and may remain blocked until thresholds and missing integration evidence are resolved.

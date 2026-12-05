@@ -1,0 +1,415 @@
+{
+  "runTimestamp": "2026-12-05T11:58:17.196Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+    "logicalProcessors": 4,
+    "physicalMemoryBytes": 16981909504,
+    "node": "v26.13.1",
+    "vscode": "1.149.0",
+    "vscodeCommit": "fd90a6deb021003d28f232fd2199a70348aa3d28"
+  },
+  "lanes": [
+    {
+      "lane": "smoke-normal",
+      "captureLevel": "normal",
+      "scale": 1000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.0069,
+        "median": 0.0078,
+        "p95": 0.1194,
+        "p99": 0.1194,
+        "max": 0.181,
+        "mean": 0.027215000000000007
+      },
+      "eventCountMedian": 0,
+      "eventCountMax": 0,
+      "checksum": 49875,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 110592,
+      "heapDeltaBytes": 33512
+    },
+    {
+      "lane": "smoke-overview",
+      "captureLevel": "overview",
+      "scale": 1000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.0084,
+        "median": 0.0107,
+        "p95": 0.1442,
+        "p99": 0.1442,
+        "max": 0.1497,
+        "mean": 0.029999999999999992
+      },
+      "eventCountMedian": 1000,
+      "eventCountMax": 1000,
+      "checksum": 49875,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 139264,
+      "heapDeltaBytes": 37160
+    },
+    {
+      "lane": "smoke-argument",
+      "captureLevel": "argument",
+      "scale": 1000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.0089,
+        "median": 0.0114,
+        "p95": 0.0123,
+        "p99": 0.0123,
+        "max": 0.0126,
+        "mean": 0.01134
+      },
+      "eventCountMedian": 1000,
+      "eventCountMax": 1000,
+      "checksum": 49875,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 65536,
+      "heapDeltaBytes": 14288
+    },
+    {
+      "lane": "smoke-mutation",
+      "captureLevel": "mutation",
+      "scale": 1000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.0623,
+        "median": 0.1009,
+        "p95": 0.5258,
+        "p99": 0.5258,
+        "max": 1.2223,
+        "mean": 0.216195
+      },
+      "eventCountMedian": 2000,
+      "eventCountMax": 2000,
+      "checksum": 550375,
+      "checksumStable": true,
+      "retainedObjects": 1000,
+      "rssDeltaBytes": 1937408,
+      "heapDeltaBytes": 1809104
+    },
+    {
+      "lane": "smoke-deep",
+      "captureLevel": "deep",
+      "scale": 1000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.0612,
+        "median": 0.3073,
+        "p95": 0.6948,
+        "p99": 0.6948,
+        "max": 0.9726,
+        "mean": 0.33065500000000003
+      },
+      "eventCountMedian": 1100,
+      "eventCountMax": 1100,
+      "checksum": 60765,
+      "checksumStable": true,
+      "retainedObjects": 1000,
+      "rssDeltaBytes": 1040384,
+      "heapDeltaBytes": 202152
+    },
+    {
+      "lane": "medium-normal",
+      "captureLevel": "normal",
+      "scale": 100000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.4305,
+        "median": 0.6073,
+        "p95": 2.5411,
+        "p99": 2.5411,
+        "max": 3.6726,
+        "mean": 1.1014699999999997
+      },
+      "eventCountMedian": 0,
+      "eventCountMax": 0,
+      "checksum": 4999815,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 630784,
+      "heapDeltaBytes": 25688
+    },
+    {
+      "lane": "medium-overview",
+      "captureLevel": "overview",
+      "scale": 100000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.3441,
+        "median": 0.6282,
+        "p95": 1.8835,
+        "p99": 1.8835,
+        "max": 4.2412,
+        "mean": 0.8500400000000001
+      },
+      "eventCountMedian": 100000,
+      "eventCountMax": 100000,
+      "checksum": 4999815,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 16384,
+      "heapDeltaBytes": 14136
+    },
+    {
+      "lane": "medium-argument",
+      "captureLevel": "argument",
+      "scale": 100000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 0.344,
+        "median": 0.3447,
+        "p95": 0.3695,
+        "p99": 0.3695,
+        "max": 0.4037,
+        "mean": 0.3526899999999999
+      },
+      "eventCountMedian": 100000,
+      "eventCountMax": 100000,
+      "checksum": 4999815,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 12288,
+      "heapDeltaBytes": 14456
+    },
+    {
+      "lane": "medium-mutation",
+      "captureLevel": "mutation",
+      "scale": 100000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 4.5547,
+        "median": 7.0026,
+        "p95": 25.2042,
+        "p99": 25.2042,
+        "max": 50.1529,
+        "mean": 9.854165
+      },
+      "eventCountMedian": 200000,
+      "eventCountMax": 200000,
+      "checksum": 5005049815,
+      "checksumStable": true,
+      "retainedObjects": 100000,
+      "rssDeltaBytes": 85536768,
+      "heapDeltaBytes": 36468864
+    },
+    {
+      "lane": "medium-deep",
+      "captureLevel": "deep",
+      "scale": 100000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 4.412,
+        "median": 4.5791,
+        "p95": 7.3316,
+        "p99": 7.3316,
+        "max": 8.9705,
+        "mean": 5.469520000000001
+      },
+      "eventCountMedian": 110000,
+      "eventCountMax": 110000,
+      "checksum": 6288705,
+      "checksumStable": true,
+      "retainedObjects": 100000,
+      "rssDeltaBytes": 77824,
+      "heapDeltaBytes": -26453816
+    },
+    {
+      "lane": "stress-normal",
+      "captureLevel": "normal",
+      "scale": 1000000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 3.0825,
+        "median": 3.106,
+        "p95": 5.5598,
+        "p99": 5.5598,
+        "max": 5.9342,
+        "mean": 3.5613300000000003
+      },
+      "eventCountMedian": 0,
+      "eventCountMax": 0,
+      "checksum": 49999956,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 0,
+      "heapDeltaBytes": 14208
+    },
+    {
+      "lane": "stress-overview",
+      "captureLevel": "overview",
+      "scale": 1000000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 3.4488,
+        "median": 3.597,
+        "p95": 5.0069,
+        "p99": 5.0069,
+        "max": 10.2769,
+        "mean": 4.25556
+      },
+      "eventCountMedian": 1000000,
+      "eventCountMax": 1000000,
+      "checksum": 49999956,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 0,
+      "heapDeltaBytes": 14056
+    },
+    {
+      "lane": "stress-argument",
+      "captureLevel": "argument",
+      "scale": 1000000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 3.4526,
+        "median": 6.0683,
+        "p95": 10.2071,
+        "p99": 10.2071,
+        "max": 12.8024,
+        "mean": 6.297000000000001
+      },
+      "eventCountMedian": 1000000,
+      "eventCountMax": 1000000,
+      "checksum": 49999956,
+      "checksumStable": true,
+      "retainedObjects": 0,
+      "rssDeltaBytes": 0,
+      "heapDeltaBytes": 14056
+    },
+    {
+      "lane": "stress-mutation",
+      "captureLevel": "mutation",
+      "scale": 1000000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 171.8909,
+        "median": 209.3148,
+        "p95": 372.3834,
+        "p99": 372.3834,
+        "max": 400.898,
+        "mean": 235.36460000000005
+      },
+      "eventCountMedian": 2000000,
+      "eventCountMax": 2000000,
+      "checksum": 500050499956,
+      "checksumStable": true,
+      "retainedObjects": 1000000,
+      "rssDeltaBytes": 484020224,
+      "heapDeltaBytes": 214313800
+    },
+    {
+      "lane": "stress-deep",
+      "captureLevel": "deep",
+      "scale": 1000000,
+      "repeats": 20,
+      "runtimeMs": {
+        "min": 165.896,
+        "median": 190.3031,
+        "p95": 259.9915,
+        "p99": 259.9915,
+        "max": 297.3972,
+        "mean": 207.16105499999998
+      },
+      "eventCountMedian": 1100000,
+      "eventCountMax": 1100000,
+      "checksum": 51288846,
+      "checksumStable": true,
+      "retainedObjects": 1000000,
+      "rssDeltaBytes": 23638016,
+      "heapDeltaBytes": 122655504
+    }
+  ],
+  "asyncResult": {
+    "lane": "async-promises",
+    "completed": 1000,
+    "repeats": 10,
+    "runtimeMs": {
+      "min": 0.0552,
+      "median": 0.1013,
+      "p95": 14.9574,
+      "p99": 14.9574,
+      "max": 20.6787,
+      "mean": 3.6462200000000005
+    }
+  },
+  "burst": {
+    "eventsCount": 100000,
+    "accepted": 64,
+    "dropped": 99936,
+    "peakQueueFrames": 64,
+    "peakQueueBytes": 14080
+  },
+  "storage": {
+    "syntheticEventCount": 10000,
+    "serializedBytes": 1096671,
+    "retainedAfterCleanupBytes": 381701240
+  },
+  "renderer": {
+    "updateCount": 1250000,
+    "elapsedMs": 0.0345
+  },
+  "cpuUsage": {
+    "userMicros": 15953000,
+    "systemMicros": 1406000
+  },
+  "memory": {
+    "start": {
+      "rssBytes": 44609536,
+      "heapUsedBytes": 5725760,
+      "externalBytes": 2711123,
+      "arrayBuffersBytes": 144099
+    },
+    "final": {
+      "rssBytes": 649617408,
+      "heapUsedBytes": 381703768,
+      "externalBytes": 2708703,
+      "arrayBuffersBytes": 144063
+    },
+    "rssDeltaBytes": 605007872,
+    "heapDeltaBytes": 375978008
+  },
+  "overhead": {
+    "overviewStressPercent": 15.808113329040571,
+    "argumentStressPercent": 95.37347070186736,
+    "mutationStressPercent": 6639.047005795235,
+    "deepStressPercent": 6026.951062459756
+  },
+  "cliffVerification": {
+    "stressMutation": {
+      "min": 195.419,
+      "median": 220.2655,
+      "p95": 261.8646,
+      "p99": 261.8646,
+      "max": 262.2835,
+      "mean": 225.18800000000002
+    },
+    "stressDeep": {
+      "min": 183.9011,
+      "median": 236.8426,
+      "p95": 315.18,
+      "p99": 315.18,
+      "max": 329.119,
+      "mean": 251.65964999999997
+    }
+  },
+  "cleanup": {
+    "transportQueueCleared": true,
+    "syntheticStorageReleased": true,
+    "laneChecksumsStable": true
+  },
+  "provisionalRiskFlags": {
+    "overviewStress": true,
+    "argumentStress": true,
+    "mutationCliff": true,
+    "deepCliff": true,
+    "transportBurstDrop": true,
+    "memoryGrowthObserved": true
+  }
+}
