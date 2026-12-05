@@ -671,3 +671,7 @@ No release work should start until:
 - integration/performance/security gates pass;
 - unresolved platform/support claims are removed;
 - final thresholds are approved.
+
+## 6. Detailed module specifications
+
+Detailed specifications for all 19 roadmap modules are in `28-production-module-specifications.md`.
