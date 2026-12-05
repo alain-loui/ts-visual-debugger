@@ -1,0 +1,1025 @@
+{
+  "runTimestamp": "2026-12-05T10:30:05.631Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "node": "v26.13.1"
+  },
+  "packageAvailability": {
+    "ts5": true,
+    "ts6": true,
+    "ts71Beta": false
+  },
+  "ts5Base": {
+    "available": true,
+    "label": "typescript-5.9",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 1,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\base\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 61
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:class:Box:0",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "location": {
+            "line": 1,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 661
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:nested:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "nested",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:inner:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "inner",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 4,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:class:Service:180",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Service",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 10,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:method:run:240",
+          "kind": "method",
+          "evidence": "static",
+          "name": "run",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 12,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:signature:1",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 1,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 17,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:signature:2",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 2,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 19,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "to": "@shared/box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts"
+        }
+      ],
+      "diagnostics": [
+        {
+          "category": "Error",
+          "code": 5103,
+          "message": "Invalid value for '--ignoreDeprecations'.",
+          "fileName": null
+        }
+      ],
+      "elapsedMs": 1737.1992,
+      "heapUsedBytes": 95178824,
+      "sourceFileCount": 2
+    }
+  },
+  "ts6Base": {
+    "available": true,
+    "label": "typescript-6",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 1,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\base\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 61
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:class:Box:0",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "location": {
+            "line": 1,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 661
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:nested:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "nested",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:inner:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "inner",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 4,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:class:Service:180",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Service",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 10,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:method:run:240",
+          "kind": "method",
+          "evidence": "static",
+          "name": "run",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 12,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:signature:1",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 1,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 17,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:signature:2",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 2,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v1:function:overload:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 19,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v1:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "to": "@shared/box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts"
+        }
+      ],
+      "diagnostics": [],
+      "elapsedMs": 1845.3032,
+      "heapUsedBytes": 191447728,
+      "sourceFileCount": 2
+    }
+  },
+  "ts5Reference": {
+    "available": true,
+    "label": "typescript-5.9",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 2,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\tsconfig.json",
+      "entities": [],
+      "relations": [],
+      "diagnostics": [],
+      "elapsedMs": 1070.2201,
+      "heapUsedBytes": 268570352,
+      "sourceFileCount": 0
+    }
+  },
+  "ts6Reference": {
+    "available": true,
+    "label": "typescript-6",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 2,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\tsconfig.json",
+      "entities": [],
+      "relations": [],
+      "diagnostics": [],
+      "elapsedMs": 1844.9726,
+      "heapUsedBytes": 216816024,
+      "sourceFileCount": 0
+    }
+  },
+  "ts5Alias": {
+    "available": true,
+    "label": "typescript-5.9-alias",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 3,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\base-ts5\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 61
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:class:Box:0",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "location": {
+            "line": 1,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 661
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:nested:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "nested",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:inner:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "inner",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 4,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:class:Service:180",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Service",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 10,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:method:run:240",
+          "kind": "method",
+          "evidence": "static",
+          "name": "run",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 12,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:signature:1",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 1,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 17,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:signature:2",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 2,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 19,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "to": "@shared/box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts"
+        }
+      ],
+      "diagnostics": [],
+      "elapsedMs": 1492.2581,
+      "heapUsedBytes": 292428496,
+      "sourceFileCount": 2
+    }
+  },
+  "ts6Alias": {
+    "available": true,
+    "label": "typescript-6-alias",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 3,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\base-ts6\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 61
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:class:Box:0",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+          "location": {
+            "line": 1,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 661
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:nested:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "nested",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:inner:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "inner",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 4,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:class:Service:180",
+          "kind": "class",
+          "evidence": "static",
+          "name": "Service",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 10,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:method:run:240",
+          "kind": "method",
+          "evidence": "static",
+          "name": "run",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 12,
+            "column": 3
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:signature:1",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 1,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 17,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:signature:2",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 2,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "localId": "fsp008-model-v3:function:overload:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "overload",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "location": {
+            "line": 19,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v3:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+          "to": "@shared/box",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts"
+        }
+      ],
+      "diagnostics": [],
+      "elapsedMs": 1433.256,
+      "heapUsedBytes": 360526256,
+      "sourceFileCount": 2
+    }
+  },
+  "ts5Diagnostics": {
+    "available": true,
+    "label": "typescript-5.9-diagnostics",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 4,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\diagnostics\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v4:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 115
+          }
+        },
+        {
+          "localId": "fsp008-model-v4:function:syntax:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "syntax",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [],
+      "diagnostics": [
+        {
+          "category": "Error",
+          "code": 2322,
+          "message": "Type 'string' is not assignable to type 'number'.",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts"
+        },
+        {
+          "category": "Error",
+          "code": 1005,
+          "message": "'}' expected.",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts"
+        }
+      ],
+      "elapsedMs": 1175.8233,
+      "heapUsedBytes": 445387152,
+      "sourceFileCount": 1
+    }
+  },
+  "ts6Diagnostics": {
+    "available": true,
+    "label": "typescript-6-diagnostics",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 4,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\diagnostics\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v4:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 115
+          }
+        },
+        {
+          "localId": "fsp008-model-v4:function:syntax:implementation",
+          "kind": "function",
+          "evidence": "static",
+          "name": "syntax",
+          "overload": 0,
+          "symbolResolved": true,
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts",
+          "location": {
+            "line": 3,
+            "column": 1
+          }
+        }
+      ],
+      "relations": [],
+      "diagnostics": [
+        {
+          "category": "Error",
+          "code": 2322,
+          "message": "Type 'string' is not assignable to type 'number'.",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts"
+        },
+        {
+          "category": "Error",
+          "code": 1005,
+          "message": "'}' expected.",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/diagnostics/src/broken.ts"
+        }
+      ],
+      "elapsedMs": 1267.5277,
+      "heapUsedBytes": 526966096,
+      "sourceFileCount": 1
+    }
+  },
+  "ts5ReferenceApp": {
+    "available": true,
+    "label": "typescript-5.9-reference-app",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 5,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\app\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v5:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 151
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v5:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "to": "../../shared/src/shared",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts"
+        }
+      ],
+      "diagnostics": [],
+      "elapsedMs": 960.4772,
+      "heapUsedBytes": 564670728,
+      "sourceFileCount": 1
+    }
+  },
+  "ts6ReferenceApp": {
+    "available": true,
+    "label": "typescript-6-reference-app",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 5,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\app\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v5:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 151
+          }
+        }
+      ],
+      "relations": [
+        {
+          "kind": "static-import",
+          "evidence": "static",
+          "from": "fsp008-model-v5:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts",
+          "to": "../../shared/src/shared",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/app/src/main.ts"
+        }
+      ],
+      "diagnostics": [],
+      "elapsedMs": 1304.4013,
+      "heapUsedBytes": 670929040,
+      "sourceFileCount": 1
+    }
+  },
+  "ts5ReferenceShared": {
+    "available": true,
+    "label": "typescript-5.9-reference-shared",
+    "version": "5.9.3",
+    "model": {
+      "modelVersion": 6,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\shared\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v6:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/shared/src/shared.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/shared/src/shared.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 68
+          }
+        }
+      ],
+      "relations": [],
+      "diagnostics": [],
+      "elapsedMs": 745.2878,
+      "heapUsedBytes": 729299928,
+      "sourceFileCount": 1
+    }
+  },
+  "ts6ReferenceShared": {
+    "available": true,
+    "label": "typescript-6-reference-shared",
+    "version": "6.0.3",
+    "model": {
+      "modelVersion": 6,
+      "ok": true,
+      "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\project-reference\\shared\\tsconfig.json",
+      "entities": [
+        {
+          "localId": "fsp008-model-v6:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/shared/src/shared.ts",
+          "kind": "file",
+          "evidence": "static",
+          "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/project-reference/shared/src/shared.ts",
+          "textSpan": {
+            "start": 0,
+            "end": 68
+          }
+        }
+      ],
+      "relations": [],
+      "diagnostics": [],
+      "elapsedMs": 1317.3724,
+      "heapUsedBytes": 154538048,
+      "sourceFileCount": 1
+    }
+  },
+  "incremental": {
+    "originalHash": "f22c63b508d4ce15c569af344f313cd2f1954647cd8d700279fc295f8b493088",
+    "editedHash": "7a6b3a223ccfbb1851bbb8542cedb2168f2400b2804f6c94d1f3140c64513427",
+    "ts6Incremental": {
+      "available": true,
+      "label": "typescript-6",
+      "version": "6.0.3",
+      "model": {
+        "modelVersion": 2,
+        "ok": true,
+        "configPath": "C:\\Users\\alain\\OneDrive\\Documents\\dev\\DevPost\\ts-visual-debugger\\spike\\fsp-008\\fixture\\base\\tsconfig.json",
+        "entities": [
+          {
+            "localId": "fsp008-model-v2:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+            "kind": "file",
+            "evidence": "static",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+            "textSpan": {
+              "start": 0,
+              "end": 61
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:class:Box:0",
+            "kind": "class",
+            "evidence": "static",
+            "name": "Box",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/shared/box.ts",
+            "location": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "kind": "file",
+            "evidence": "static",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "textSpan": {
+              "start": 0,
+              "end": 689
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:function:nested:implementation",
+            "kind": "function",
+            "evidence": "static",
+            "name": "nested",
+            "overload": 0,
+            "symbolResolved": true,
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 3,
+              "column": 1
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:function:inner:implementation",
+            "kind": "function",
+            "evidence": "static",
+            "name": "inner",
+            "overload": 0,
+            "symbolResolved": true,
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 4,
+              "column": 3
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:class:Service:180",
+            "kind": "class",
+            "evidence": "static",
+            "name": "Service",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 10,
+              "column": 1
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:method:run:240",
+            "kind": "method",
+            "evidence": "static",
+            "name": "run",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 12,
+              "column": 3
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:function:overload:signature:1",
+            "kind": "function",
+            "evidence": "static",
+            "name": "overload",
+            "overload": 1,
+            "symbolResolved": true,
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 17,
+              "column": 1
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:function:overload:signature:2",
+            "kind": "function",
+            "evidence": "static",
+            "name": "overload",
+            "overload": 2,
+            "symbolResolved": true,
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 18,
+              "column": 1
+            }
+          },
+          {
+            "localId": "fsp008-model-v2:function:overload:implementation",
+            "kind": "function",
+            "evidence": "static",
+            "name": "overload",
+            "overload": 0,
+            "symbolResolved": true,
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "location": {
+              "line": 19,
+              "column": 1
+            }
+          }
+        ],
+        "relations": [
+          {
+            "kind": "static-import",
+            "evidence": "static",
+            "from": "fsp008-model-v2:file:C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts",
+            "to": "@shared/box",
+            "fileName": "C:/Users/alain/OneDrive/Documents/dev/DevPost/ts-visual-debugger/spike/fsp-008/fixture/base/src/main.ts"
+          }
+        ],
+        "diagnostics": [],
+        "elapsedMs": 1289.1953,
+        "heapUsedBytes": 245536744,
+        "sourceFileCount": 2
+      }
+    },
+    "modelSupersession": true
+  },
+  "betaProbe": {
+    "available": false,
+    "reason": "typescript/sync unavailable"
+  },
+  "betaHistoricalProbe": {
+    "testedPackage": "typescript@7.1.0-beta",
+    "syncExportAvailable": true,
+    "createSourceFileInSync": false,
+    "legacyCreateProgramInSync": false,
+    "productionDependency": false
+  },
+  "acceptance": {
+    "ts5Baseline": true,
+    "ts6Baseline": true,
+    "aliasTs5": true,
+    "aliasTs6": true,
+    "semanticDiagnosticsTs5": true,
+    "semanticDiagnosticsTs6": true,
+    "referenceAppTs5": true,
+    "referenceAppTs6": true,
+    "referenceSharedTs5": true,
+    "referenceSharedTs6": true,
+    "modelSupersession": true
+  }
+}

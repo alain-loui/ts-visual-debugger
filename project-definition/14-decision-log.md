@@ -290,3 +290,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** local-only named-pipe endpoint, token/session/process binding, malformed/unknown/oversized rejection, bounded queue, burst drop gap, reconnect, cleanup and target-app usability.
 - **Limitations:** Unix-domain sockets, Node 24/22 transport clients, real extension-host/webview integration and production replay/token lifecycle remain untested.
 - **Consequences:** FSP-008 remains separately gated.
+
+## ADR-030 — FSP-008 Compiler API Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-008 was explicitly authorized after compiler-adapter readiness review.
+- **Decision:** Record FSP-008 as **PASS within the TypeScript 5.9/6 compatibility lane**. Keep TypeScript 7.1 Beta isolated behind an adapter until a stable API is available.
+- **Evidence:** `spike/fsp-008/REPORT.md` and `spike/fsp-008/results/comparison.json`.
+- **Confirmed:** TypeScript `5.9.3` and `6.0.3` source models, nested/class/function/overload identities, aliases, project-reference app/shared projects, syntax/semantic diagnostics and model supersession.
+- **Limitations:** TypeScript `7.1.0-beta` lacks the legacy `createProgram/readConfigFile` surface used by the experiment; incremental compiler-update APIs, anonymous-discriminator breadth, resource-GC and large-project benchmarks remain untested.
+- **Consequences:** FSP-009 remains separately gated.

@@ -172,6 +172,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-008 assessment is recorded in `spike/fsp-008/READINESS.md`. It defines TypeScript 6/7.1 lanes, source identities, project/reference analysis, incremental supersession, static-versus-runtime separation and acceptance criteria. Execution requires the separate Prompt 13 action.
 
+**Execution Status (2026-12-05):** **PASS within the TypeScript 5.9/6 compatibility lane** — exact evidence is recorded in `spike/fsp-008/REPORT.md` and `spike/fsp-008/results/comparison.json`. TypeScript 7.1.0-beta was isolated and lacks the legacy compiler surface used by the experiment. Project-reference app/shared, aliases, overload identity, diagnostics and model supersession passed.
+
 ### FSP-009 — Graph renderer and UI throughput
 
 **Question:** Which rendering model supports the initial graph sizes and animated events without blocking the UI?

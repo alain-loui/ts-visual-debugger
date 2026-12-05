@@ -2,4 +2,12 @@
 
 This directory contains Prompt 12 preparation only.
 
-FSP-008 is not authorized for execution, and no production compiler adapter is implemented.
+FSP-008 is implemented only as a disposable compiler-adapter harness.
+
+Run:
+
+```powershell
+npm test
+```
+
+Evidence is in `REPORT.md` and `results/comparison.json`.

@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "baseUrl": "..",
+    "paths": {"@shared/*": ["base/shared/*"]},
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["../base/src/**/*.ts", "../base/shared/**/*.ts"]
+}

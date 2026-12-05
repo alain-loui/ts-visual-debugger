@@ -1,0 +1,12 @@
+{
+  "name": "fsp-008-typescript-compiler-api",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "node run-test.mjs"
+  },
+  "devDependencies": {
+    "@typescript/typescript6": "^6.0.0",
+    "typescript": "^5.9.3"
+  }
+}
