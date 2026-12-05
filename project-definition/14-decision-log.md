@@ -323,3 +323,13 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** repeatable normal/overview/argument/mutation/deep synthetic lanes, 100K burst queue bounds, stable checksums, synthetic storage/renderer measurements and explicit cliff verification.
 - **Limitations:** no real js-debug benchmark, no real combined visualization lane, no Node 24/22 benchmark, no long-run leak test and no final threshold approval.
 - **Consequences:** phase feasibility is not yet complete; Prompt 17 requires review of FSP-001 through FSP-010 evidence and may remain blocked until thresholds and missing integration evidence are resolved.
+
+## ADR-033 — Final Feasibility Decision
+
+- **Status:** Proposed for owner review
+- **Date:** 2026-12-05
+- **Context:** FSP-001 through FSP-010 evidence is complete through their distinct scopes.
+- **Decision:** The architecture is **CONDITIONALLY FEASIBLE; NOT IMPLEMENTATION-READY**. Production implementation is not authorized. Only planning/specification or a future owner-authorized narrow implementation baseline may proceed.
+- **Required narrow lane:** Windows x64, VS Code Desktop, direct Node launch, Node 26.13.1, CJS and separately gated ESM, overview/argument capture, local named-pipe candidate, TypeScript 5.9/6 adapter and explicit process/worker exclusions.
+- **Blockers:** real combined js-debug/instrumentation benchmark, real named-pipe integration, Node 24/22 and ESM debugger/source-map evidence, process/thread isolation, real browser/webview/renderer evidence, mutation/deep thresholds and real long-run memory/cleanup evidence.
+- **Consequences:** Prompt 18 may be authorized only for implementation-baseline planning; Prompt 21 production implementation remains blocked.
