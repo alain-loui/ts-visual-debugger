@@ -279,3 +279,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** Promise lifecycle, direct async context, timers, EventEmitter callbacks, microtasks, exceptions, cancellation and deterministic replay on Node `26.13.1`, `24.13.1`, and `22.21.1`.
 - **Limitations:** custom thenables and worker cross-thread parents remain unknown; I/O callbacks, child/cluster workers, `AsyncResource`, transport gaps and full replay projection remain untested.
 - **Consequences:** FSP-007 remains separately gated.
+
+## ADR-029 — FSP-007 Secure and Bounded Transport Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-007 was explicitly authorized after transport readiness review.
+- **Decision:** Record FSP-007 as **PASS within the Windows named-pipe, Node 26 harness lane**. Do not claim cross-platform or production transport readiness.
+- **Evidence:** `spike/fsp-007/REPORT.md` and `spike/fsp-007/results/comparison.json`.
+- **Confirmed:** local-only named-pipe endpoint, token/session/process binding, malformed/unknown/oversized rejection, bounded queue, burst drop gap, reconnect, cleanup and target-app usability.
+- **Limitations:** Unix-domain sockets, Node 24/22 transport clients, real extension-host/webview integration and production replay/token lifecycle remain untested.
+- **Consequences:** FSP-008 remains separately gated.

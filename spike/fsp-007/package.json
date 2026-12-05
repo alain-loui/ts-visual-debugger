@@ -1,0 +1,8 @@
+{
+  "name": "fsp-007-secure-bounded-transport",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "node run-test.mjs"
+  }
+}

@@ -1,5 +1,11 @@
 # FSP-007 Secure and Bounded Runtime Transport Readiness
 
-This directory contains the FSP-007 readiness assessment and preparation only.
+FSP-007 is implemented only as a disposable transport harness.
 
-The transport experiment is not implemented here.
+Run:
+
+```powershell
+npm test
+```
+
+Evidence is in `REPORT.md` and `results/comparison.json`.

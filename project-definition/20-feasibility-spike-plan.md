@@ -153,6 +153,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-05):** **READINESS PREPARED; EXECUTION NOT STARTED** — FSP-007 readiness is recorded in `spike/fsp-007/READINESS.md`. It defines the threat model, named-pipe candidate, authentication, framing, validation, backpressure, reconnection, cleanup and security/performance evidence plan. Execution requires the separate Prompt 11 action.
 
+**Execution Status (2026-12-05):** **PASS within the Windows named-pipe lane** — exact Node `v26.13.1` evidence is recorded in `spike/fsp-007/REPORT.md` and `spike/fsp-007/results/comparison.json`. Authentication, malformed/unknown/oversized rejection, bounded queue, burst drop, reconnect, gap diagnostics, cleanup and application usability passed. Unix sockets and Node 24/22 remain untested.
+
 ### FSP-008 — TypeScript compiler adapter comparison
 
 **Question:** Which compiler API should power the source model across the TypeScript 6/7 transition?
