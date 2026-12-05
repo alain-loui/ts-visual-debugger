@@ -1,0 +1,604 @@
+{
+  "runTimestamp": "2026-12-05T09:17:14.343Z",
+  "environment": {
+    "os": "win32 10.0.26100 x64",
+    "vscode": "1.149.0",
+    "typescript": "5.9.3"
+  },
+  "versions": [
+    {
+      "line": "26",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\installs\\v26.13.1\\node.exe",
+      "version": "v26.13.1",
+      "available": true
+    },
+    {
+      "line": "24",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v24.13.1\\node.exe",
+      "version": "v24.13.1",
+      "available": true
+    },
+    {
+      "line": "22",
+      "exe": "C:\\Users\\alain\\AppData\\Local\\Author Software\\nvm\\v22.21.1\\node.exe",
+      "version": "v22.21.1",
+      "available": true
+    }
+  ],
+  "perVersion": {
+    "22": {
+      "baselineCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "baselineEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "cjsReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-41a6cb1e-3884-43d0-a861-5b5577557fb5",
+        "eventCount": 35,
+        "kinds": [
+          "function-enter",
+          "argument-bind",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "exception",
+          "function-exit",
+          "argument-bind",
+          "argument-bind",
+          "function-exit"
+        ],
+        "functionEntries": 8,
+        "functionExits": 8,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 10,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 8,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/cjs-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      },
+      "esmReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-e1de25f8-beb1-4400-8793-a210e42fea06",
+        "eventCount": 26,
+        "kinds": [
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "exception",
+          "function-exit"
+        ],
+        "functionEntries": 7,
+        "functionExits": 7,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 3,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 3,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/esm-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      }
+    },
+    "24": {
+      "baselineCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "baselineEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "cjsReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-c59fa023-32fb-4b61-95b4-9b623d97e513",
+        "eventCount": 35,
+        "kinds": [
+          "function-enter",
+          "argument-bind",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "exception",
+          "function-exit",
+          "argument-bind",
+          "argument-bind",
+          "function-exit"
+        ],
+        "functionEntries": 8,
+        "functionExits": 8,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 10,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 8,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/cjs-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      },
+      "esmReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-16e83a6b-7de3-432b-94b9-844fee58082c",
+        "eventCount": 26,
+        "kinds": [
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "exception",
+          "function-exit"
+        ],
+        "functionEntries": 7,
+        "functionExits": 7,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 3,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 3,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/esm-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      }
+    },
+    "26": {
+      "baselineCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedCjs": {
+        "status": 0,
+        "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "baselineEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "hookedEsm": {
+        "status": 0,
+        "stdout": "FSP004_ESM:10:2:24:expected failure\n",
+        "stderr": "",
+        "error": null
+      },
+      "cjsReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-f2029a2d-79b8-4814-af4f-b68a28e8b5a9",
+        "eventCount": 35,
+        "kinds": [
+          "function-enter",
+          "argument-bind",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "argument-bind",
+          "function-enter",
+          "exception",
+          "function-exit",
+          "argument-bind",
+          "argument-bind",
+          "function-exit"
+        ],
+        "functionEntries": 8,
+        "functionExits": 8,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 10,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 8,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/cjs-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      },
+      "esmReport": {
+        "loaded": true,
+        "isMainThread": true,
+        "threadId": 0,
+        "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+        "eventCount": 26,
+        "kinds": [
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "object-mutation",
+          "object-mutation",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "argument-bind",
+          "function-enter",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "return-value",
+          "function-exit",
+          "function-enter",
+          "exception",
+          "function-exit"
+        ],
+        "functionEntries": 7,
+        "functionExits": 7,
+        "exceptions": 1,
+        "mutations": 2,
+        "returns": 6,
+        "argumentBindings": 3,
+        "factorialEntries": 4,
+        "uniqueCallOccurrences": 3,
+        "secretLeaks": false,
+        "hookReport": {
+          "registered": true,
+          "registrationError": null,
+          "loadCalls": 3,
+          "transformed": [
+            "fixtures/esm-app/compiled/main.js"
+          ],
+          "excluded": [
+            "node:url",
+            "node:path"
+          ],
+          "noSource": [],
+          "transformErrors": []
+        }
+      }
+    }
+  },
+  "gap": {
+    "runResult": {
+      "status": 0,
+      "stdout": "FSP004_CJS:10:2:24:expected failure\n",
+      "stderr": "",
+      "error": null
+    },
+    "report": {
+      "loaded": true,
+      "isMainThread": true,
+      "threadId": 0,
+      "processId": "gap-process",
+      "eventCount": 37,
+      "kinds": [
+        "trace-gap",
+        "gap-corrected",
+        "function-enter",
+        "argument-bind",
+        "argument-bind",
+        "function-enter",
+        "return-value",
+        "function-exit",
+        "argument-bind",
+        "function-enter",
+        "object-mutation",
+        "object-mutation",
+        "return-value",
+        "function-exit",
+        "argument-bind",
+        "function-enter",
+        "argument-bind",
+        "function-enter",
+        "argument-bind",
+        "function-enter",
+        "argument-bind",
+        "function-enter",
+        "return-value",
+        "function-exit",
+        "return-value",
+        "function-exit",
+        "return-value",
+        "function-exit",
+        "return-value",
+        "function-exit",
+        "argument-bind",
+        "function-enter",
+        "exception",
+        "function-exit",
+        "argument-bind",
+        "argument-bind",
+        "function-exit",
+        "trace-gap"
+      ],
+      "functionEntries": 8,
+      "functionExits": 8,
+      "exceptions": 1,
+      "mutations": 2,
+      "returns": 6,
+      "argumentBindings": 10,
+      "factorialEntries": 4,
+      "uniqueCallOccurrences": 8,
+      "secretLeaks": false,
+      "hookReport": {
+        "registered": true,
+        "registrationError": null,
+        "loadCalls": 3,
+        "transformed": [
+          "fixtures/cjs-app/compiled/main.js"
+        ],
+        "excluded": [
+          "node:url",
+          "node:path"
+        ],
+        "noSource": [],
+        "transformErrors": []
+      }
+    }
+  },
+  "acceptance": {
+    "22": {
+      "applicationOutputUnchanged": true,
+      "functionLifecycle": true,
+      "callRelationships": true,
+      "exceptions": true,
+      "objectMutation": true,
+      "sequencing": true,
+      "processOwnership": true,
+      "privacy": true,
+      "recursion": true,
+      "stableCallOccurrences": true
+    },
+    "24": {
+      "applicationOutputUnchanged": true,
+      "functionLifecycle": true,
+      "callRelationships": true,
+      "exceptions": true,
+      "objectMutation": true,
+      "sequencing": true,
+      "processOwnership": true,
+      "privacy": true,
+      "recursion": true,
+      "stableCallOccurrences": true
+    },
+    "26": {
+      "applicationOutputUnchanged": true,
+      "functionLifecycle": true,
+      "callRelationships": true,
+      "exceptions": true,
+      "objectMutation": true,
+      "sequencing": true,
+      "processOwnership": true,
+      "privacy": true,
+      "recursion": true,
+      "stableCallOccurrences": true
+    }
+  },
+  "gapAcceptance": {
+    "traceGapPresent": true,
+    "gapCorrectionPresent": true,
+    "noFabricatedApplicationEvents": true
+  }
+}

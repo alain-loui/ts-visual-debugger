@@ -96,6 +96,8 @@ The fixture must include an uninstrumented baseline and deterministic test input
 
 **Status (2026-12-04):** **READINESS PREPARED; NOT AUTHORIZED FOR EXECUTION** — FSP-004 assessment is recorded in `spike/fsp-004/READINESS.md`. It defines the first four-event capture lane, fixture matrix, identity and correlation gates, boundedness constraints, failure behavior and test order. Execution requires separate explicit authorization.
 
+**Execution Status (2026-12-05):** **PASS within the tested scope** — exact Node `v26.13.1`, `v24.13.1`, and `v22.21.1` CJS/ESM evidence is recorded in `spike/fsp-004/REPORT.md` and `spike/fsp-004/results/comparison.json`. Baseline/hooked CJS js-debug verification passed on Node `26.13.1` and is recorded in `spike/fsp-004/results/debugger-comparison.json`. Async, full mutation/variable capture, source-map composition, transport and Node 24/22 debugger lanes remain outside this pass.
+
 ### FSP-005 — Source-map composition and source navigation
 
 **Question:** Can transformed runtime locations map back to the original `.ts` source accurately?

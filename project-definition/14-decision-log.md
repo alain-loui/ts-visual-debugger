@@ -246,3 +246,14 @@ Each new decision should state: ID, title, status, date, context, decision, alte
 - **Confirmed:** synchronous hook availability, CJS/ESM CLI preservation, eligibility exclusions, secondary-loader chaining, conflict fail-open behavior, deregistration, missing-preload failure, and remap modes.
 - **Partial:** `worker_threads`, `fork`, and `cluster` inherited preload propagation is documented rather than isolated. Hooked js-debug baseline-versus-hooked CJS verification passed on Node `v26.13.1` after a breakpoint-suite retry; Node `24`/`22` debugger lanes remain untested.
 - **Consequences:** FSP-004 remains unauthorized until owner review of this partial result.
+
+## ADR-026 — FSP-004 Runtime Event Capture Evidence
+
+- **Status:** Accepted (evidence record)
+- **Date:** 2026-12-05
+- **Context:** FSP-004 was explicitly authorized after FSP-004 readiness review.
+- **Decision:** Record FSP-004 as **PASS within the tested direct-call, CJS/ESM, main-thread event-capture lane**. Do not promote the experiment harness to production.
+- **Evidence:** `spike/fsp-004/REPORT.md`, `spike/fsp-004/results/comparison.json`, and `spike/fsp-004/results/debugger-comparison.json`.
+- **Confirmed:** in-memory AST transformation, invocation lifecycle, call relationships, recursion, exceptions, object snapshots, mutations, redaction, sequencing, trace-gap correction and CJS/ESM baseline parity on Node `26.13.1`, `24.13.1`, and `22.21.1`; baseline/hooked CJS js-debug controls on Node `26.13.1`.
+- **Limitations:** no production IPC, async/promise instrumentation, full variable capture, source-map composition or Node 24/22 js-debug lane.
+- **Consequences:** FSP-005 and later experiments remain separately gated.

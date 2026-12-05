@@ -1,0 +1,620 @@
+{
+  "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+  "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+  "isMainThread": true,
+  "threadId": 0,
+  "sequenceMax": 26,
+  "eventCount": 26,
+  "events": [
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-1",
+      "sequence": 1,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-1",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:compute",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 2,
+            "redacted": false
+          },
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 3,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-2",
+      "sequence": 2,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-1",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 10,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-3",
+      "sequence": 3,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-1",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-4",
+      "sequence": 4,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-2",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:mutate",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "object",
+            "typeName": "Object",
+            "objectId": "object-1",
+            "properties": {
+              "count": {
+                "kind": "primitive",
+                "typeName": "number",
+                "primitive": 1,
+                "redacted": false
+              },
+              "password": {
+                "kind": "primitive",
+                "typeName": "string",
+                "redacted": true,
+                "primitive": "[REDACTED]"
+              }
+            },
+            "truncated": false,
+            "redacted": false,
+            "depthUsed": 0,
+            "propertiesUsed": 2,
+            "bytesUsed": 174
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-5",
+      "sequence": 5,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "object-mutation",
+        "objectId": "object-1",
+        "propertyPath": [
+          "count"
+        ],
+        "snapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "mutationSite": "instrumented-assignment"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-6",
+      "sequence": 6,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "object-mutation",
+        "objectId": "object-1",
+        "propertyPath": [
+          "password"
+        ],
+        "snapshot": {
+          "kind": "primitive",
+          "typeName": "string",
+          "redacted": true,
+          "primitive": "[REDACTED]"
+        },
+        "mutationSite": "instrumented-assignment"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-7",
+      "sequence": 7,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-2",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-8",
+      "sequence": 8,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-2",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-9",
+      "sequence": 9,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-3",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 4,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-10",
+      "sequence": 10,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-1",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 3,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-11",
+      "sequence": 11,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-4",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-3"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 3,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-12",
+      "sequence": 12,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-2",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-13",
+      "sequence": 13,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-5",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-4"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 2,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-14",
+      "sequence": 14,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-3",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 1,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-15",
+      "sequence": 15,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-6",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-5"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 1,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-16",
+      "sequence": 16,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-6",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 1,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-17",
+      "sequence": 17,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-6",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-18",
+      "sequence": 18,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-5",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-19",
+      "sequence": 19,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-5",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-20",
+      "sequence": 20,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-4",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 6,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-21",
+      "sequence": 21,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-4",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-22",
+      "sequence": 22,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-3",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 24,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-23",
+      "sequence": 23,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-3",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-24",
+      "sequence": 24,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-7",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/esm-app/compiled/main.js:fail",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "string",
+            "primitive": "expected failure",
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-25",
+      "sequence": 25,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "exception",
+        "invocationId": "invocation-7",
+        "typeName": "Error",
+        "message": "expected failure",
+        "redacted": false
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "fsp004-7df70f03-3b20-4f8e-80f6-f3a5b0d70d27",
+      "processId": "fsp004-process-361ec188-f5e4-487e-acdc-88c67026a52b",
+      "threadId": "thread-0",
+      "eventId": "event-41188-26",
+      "sequence": 26,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-7",
+        "completionKind": "threw"
+      }
+    }
+  ],
+  "hookReport": {
+    "registered": true,
+    "registrationError": null,
+    "loadCalls": 3,
+    "transformed": [
+      "fixtures/esm-app/compiled/main.js"
+    ],
+    "excluded": [
+      "node:url",
+      "node:path"
+    ],
+    "noSource": [],
+    "transformErrors": []
+  }
+}

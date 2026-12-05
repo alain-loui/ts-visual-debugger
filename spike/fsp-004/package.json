@@ -1,0 +1,16 @@
+{
+  "name": "fsp-004-runtime-event-capture",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p fixtures/cjs-app/tsconfig.json && tsc -p fixtures/esm-app/tsconfig.json",
+    "test": "npm run build && node run-test.mjs",
+    "test:debugger": "node run-debugger.mjs",
+    "test:all": "npm test && npm run test:debugger"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vscode/test-electron": "^2.4.1",
+    "typescript": "^5.9.3"
+  }
+}

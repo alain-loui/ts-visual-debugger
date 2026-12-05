@@ -1,5 +1,13 @@
 # FSP-004 Runtime Event Capture Readiness
 
-This directory contains the FSP-004 preparation and readiness assessment only.
+FSP-004 is implemented only as a disposable experiment harness.
 
-FSP-004 is not authorized for execution. No runtime instrumentation, AST transformer, or production SDK is implemented here.
+Run:
+
+```powershell
+npm install
+npm test
+npm run test:debugger
+```
+
+Evidence is recorded in `REPORT.md`, `results/comparison.json`, and `results/debugger-comparison.json`.

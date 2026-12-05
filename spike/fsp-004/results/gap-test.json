@@ -1,0 +1,848 @@
+{
+  "sessionId": "gap-session",
+  "processId": "gap-process",
+  "isMainThread": true,
+  "threadId": 0,
+  "sequenceMax": 35,
+  "eventCount": 37,
+  "events": [
+    {
+      "kind": "trace-gap",
+      "origin": "synthetic",
+      "emittedBy": "sdk",
+      "gapRecordId": "gap-43256-1",
+      "cause": "batch-drop",
+      "certainty": "confirmed",
+      "range": {
+        "fromSequence": 1,
+        "toSequence": 1
+      },
+      "estimatedLostCount": 2
+    },
+    {
+      "kind": "gap-corrected",
+      "origin": "synthetic",
+      "gapRecordId": "gap-43256-1",
+      "correctedRange": {
+        "fromSequence": 1,
+        "toSequence": 1
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-1",
+      "sequence": 1,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-1",
+        "parentInvocation": {
+          "status": "unknown"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:main",
+          "correlation": "generated-only"
+        },
+        "arguments": []
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-2",
+      "sequence": 2,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-1",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-3",
+      "sequence": 3,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-1",
+        "argumentIndex": 1,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 3,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-4",
+      "sequence": 4,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-2",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-1"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:compute",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 2,
+            "redacted": false
+          },
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 3,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-5",
+      "sequence": 5,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-2",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 10,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-6",
+      "sequence": 6,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-2",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-7",
+      "sequence": 7,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-2",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "object",
+          "typeName": "Object",
+          "objectId": "object-1",
+          "properties": {
+            "count": {
+              "kind": "primitive",
+              "typeName": "number",
+              "primitive": 1,
+              "redacted": false
+            },
+            "password": {
+              "kind": "primitive",
+              "typeName": "string",
+              "redacted": true,
+              "primitive": "[REDACTED]"
+            }
+          },
+          "truncated": false,
+          "redacted": false,
+          "depthUsed": 0,
+          "propertiesUsed": 2,
+          "bytesUsed": 174
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-8",
+      "sequence": 8,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-3",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-1"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:mutate",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "object",
+            "typeName": "Object",
+            "objectId": "object-1",
+            "properties": {
+              "count": {
+                "kind": "primitive",
+                "typeName": "number",
+                "primitive": 1,
+                "redacted": false
+              },
+              "password": {
+                "kind": "primitive",
+                "typeName": "string",
+                "redacted": true,
+                "primitive": "[REDACTED]"
+              }
+            },
+            "truncated": false,
+            "redacted": false,
+            "depthUsed": 0,
+            "propertiesUsed": 2,
+            "bytesUsed": 174
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-9",
+      "sequence": 9,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "object-mutation",
+        "objectId": "object-1",
+        "propertyPath": [
+          "count"
+        ],
+        "snapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "mutationSite": "instrumented-assignment"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-10",
+      "sequence": 10,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "object-mutation",
+        "objectId": "object-1",
+        "propertyPath": [
+          "password"
+        ],
+        "snapshot": {
+          "kind": "primitive",
+          "typeName": "string",
+          "redacted": true,
+          "primitive": "[REDACTED]"
+        },
+        "mutationSite": "instrumented-assignment"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-11",
+      "sequence": 11,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-3",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-12",
+      "sequence": 12,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-3",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-13",
+      "sequence": 13,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-3",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 4,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-14",
+      "sequence": 14,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-4",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-1"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 4,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-15",
+      "sequence": 15,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-4",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 3,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-16",
+      "sequence": 16,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-5",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-4"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 3,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-17",
+      "sequence": 17,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-5",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-18",
+      "sequence": 18,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-6",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-5"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 2,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-19",
+      "sequence": 19,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-6",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 1,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-20",
+      "sequence": 20,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-7",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-6"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:factorial",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "number",
+            "primitive": 1,
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-21",
+      "sequence": 21,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-7",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 1,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-22",
+      "sequence": 22,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-7",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-23",
+      "sequence": 23,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-6",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 2,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-24",
+      "sequence": 24,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-6",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-25",
+      "sequence": 25,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-5",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 6,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-26",
+      "sequence": 26,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-5",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-27",
+      "sequence": 27,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "return-value",
+        "invocationId": "invocation-4",
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 24,
+          "redacted": false
+        },
+        "callOccurrenceId": null
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-28",
+      "sequence": 28,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-4",
+        "completionKind": "returned"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-29",
+      "sequence": 29,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-7",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "string",
+          "primitive": "expected failure",
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-30",
+      "sequence": 30,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-enter",
+        "invocationId": "invocation-8",
+        "parentInvocation": {
+          "status": "known",
+          "id": "invocation-1"
+        },
+        "source": {
+          "sourceModelVersion": "fsp004-model-v1",
+          "localId": "fixtures/cjs-app/compiled/main.js:fail",
+          "correlation": "generated-only"
+        },
+        "arguments": [
+          {
+            "kind": "primitive",
+            "typeName": "string",
+            "primitive": "expected failure",
+            "redacted": false
+          }
+        ]
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-31",
+      "sequence": 31,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "exception",
+        "invocationId": "invocation-8",
+        "typeName": "Error",
+        "message": "expected failure",
+        "redacted": false
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-32",
+      "sequence": 32,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-8",
+        "completionKind": "threw"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-33",
+      "sequence": 33,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-8",
+        "argumentIndex": 0,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "function",
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-34",
+      "sequence": 34,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "argument-bind",
+        "callOccurrenceId": "call-8",
+        "argumentIndex": 1,
+        "valueSnapshot": {
+          "kind": "primitive",
+          "typeName": "number",
+          "primitive": 1400,
+          "redacted": false
+        }
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "schemaVersion": 1,
+      "sessionId": "gap-session",
+      "processId": "gap-process",
+      "threadId": "thread-0",
+      "eventId": "event-43256-35",
+      "sequence": 35,
+      "origin": "instrumentation",
+      "payload": {
+        "kind": "function-exit",
+        "invocationId": "invocation-1",
+        "completionKind": "returned"
+      }
+    }
+  ],
+  "hookReport": {
+    "registered": true,
+    "registrationError": null,
+    "loadCalls": 3,
+    "transformed": [
+      "fixtures/cjs-app/compiled/main.js"
+    ],
+    "excluded": [
+      "node:url",
+      "node:path"
+    ],
+    "noSource": [],
+    "transformErrors": []
+  }
+}
